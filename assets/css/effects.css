@@ -1,0 +1,26 @@
+/* EFFECTS: easter-egg callouts behind the blocks, scroll shine, twinkle, menu glint */
+
+/* callouts pop up behind the blocks and vanish again (callouts.js) */
+.pop{position:absolute;z-index:-1;pointer-events:none;animation:popin .38s cubic-bezier(.3,1.7,.5,1) both}
+.pop.out{animation:popout .25s ease-in both}
+@keyframes popin{from{transform:scale(.1) rotate(calc(var(--pr) - 25deg));opacity:0}to{transform:scale(1) rotate(var(--pr));opacity:1}}
+@keyframes popout{from{transform:scale(1) rotate(var(--pr));opacity:1}to{transform:scale(.1) rotate(calc(var(--pr) + 20deg));opacity:0}}
+.pop .bubble{margin:0;max-width:250px;font-size:15px;padding:10px 16px;border-radius:22px}
+.pop .sfx{transform:none}
+
+/* shine: a sheen sweeps across as the element scrolls through the screen (effects.js sets --sh from 0 to 100) */
+.shine{position:absolute;inset:0;pointer-events:none;z-index:2;background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.45) 47%,rgba(255,255,255,.12) 53%,transparent 62%) calc((100 - var(--sh,0))*1%) 0 / 300% 100% no-repeat}
+/* twinkle: a sparkle that swells where the sheen arrives (--tw from 0 to 1) */
+.tw{position:absolute;z-index:3;width:44px;height:44px;pointer-events:none;transform:translate(-50%,-50%) scale(var(--tw,0)) rotate(calc(var(--tw,0)*100deg));background:linear-gradient(#fff,#fff) center/100% 3px no-repeat,linear-gradient(#fff,#fff) center/3px 100% no-repeat,radial-gradient(circle,#fff 0 10%,rgba(255,255,255,.55) 20%,transparent 60%);filter:drop-shadow(0 0 5px #fff)}
+.tw.b{transform:translate(-50%,-50%) scale(var(--tw2,0)) rotate(calc(var(--tw2,0)*100deg))}
+.clock .shine{border-radius:50%}
+.clock .tw{width:76px;height:76px}
+#nav .tw{width:30px;height:30px}
+
+/* menu: sheen and sparkle on hover and now and then */
+@keyframes sweep{from{background-position:100% 0}to{background-position:0% 0}}
+@keyframes twink{0%{transform:translate(-50%,-50%) scale(0) rotate(0)}45%{transform:translate(-50%,-50%) scale(1) rotate(90deg)}100%{transform:translate(-50%,-50%) scale(0) rotate(180deg)}}
+#nav a.glint .shine{animation:sweep .9s ease-in-out both}
+#nav a.glint .tw{animation:twink .9s ease-in-out .25s both}
+
+@media (prefers-reduced-motion:reduce){.pop,.pop.out{animation:none}}

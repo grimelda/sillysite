@@ -1,0 +1,31 @@
+---
+layout: default
+---
+{% assign S = site.data.site %}
+{% assign form_id = S.formspree | strip %}
+<main class="page">
+	{% include hero.html title=page.title bubble=page.bubble color=page.color side=page.side %}
+	{% include extra.html body=content %}
+
+	<div class="grid" style="margin-top:24px">
+		<div class="panel">
+			<div class="bubble note" id="sent" hidden>Sent! We will be in touch.</div>
+			{% if form_id != "" %}
+			{% comment %} Real form through formspree.io (free plan). Messages arrive in your inbox. {% endcomment %}
+			<form action="https://formspree.io/f/{{ form_id }}" method="post">
+				<input type="hidden" name="_next" value="{{ '/contact/?sent=1' | absolute_url }}">
+				<label for="n">Name</label><input id="n" name="name" required>
+				<label for="e">Email</label><input id="e" name="email" type="email" required>
+				<label for="m">Message</label><textarea id="m" name="message" required></textarea>
+				<input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+				<p style="margin-top:16px"><button class="btn" type="submit">Send it!</button></p>
+			</form>
+			{% else %}
+			<p>Write to us and tell us what you have in mind.</p>
+			<a class="btn" href="mailto:{{ S.email }}">Email us</a>
+			{% endif %}
+		</div>
+		{% include block.html id="contact-find-us" tag="h3" %}
+	</div>
+</main>
+<script>if (location.search.indexOf("sent=1") > -1) { document.getElementById("sent").hidden = false; }</script>

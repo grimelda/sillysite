@@ -1,0 +1,53 @@
+/* PAGES: agenda, fundraisers, merch */
+
+/* ---- agenda ---- */
+.ev{display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap;margin-top:6px}
+.ev+.ev{margin-top:26px}
+.ev .tx{flex:1 1 240px}
+.date{flex:none;width:92px;text-align:center;background:var(--bd,var(--purple));color:#fff;border:4px solid #fffaf0;box-shadow:4px 4px 0 var(--shadow);font-family:var(--head);line-height:1;padding:10px 4px;transform:rotate(-3deg)}
+.date b{display:block;font-size:42px;font-weight:400}
+.date span{font-size:15px;letter-spacing:2px;text-transform:uppercase}
+.past{filter:saturate(.55)}
+.stamp{display:inline-block;font-family:var(--joke);font-weight:900;text-transform:uppercase;border:3px solid #1a1030;color:#1a1030;padding:2px 10px;margin-right:10px;transform:rotate(-4deg);opacity:.8}
+
+/* ---- fundraiser progress ---- */
+.meter{height:34px;border:4px solid var(--deep);background:#fffaf0;margin:12px 0}
+.meter i{display:block;height:100%;background:repeating-linear-gradient(45deg,var(--pink) 0 10px,#ff7ab9 10px 20px)}
+
+/* ---- merch: designs ---- */
+.designs{display:flex;gap:16px;flex-wrap:wrap;margin:10px 0 14px}
+.dz{font-family:var(--joke);font-weight:900;font-size:16px;border:4px solid var(--deep);box-shadow:4px 4px 0 var(--shadow);padding:8px 16px;margin:0 10px 10px 0;cursor:pointer;color:#1a1030;background:var(--paper)}
+.dz[aria-pressed="true"]{outline:4px solid var(--purple);outline-offset:3px}
+
+/* A design is a "look" (colours and pattern) plus a text. Add a look here, then use its name in content/merch/designs/. */
+.art{display:grid;place-items:center;font-family:var(--joke);font-weight:900;text-align:center;line-height:1;color:#1a1030;overflow:hidden;text-shadow:1px 1px 0 #fff,-1px -1px 0 #fff}
+.art::after{content:var(--art-text,"SILLY");font-size:var(--af,16px)}
+[data-look="yellow-dots"] .art,.art[data-look="yellow-dots"],.dz[data-look="yellow-dots"]{background:radial-gradient(circle,rgba(26,16,48,.4) 1.4px,transparent 1.9px) 0 0/6px 6px,var(--yellow)}
+[data-look="cyan-rays"] .art,.art[data-look="cyan-rays"],.dz[data-look="cyan-rays"]{background:repeating-conic-gradient(var(--cyan) 0 8deg,#fff 8deg 16deg)}
+[data-look="pink-dots"] .art,.art[data-look="pink-dots"],.dz[data-look="pink-dots"]{background:radial-gradient(circle,rgba(26,16,48,.35) 1.4px,transparent 1.9px) 0 0/6px 6px,var(--pink)}
+[data-look="purple-rays"] .art,.art[data-look="purple-rays"],.dz[data-look="purple-rays"]{background:repeating-conic-gradient(var(--purple) 0 8deg,#9a63ff 8deg 16deg);color:#fff;text-shadow:2px 2px 0 #1a1030}
+[data-look="green-dots"] .art,.art[data-look="green-dots"],.dz[data-look="green-dots"]{background:radial-gradient(circle,rgba(26,16,48,.35) 1.4px,transparent 1.9px) 0 0/6px 6px,var(--green)}
+.art.tile{width:96px;height:96px;border:4px solid #fffaf0;--af:15px}
+
+/* ---- merch: product mock-ups ---- */
+.items{display:flex;flex-wrap:wrap;gap:26px}
+.item{flex:1 1 150px;text-align:center}
+.mock{height:156px;display:grid;place-items:center;margin-bottom:10px;filter:drop-shadow(4px 4px 0 var(--shadow))}
+.mock .art{border:4px solid #fffaf0;--af:16px}
+.s-round{width:112px;height:112px;border-radius:50%}
+.s-burst{width:136px;height:136px;clip-path:var(--burst);border:0!important}
+.s-rect{width:128px;height:86px;border-radius:14px}
+.tote{position:relative;width:108px;height:112px;margin-top:34px;display:grid;place-items:center;background:var(--bag,#f3ecdf);border:4px solid var(--deep)}
+.tote::before{content:"";position:absolute;left:24%;right:24%;top:-34px;height:34px;border:5px solid var(--deep);border-bottom:0;border-radius:40px 40px 0 0}
+.tote .art{width:60px;height:60px;border:3px solid var(--deep);--af:13px}
+.tote.big{width:134px;height:104px}
+.tote.big .art{width:76px;height:52px}
+.tee,.tank,.crop{width:132px;height:132px;display:grid;place-items:center;background:var(--bag,#fffaf0)}
+.tee{clip-path:polygon(25% 0,40% 6%,60% 6%,75% 0,100% 18%,88% 34%,76% 28%,76% 100%,24% 100%,24% 28%,12% 34%,0 18%)}
+.tank{clip-path:polygon(30% 0,38% 0,50% 12%,62% 0,70% 0,76% 30%,72% 100%,28% 100%,24% 30%)}
+.crop{height:102px;clip-path:polygon(25% 0,40% 7%,60% 7%,75% 0,100% 24%,88% 42%,76% 35%,76% 100%,24% 100%,24% 35%,12% 42%,0 24%)}
+.tee .art,.crop .art{width:46px;height:46px;margin-top:14px;border:3px solid var(--deep);--af:11px}
+.tank .art{width:38px;height:38px;margin-top:20px;border:3px solid var(--deep);--af:10px}
+
+/* agenda: an event row shows the button in "Coming up" and the stamp in "Already happened" */
+#upcoming .recap,#past .rsvp{display:none}

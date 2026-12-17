@@ -1,0 +1,17 @@
+{% comment %}
+	One event row. Both the "upcoming" and the "past" extras are in the markup;
+	the stylesheet shows the right one depending on the block the row sits in.
+{% endcomment %}
+{% assign e = include.e %}
+{% assign d = include.d %}
+{% assign L = site.data.agenda %}
+<div class="ev" data-day="{{ d }}">
+	<div class="date"><b>{{ d | date: "%-d" }}</b><span>{{ d | date: "%b" }}</span></div>
+	<div class="tx">
+		<h3>{{ e.title }}</h3>
+		<p><b>{{ d | date: "%a %-d %b %Y" }}{% if e.time %} · {{ e.time }}{% endif %}</b>{% if e.place %} · {{ e.place }}{% endif %}</p>
+		{{ e.content | markdownify }}
+		<div class="rsvp">{% if e.link %}{% capture spec %}{{ L.rsvp }} | {{ e.link }}{% endcapture %}{% include button.html spec=spec class="btn mini" %}{% endif %}</div>
+		<div class="recap"><span class="stamp">{{ L.stamp }}</span>{% if e.recap %}{% capture spec %}{{ L.recap }} | {{ e.recap }}{% endcapture %}{% include button.html spec=spec class="btn mini" %}{% endif %}</div>
+	</div>
+</div>

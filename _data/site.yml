@@ -1,0 +1,9 @@
+# Used on every page.
+title: Silly Sound Systems
+description: Silly Sound Systems, a sound system collective.
+logo:                       # one line per entry, the logo breaks there
+  - Silly Sound
+  - Systems
+footer: "© Silly Sound Systems · placeholder footer text"
+email: hello@example.com    # used by the contact page when no form service is set
+formspree:                  # optional: paste a Formspree form id (like xyzabcde) to get a real contact form

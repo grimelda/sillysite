@@ -1,0 +1,29 @@
+---
+layout: default
+---
+{% comment %}
+	Events are files in content/_events/. The "day" setting decides the block they appear in.
+	This list is sorted at build time, and agenda.js sorts it again with the visitor's date,
+	so events move from "Coming up" to "Already happened" by themselves.
+{% endcomment %}
+{% assign L = site.data.agenda %}
+{% assign today = site.time | date: "%Y-%m-%d" %}
+{% assign sorted = site.events | sort: "day" %}
+{% assign n_up = 0 %}{% assign n_past = 0 %}
+{% for e in sorted %}{% assign d = e.day | date: "%Y-%m-%d" %}{% if d >= today %}{% assign n_up = n_up | plus: 1 %}{% else %}{% assign n_past = n_past | plus: 1 %}{% endif %}{% endfor %}
+<main class="page">
+	{% include hero.html title=page.title bubble=page.bubble color=page.color side=page.side %}
+	{% include extra.html body=content %}
+
+	<div class="panel yellow" id="upcoming">
+		<h2>{{ L.upcoming }}</h2>
+		<p class="none"{% if n_up > 0 %} hidden{% endif %}>{{ L.none }}</p>
+		{% for e in sorted %}{% assign d = e.day | date: "%Y-%m-%d" %}{% if d >= today %}{% include event.html e=e d=d %}{% endif %}{% endfor %}
+	</div>
+
+	<div class="panel past" id="past"{% if n_past == 0 %} hidden{% endif %}>
+		<h2>{{ L.past }}</h2>
+		{% assign newest_first = sorted | reverse %}
+		{% for e in newest_first %}{% assign d = e.day | date: "%Y-%m-%d" %}{% if d < today %}{% include event.html e=e d=d %}{% endif %}{% endfor %}
+	</div>
+</main>

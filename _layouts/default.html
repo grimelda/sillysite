@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+	<title>{% if page.url == "/" %}{{ site.data.site.title }}{% else %}{{ page.title }} · {{ site.data.site.title }}{% endif %}</title>
+	<meta name="description" content="{{ site.data.site.description | escape }}">
+	{% assign css_files = "tokens,base,components,pages,clock,effects" | split: "," %}
+	{% for name in css_files %}<link rel="stylesheet" href="{{ '/assets/css/' | append: name | append: '.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+	{% endfor %}
+</head>
+<body>
+<div class="wrap">
+
+	<header>
+		<a class="logo" href="{{ '/' | relative_url }}" aria-label="{{ site.data.site.title | escape }}">
+			{% include logo.html %}
+		</a>
+		<nav aria-label="Main menu">
+			{% include nav.html %}
+		</nav>
+	</header>
+
+	{{ content }}
+
+	{% include clock.html %}
+
+	<footer>
+		<div class="reg" aria-hidden="true">
+			<em>⊕</em><i style="background:#00e5ff"></i><i style="background:#ff2bb5"></i><i style="background:#ffe81a"></i><i style="background:#140a26"></i><em>⊕</em>
+		</div>
+		{{ site.data.site.footer }}
+	</footer>
+
+</div>
+
+<script>window.SILLY_CALLOUTS = {{ site.data.callouts | jsonify }};</script>
+{% assign js_files = "main,clock,effects,callouts" | split: "," %}
+{% for name in js_files %}<script src="{{ '/assets/js/' | append: name | append: '.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+{% endfor %}
+{% if page.layout == "merch" %}<script src="{{ '/assets/js/merch.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>{% endif %}
+{% if page.layout == "agenda" %}<script src="{{ '/assets/js/agenda.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>{% endif %}
+</body>
+</html>

@@ -1,0 +1,7 @@
+{% comment %} Product mock-up for the merch page. Parameters: shape (round, burst, rect, tote, tote-big, tee, tank, crop), bag (colour, optional). {% endcomment %}
+{% case include.shape %}
+{% when "round", "burst", "rect" %}<div class="art s-{{ include.shape }}"></div>
+{% when "tote", "tote-big" %}<div class="tote{% if include.shape == 'tote-big' %} big{% endif %}"{% if include.bag %} style="--bag:{{ include.bag }}"{% endif %}><div class="art"></div></div>
+{% when "tee", "tank", "crop" %}<div class="{{ include.shape }}"{% if include.bag %} style="--bag:{{ include.bag }}"{% endif %}><div class="art"></div></div>
+{% else %}<div class="ph">[ {{ include.shape }} ]</div>
+{% endcase %}

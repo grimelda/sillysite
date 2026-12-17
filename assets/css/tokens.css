@@ -1,0 +1,28 @@
+/* TOKENS: colours, fonts and dark mode. Change the look of the whole site here. */
+:root{
+	/* palette */
+	--bg:#efe8dc;          /* china clay */
+	--paper:#fffaf0;
+	--ink:#1a1030;
+	--text:#1a1030;
+	--purple:#6b2fd0;
+	--pink:#ff3d9a;
+	--yellow:#ffd91a;
+	--cyan:#19c6ff;
+	--green:#43e08a;
+	--orange:#ff7a1a;
+	--deep:#2a0d5e;        /* deep purple for outlines */
+	--shadow:#1a1030;      /* hard drop shadows */
+
+	/* fonts: normal text is a system font, Comic Sans is the joke */
+	--head:"Arial Black","Helvetica Neue",Arial,sans-serif;
+	--joke:"Comic Sans MS","Comic Sans","Comic Neue","Chalkboard SE",cursive;
+
+	box-sizing:border-box;
+	padding-top:env(safe-area-inset-top,0px);
+	padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+	:root:not([data-theme="light"]){color-scheme:dark;--bg:#1a1030;--paper:#2b1c4d;--ink:#f3ecdf;--text:#f3ecdf;--shadow:#000}
+}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#1a1030;--paper:#2b1c4d;--ink:#f3ecdf;--text:#f3ecdf;--shadow:#000}

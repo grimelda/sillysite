@@ -1,0 +1,13 @@
+{% comment %} The clock at the bottom of every page. clock.js adds the numerals and moves the hands (silly = hours, systems = minutes, sound = seconds). {% endcomment %}
+<section class="clockwrap">
+	<div class="clock" aria-hidden="true">
+		<div class="rg c"></div><div class="rg m"></div><div class="rg y"></div>
+		<div class="face" id="fc">
+			<div class="ticks c"></div><div class="ticks m"></div><div class="ticks y"></div>
+		</div>
+		<div class="hand h" id="hh" data-word="silly"></div>
+		<div class="hand m" id="mm" data-word="systems"></div>
+		<div class="hand sc" id="ss" data-word="sound"></div>
+		<div class="pin"></div>
+	</div>
+</section>

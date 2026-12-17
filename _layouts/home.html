@@ -1,0 +1,12 @@
+---
+layout: default
+---
+<main class="page">
+	{% include hero.html title=page.title bubble=page.bubble color=page.color side=page.side %}
+	{% include extra.html body=content %}
+	{% include block.html id="home-philosophy" %}
+	<div class="grid">
+		{% for item in site.principles %}{% include panel.html doc=item tag="h3" %}{% endfor %}
+	</div>
+	{% include block.html id="home-cta" %}
+</main>

@@ -1,0 +1,3 @@
+{% capture lines %}{% for l in site.data.site.logo %}{{ l }}{% unless forloop.last %}<br>{% endunless %}{% endfor %}{% endcapture %}
+{% assign layers = "c,m,y" | split: "," %}
+{% for layer in layers %}<span class="{{ layer }}" aria-hidden="true">{{ lines }}</span>{% endfor %}

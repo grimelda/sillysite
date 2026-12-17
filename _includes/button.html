@@ -1,0 +1,4 @@
+{% comment %} "Label | target" becomes a button. Parameters: spec, class (optional). {% endcomment %}
+{% assign parts = include.spec | split: "|" %}
+{% assign url = parts[1] | strip %}
+<a class="{{ include.class | default: 'btn' }}" href="{% if url contains '://' or url contains 'mailto:' %}{{ url }}{% else %}{{ url | relative_url }}{% endif %}">{{ parts[0] | strip }}</a>

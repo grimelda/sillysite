@@ -1,0 +1,30 @@
+# Site settings. You rarely need to touch this file.
+# Texts live in /content, page titles in /pages, menu and callouts in /_data.
+
+title: Silly Sound Systems
+url: "https://sillysystems.org"   # your domain (used for absolute links)
+baseurl: ""                       # keep empty when you use a custom domain
+markdown: kramdown
+future: true                      # show events with a date in the future
+
+# All editable collections live in /content (folders starting with _ are collections)
+collections_dir: content
+collections:
+  blocks:     { output: false }   # single text blocks (philosophy, intros, ...)
+  principles: { output: false }
+  products:   { output: false }
+  gatherings: { output: false }
+  events:     { output: false }
+  causes:     { output: false }
+  designs:    { output: false }
+  merch:      { output: false }
+
+# Files that are not part of the website
+exclude:
+  - README.md
+  - content/README.md
+  - Gemfile
+  - Gemfile.lock
+  - redirects
+  - node_modules
+  - vendor

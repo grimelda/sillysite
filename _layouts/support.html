@@ -1,0 +1,31 @@
+---
+layout: default
+---
+<main class="page">
+	{% include hero.html title=page.title bubble=page.bubble color=page.color side=page.side %}
+	{% include extra.html body=content %}
+	{% include block.html id="support-intro" %}
+
+	<div class="grid">
+		{% include block.html id="support-direct" tag="h3" %}
+		{% for item in site.causes %}
+			{% comment %} A card links to its page when a page in /pages has the setting  cause: <file name> {% endcomment %}
+			{% assign cause_page = site.pages | where: "cause", item.slug | first %}
+			{% assign spec = "" %}
+			{% if cause_page %}{% capture spec %}{{ item.read | default: "Read more" }} | {{ cause_page.url }}{% endcapture %}{% endif %}
+			{% include panel.html doc=item tag="h3" button=spec %}
+		{% endfor %}
+	</div>
+
+	{% assign merch_block = site.blocks | where: "slug", "support-merch" | first %}
+	{% if merch_block %}
+	<div class="panel pink" style="margin-top:56px">
+		<h2>{{ merch_block.title }}</h2>
+		{{ merch_block.content | markdownify }}
+		<div class="designs">
+			{% for design in site.designs %}<span class="art tile" data-look="{{ design.look }}" style="--art-text:{{ design.text | jsonify | escape }}"></span>{% endfor %}
+		</div>
+		{% if merch_block.button %}{% include button.html spec=merch_block.button %}{% endif %}
+	</div>
+	{% endif %}
+</main>

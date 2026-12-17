@@ -1,0 +1,5 @@
+{% comment %} Title box on a sunburst with a speech bubble floating beside it. Parameters: title, bubble, color, side (l or r). {% endcomment %}
+<div class="panel hero" style="--hc:var(--{{ include.color | default: 'yellow' }})">
+	<div class="inner"><h1>{{ include.title }}</h1></div>
+	{% if include.bubble and include.bubble != "" %}<div class="bubble float-{{ include.side | default: 'r' }}">{{ include.bubble }}</div>{% endif %}
+</div>
