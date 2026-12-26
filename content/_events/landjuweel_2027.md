@@ -1,6 +1,6 @@
 ---
 title: Landjuweel 2027
-day: "Aug 12 - 15"
+day: "Aug 12 - 15 2027"
 place: Ruigoord
 link: /contact/
 ---
