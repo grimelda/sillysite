@@ -52,6 +52,8 @@ Adding things (copy an existing file in the same folder and change it):
   - `date: 2027-08-12` is hidden and used for sorting and for moving the event from "Coming up" to "Already happened". For a date that is still tba, use the first day of the month (`2027-03-01`).
   - Optional `end: 2027-08-15` keeps a multi-day event under "Coming up" until its last day.
   - If `day:` is itself a date like `"2027-03-06"`, you can leave `date:` out.
+  - `content/_events/_template.md` is a blank event to copy.
+  - **Hide an event** without deleting it: add the line `published: false` to its settings. Changing the file extension does not hide it, because the site reads every file in the folder that has settings. To remove it for good, delete the file.
 - **Product, gathering, principle:** copy a file in its folder. Photo: put it in `content/images/` and add `image: name.jpg`.
 - **Fundraiser for an outside party:** copy `content/_causes/lebanon.md` to `nepal.md` (causes are listed in file-name order). Then copy `pages/support-lebanon.md` to `pages/support-nepal.md` and change `permalink: /support/nepal/`, `title:` and `cause: nepal`. The card on the Support page then links to the new page.
 - **Merch product:** copy a file in `content/_merch/`. `group:` is stickers, totes or shirts. `shape:` is round, burst, rect (stickers), tote, tote-big (totes), tee, tank, crop (shirts). `order:` is where the Order button goes.
