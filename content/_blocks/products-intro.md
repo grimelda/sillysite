@@ -1,5 +1,6 @@
 ---
 color: yellow
-button: "Ask about a booking | /contact/"
+button: "organising gatherings"
 ---
-Placeholder intro: one or two sentences about the sound we deliver.
+
+Doing it all together is the cure. Come join us aboard this arc of silliness- you're welcome if you... want to? Anyone is welcome of course.
