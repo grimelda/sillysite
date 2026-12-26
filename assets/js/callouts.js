@@ -42,20 +42,39 @@
 			}
 			wrap.appendChild(el);
 
-			/* sit on the edge of a random visible block: 0 right, 1 left, 2 top, 3 bottom */
-			var box = panels[Math.floor(R() * panels.length)].getBoundingClientRect();
+			/* Find a spot on the edge of a visible block. Try a number of random spots and keep the best:
+			   never on top of another callout (if there's no free spot, this one is skipped), and
+			   covering as little as possible of titles, links and form fields. */
 			var wr = wrap.getBoundingClientRect();
-			var w = el.offsetWidth, h = el.offsetHeight, side = Math.floor(R() * 4), x, y;
-			if (side === 0) { x = box.right - w * U(.25, .5); y = U(box.top - h * .2, box.bottom - h * .6); }
-			else if (side === 1) { x = box.left - w * U(.5, .75); y = U(box.top - h * .2, box.bottom - h * .6); }
-			else if (side === 2) { x = U(box.left, box.right - w * .6); y = box.top - h * U(.5, .7); }
-			else { x = U(box.left, box.right - w * .6); y = box.bottom - h * U(.25, .45); }
-			// keep the whole callout inside the page, also on narrow phone screens
-			var vw = document.documentElement.clientWidth;
+			var w = el.offsetWidth, h = el.offsetHeight, vw = document.documentElement.clientWidth, vh = window.innerHeight;
 			var m = 14 + h * .1; // room for the tilt and the wobble
-			x = Math.max(m, Math.min(x, vw - w - m));
-			el.style.left = (x - wr.left) + "px";
-			el.style.top = (y - wr.top) + "px";
+			var others = [].map.call(document.querySelectorAll(".pop:not(.out)"), function (o) { return o === el ? null : o.getBoundingClientRect(); }).filter(Boolean);
+			var keep = [].map.call(document.querySelectorAll("h1,h2,h3,.strip,a,button,input,textarea,select,label,.num"), function (k) { return k.getBoundingClientRect(); })
+				.filter(function (r) { return r.width && r.bottom > 0 && r.top < vh; });
+			function overlap(x, y, r, pad) {
+				var ox = Math.min(x + w + pad, r.right) - Math.max(x - pad, r.left);
+				var oy = Math.min(y + h + pad, r.bottom) - Math.max(y - pad, r.top);
+				return ox > 0 && oy > 0 ? ox * oy : 0;
+			}
+			var best = null, bestCost = Infinity;
+			for (var t = 0; t < 40; t++) {
+				var box = panels[Math.floor(R() * panels.length)].getBoundingClientRect();
+				var side = Math.floor(R() * 4), x, y;
+				if (side === 0) { x = box.right - w * U(.25, .5); y = U(box.top - h * .2, box.bottom - h * .6); }
+				else if (side === 1) { x = box.left - w * U(.5, .75); y = U(box.top - h * .2, box.bottom - h * .6); }
+				else if (side === 2) { x = U(box.left, box.right - w * .6); y = box.top - h * U(.5, .7); }
+				else { x = U(box.left, box.right - w * .6); y = box.bottom - h * U(.25, .45); }
+				x = Math.max(m, Math.min(x, vw - w - m));
+				if (y < 10 || y + h > vh - 10) { continue; }                 // fully on screen
+				if (others.some(function (r) { return overlap(x, y, r, 24); })) { continue; } // never on another callout
+				var cost = 0;
+				keep.forEach(function (r) { cost += overlap(x, y, r, 8); });
+				if (cost < bestCost) { bestCost = cost; best = [x, y]; if (!cost) { break; } }
+			}
+			if (bestCost > w * h * .06) { best = null; } // would hide too much: rather show nothing
+			if (!best) { el.remove(); setTimeout(pop, U(1200, 2400)); return; }
+			el.style.left = (best[0] - wr.left) + "px";
+			el.style.top = (best[1] - wr.top) + "px";
 
 			setTimeout(function () {
 				el.classList.add("out");

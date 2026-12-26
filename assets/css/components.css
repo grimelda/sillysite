@@ -62,6 +62,7 @@
 	padding:16px 28px 18px;background:#fff;color:#1a1030;border:3px solid #1a1030;
 	border-radius:52% 48% 50% 50% / 60% 58% 42% 40%;
 	font-family:var(--joke);font-weight:700;font-size:14px;line-height:1.25;letter-spacing:.03em;text-transform:uppercase;text-align:center;
+	-webkit-text-stroke:.45px currentColor; /* a touch heavier than the bold */
 	filter:drop-shadow(3px 4px 0 rgba(26,16,48,.9));
 }
 /* the tail: an ink wedge, with a white wedge on top that also hides the oval's line where they meet */

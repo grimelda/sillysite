@@ -8,7 +8,7 @@
 .pop .bubble{margin:0;max-width:min(240px,calc(100vw - 48px));font-size:13px}
 .pop .sfx{transform:none}
 .pop .bubble q{quotes:none;display:block;font-weight:700}
-.pop .bubble .by{display:block;margin-top:5px;font-size:.85em;font-weight:400;font-style:italic;color:var(--purple)}
+.pop .bubble .by{display:block;margin-top:5px;font-size:.85em;font-style:italic;color:var(--purple);-webkit-text-stroke:.3px currentColor}
 .pop .bubble .by::before{content:"♪ "}
 
 /* shine: a sheen sweeps across a block once, when it first scrolls into view (effects.js adds .lit).
