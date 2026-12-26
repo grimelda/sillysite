@@ -1,11 +1,12 @@
 {% comment %} The menu. The current page is the menu item whose address matches the most of the page's address. {% endcomment %}
+{% assign menu = site.data.menu | where_exp: "i", "i.hidden != true" %}
 {% assign best = "" %}
-{% for item in site.data.menu %}
+{% for item in menu %}
 	{% if item.url == "/" %}{% if page.url == "/" %}{% assign best = item.url %}{% endif %}
 	{% elsif page.url contains item.url and item.url.size > best.size %}{% assign best = item.url %}{% endif %}
 {% endfor %}
 <ul id="nav">
-	{% for item in site.data.menu %}
+	{% for item in menu %}
 		<li{% if item.url == best %} class="is-current"{% endif %}><a href="{{ item.url | relative_url }}"{% if item.url == best %} aria-current="page"{% endif %}>{{ item.label }}</a></li>
 	{% endfor %}
 </ul>

@@ -1,6 +1,7 @@
 ---
 title: Klankbeeld
 color: cyan
+order: 20
 ---
 <a href="https://grimelda.github.io/klankbeeld/">Try it out now</a> · <a href="https://github.com/grimelda/klankbeeld">source code</a>
 

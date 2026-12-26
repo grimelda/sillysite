@@ -11,6 +11,7 @@ raised: 30940
 currency: "€"
 button: "Give on Donorbox | https://donorbox.org/help-displaced-families-in-lebanon"
 read: Read more
+order: 10
 ---
 More than a million people in Lebanon have been forced to leave their homes.
 

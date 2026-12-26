@@ -65,4 +65,11 @@ Adding things (copy an existing file in the same folder and change it):
 - **Visitor counts:** put your GoatCounter code after `goatcounter:` in `_data/site.yml` (instructions are there). Empty means nothing is counted.
 - **Menu:** `_data/menu.yml`. **Logo, footer, email:** `_data/site.yml`.
 
-You can edit files directly on github.com (open the file, click the pencil, "Commit changes"), or on your computer.
+## Editing in the browser
+
+Go to **sillysystems.org/admin** and choose **Sign In Using Access Token** (not "Sign In with GitHub", that one needs a login server we don't run). Every save is a commit to `main`, and the site updates a minute later.
+- Show or hide anything with its **Show on the website** switch. Menu items and tour stops have a **Hide** switch.
+- Change the order with the **Order** numbers (DIY=DIO items, fundraisers, merch), or by dragging in the lists (menu, tour, pop-ups).
+- Note: when the editor saves a file, it rewrites the settings part, so `#` notes written in that file are dropped. The hints in the editor explain each field instead.
+
+You can also edit files directly on github.com (open the file, click the pencil, "Commit changes"), or on your computer.

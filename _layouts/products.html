@@ -6,9 +6,10 @@ layout: default
 	{% include extra.html body=content %}
 	{% include block.html id="products-intro" %}
 	<div class="grid">
-		{% for item in site.products %}
+		{% assign items = site.products | sort: "order", "last" %}
+		{% for item in items %}
 		<div class="panel {{ item.color | default: 'cyan' }}">
-			{% if item.image %}<img class="photo" src="{{ '/content/images/' | append: item.image | relative_url }}" alt="{{ item.title | escape }}">{% else %}<div class="ph">[ photo ]</div>{% endif %}
+			{% if item.image %}{% assign img = item.image %}{% unless img contains '/' %}{% assign img = '/content/images/' | append: img %}{% endunless %}<img class="photo" src="{{ img | relative_url }}" alt="{{ item.title | escape }}">{% else %}<div class="ph">[ photo ]</div>{% endif %}
 			<h3>{{ item.title }}</h3>
 			{{ item.content | markdownify }}
 			{% if item.button %}{% include button.html spec=item.button %}{% endif %}

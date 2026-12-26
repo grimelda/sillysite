@@ -5,7 +5,8 @@ layout: default
 	Designs are files in content/_designs/, products are files in content/_merch/ (setting "group": stickers, totes or shirts).
 	Clicking a design button shows that design on every mock-up (merch.js).
 {% endcomment %}
-{% assign first = site.designs | first %}
+{% assign designs = site.designs | sort: "order", "last" %}
+{% assign first = designs | first %}
 {% assign intro = site.blocks | where: "slug", "merch-intro" | first %}
 {% assign groups = "stickers,totes,shirts" | split: "," %}
 <main class="page merch" data-look="{{ first.look | default: 'yellow-dots' }}" style="--art-text:{{ first.text | default: 'SILLY' | jsonify | escape }}">
@@ -16,14 +17,14 @@ layout: default
 
 	<div class="panel yellow">
 		<h2>{{ intro.title | default: "Pick a design" }}</h2>
-		<p>{% for d in site.designs %}<button class="dz" type="button" data-look="{{ d.look }}" data-text="{{ d.text | escape }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">{{ d.title }}</button>{% endfor %}</p>
+		<p>{% for d in designs %}<button class="dz" type="button" data-look="{{ d.look }}" data-text="{{ d.text | escape }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">{{ d.title }}</button>{% endfor %}</p>
 		{{ intro.content | markdownify }}
 	</div>
 
 	{% for g in groups %}
 	{% assign gid = "merch-" | append: g %}
 	{% assign gb = site.blocks | where: "slug", gid | first %}
-	{% assign products = site.merch | where: "group", g %}
+	{% assign products = site.merch | where: "group", g | sort: "position", "last" %}
 	<div class="panel{% if gb.color %} {{ gb.color }}{% endif %}">
 		<h2>{{ gb.title | default: g }}</h2>
 		{{ gb.content | markdownify }}

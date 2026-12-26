@@ -1,0 +1,729 @@
+# Sveltia CMS settings: the forms of the editor at /admin. Docs: https://sveltiacms.app/docs
+# Pinned editor version: 5.24.0 (admin/sveltia-cms.js). To update, replace that file and admin/chunks.
+backend:
+  name: github
+  repo: grimelda/sillysite
+  branch: main
+  commit_messages:
+    create: Add {{collection}} “{{slug}}” (in the editor)
+    update: Update {{collection}} “{{slug}}” (in the editor)
+    delete: Delete {{collection}} “{{slug}}” (in the editor)
+    uploadMedia: Upload “{{path}}” (in the editor)
+    deleteMedia: Delete “{{path}}” (in the editor)
+media_folder: assets/uploads
+public_folder: /assets/uploads
+site_url: https://sillysystems.org
+display_url: https://sillysystems.org
+output:
+  omit_empty_optional_fields: true
+collections:
+- name: events
+  label: Agenda events
+  label_singular: Event
+  folder: content/_events
+  extension: md
+  format: frontmatter
+  create: true
+  delete: true
+  slug: '{{fields.date}}-{{title}}'
+  summary: '{{day}} · {{title}}'
+  sortable_fields:
+  - date
+  - title
+  fields:
+  - name: title
+    label: Title
+    widget: string
+    required: true
+  - name: day
+    label: Date as shown
+    widget: string
+    required: true
+    hint: 'Any way you like: Aug 12 - 15 2027, March 2027 date tba, 2027-03-06'
+  - name: date
+    label: Sort date
+    widget: datetime
+    format: YYYY-MM-DD
+    time_format: false
+    required: true
+    hint: Hidden. Used for the order and for Coming up / Past events. For a date that is tba, use the 1st of the month.
+  - name: end
+    label: Last day
+    widget: datetime
+    format: YYYY-MM-DD
+    time_format: false
+    required: false
+    hint: Only for events of more than one day.
+  - name: time
+    label: Time
+    widget: string
+    required: false
+  - name: place
+    label: Place
+    widget: string
+    required: false
+  - name: link
+    label: Details link (while coming up)
+    widget: string
+    required: false
+  - name: recap
+    label: Photos / recap link (once past)
+    widget: string
+    required: false
+  - &id001
+    name: published
+    label: Show on the website
+    widget: boolean
+    default: true
+    required: false
+    hint: Switch off to hide it without deleting it.
+  - &id002
+    name: body
+    label: Text
+    widget: markdown
+    required: false
+- name: products
+  label: DIY=DIO items
+  label_singular: Item
+  folder: content/_products
+  extension: md
+  format: frontmatter
+  create: true
+  delete: true
+  slug: '{{title}}'
+  sortable_fields:
+  - order
+  - title
+  fields:
+  - name: title
+    label: Title
+    widget: string
+    required: true
+  - name: color
+    label: Colour
+    widget: select
+    options: &id003
+    - purple
+    - pink
+    - yellow
+    - cyan
+    - green
+    - orange
+    required: false
+  - &id004
+    name: order
+    label: Order
+    widget: number
+    value_type: int
+    required: false
+    hint: Lower numbers come first.
+  - name: image
+    label: Photo
+    widget: image
+    required: false
+    choose_url: false
+  - *id001
+  - *id002
+- name: causes
+  label: Fundraisers
+  label_singular: Fundraiser
+  folder: content/_causes
+  extension: md
+  format: frontmatter
+  create: true
+  delete: true
+  slug: '{{title}}'
+  sortable_fields:
+  - order
+  - title
+  fields:
+  - name: title
+    label: Title
+    widget: string
+    required: true
+  - name: color
+    label: Colour
+    widget: select
+    options: *id003
+    required: false
+  - *id004
+  - name: bubble
+    label: Short line
+    widget: string
+    required: false
+  - name: story_title
+    label: Story heading
+    widget: string
+    required: false
+  - *id002
+  - name: where_title
+    label: Money heading
+    widget: string
+    required: false
+  - name: where
+    label: Where the money goes
+    widget: text
+    required: false
+  - name: goal
+    label: Goal
+    widget: number
+    value_type: int
+    required: false
+  - name: raised
+    label: Raised so far
+    widget: number
+    value_type: int
+    required: false
+  - name: currency
+    label: Currency sign
+    widget: string
+    required: false
+  - name: button
+    label: Give link
+    widget: string
+    required: false
+    hint: Written as  Label | address , for example  Read more | /support/
+  - name: read
+    label: Read more text
+    widget: string
+    required: false
+  - *id001
+  description: For a new fundraiser to have its own page, a page file is also needed. Ask for help with that one.
+- name: merch
+  label: Merch products
+  label_singular: Merch product
+  folder: content/_merch
+  extension: md
+  format: frontmatter
+  create: true
+  delete: true
+  slug: '{{title}}'
+  summary: '{{group}} · {{title}}'
+  sortable_fields:
+  - group
+  - position
+  - title
+  fields:
+  - name: title
+    label: Title
+    widget: string
+    required: true
+  - name: group
+    label: Group
+    widget: select
+    options:
+    - stickers
+    - totes
+    - shirts
+  - name: position
+    label: Order
+    widget: number
+    value_type: int
+    required: false
+    hint: Lower numbers come first within the group.
+  - name: shape
+    label: Shape
+    widget: select
+    options:
+    - round
+    - burst
+    - rect
+    - tote
+    - tote-big
+    - tee
+    - tank
+    - crop
+  - name: bag
+    label: Colour of the bag or shirt
+    widget: string
+    required: false
+    hint: 'Like #1a1030 (optional)'
+  - name: price
+    label: Price
+    widget: string
+    required: false
+  - name: order
+    label: Order link
+    widget: string
+    required: false
+    hint: Where the order link goes once it's for sale (empty = contact page)
+  - *id001
+- name: designs
+  label: Merch designs
+  label_singular: Design
+  folder: content/_designs
+  extension: md
+  format: frontmatter
+  create: true
+  delete: true
+  slug: '{{title}}'
+  fields:
+  - name: title
+    label: Name
+    widget: string
+    required: true
+  - name: text
+    label: Printed text
+    widget: string
+    required: true
+  - name: look
+    label: Look
+    widget: select
+    options:
+    - yellow-dots
+    - cyan-rays
+    - pink-dots
+    - purple-rays
+    - green-dots
+  - *id004
+  - *id001
+- name: blocks
+  label: Text blocks
+  label_singular: Block
+  files:
+  - name: home-philosophy
+    label: 'Home: philosophy'
+    file: content/_blocks/home-philosophy.md
+    fields:
+    - &id005
+      name: title
+      label: Title
+      widget: string
+      required: false
+    - &id006
+      name: color
+      label: Colour
+      widget: select
+      options: *id003
+      required: false
+    - &id007
+      name: sfx
+      label: Burst text
+      widget: string
+      required: false
+      hint: A comic burst on the corner, like Hi! (leave empty for none)
+    - &id008
+      name: sfx_color
+      label: Burst colour
+      widget: select
+      options:
+      - pink
+      - yellow
+      - cyan
+      required: false
+    - &id009
+      name: button
+      label: Link
+      widget: string
+      required: false
+      hint: Written as  Label | address , for example  Read more | /support/
+    - *id001
+    - *id002
+  - name: home-tour
+    label: 'Home: tour intro'
+    file: content/_blocks/home-tour.md
+    fields:
+    - *id005
+    - *id006
+    - *id007
+    - *id008
+    - *id009
+    - *id001
+    - *id002
+  - name: products-intro
+    label: 'DIY=DIO: intro'
+    file: content/_blocks/products-intro.md
+    fields:
+    - *id005
+    - *id006
+    - *id007
+    - *id008
+    - *id009
+    - *id001
+    - *id002
+  - name: support-intro
+    label: 'Support: why support us'
+    file: content/_blocks/support-intro.md
+    fields:
+    - *id005
+    - *id006
+    - *id007
+    - *id008
+    - *id009
+    - *id001
+    - *id002
+  - name: support-kofi
+    label: 'Support: Ko-fi card'
+    file: content/_blocks/support-kofi.md
+    fields:
+    - *id005
+    - *id006
+    - *id007
+    - *id008
+    - *id009
+    - name: kofi
+      label: Ko-fi form address
+      widget: string
+      required: false
+      hint: The address that opens inside the card
+    - *id001
+    - *id002
+  - name: support-merch
+    label: 'Support: merch teaser'
+    file: content/_blocks/support-merch.md
+    fields:
+    - *id005
+    - *id006
+    - *id007
+    - *id008
+    - *id009
+    - *id001
+    - *id002
+  - name: merch-wip
+    label: 'Merch: under construction note'
+    file: content/_blocks/merch-wip.md
+    fields:
+    - *id005
+    - *id006
+    - *id007
+    - *id008
+    - *id009
+    - *id001
+    - *id002
+  - name: merch-intro
+    label: 'Merch: design picker text'
+    file: content/_blocks/merch-intro.md
+    fields:
+    - *id005
+    - *id006
+    - *id007
+    - *id008
+    - *id009
+    - *id001
+    - *id002
+  - name: merch-stickers
+    label: 'Merch: stickers heading'
+    file: content/_blocks/merch-stickers.md
+    fields:
+    - *id005
+    - *id006
+    - *id007
+    - *id008
+    - *id009
+    - *id001
+    - *id002
+  - name: merch-totes
+    label: 'Merch: tote bags heading'
+    file: content/_blocks/merch-totes.md
+    fields:
+    - *id005
+    - *id006
+    - *id007
+    - *id008
+    - *id009
+    - *id001
+    - *id002
+  - name: merch-shirts
+    label: 'Merch: shirts heading'
+    file: content/_blocks/merch-shirts.md
+    fields:
+    - *id005
+    - *id006
+    - *id007
+    - *id008
+    - *id009
+    - *id001
+    - *id002
+  - name: contact-form
+    label: 'Contact: form card'
+    file: content/_blocks/contact-form.md
+    fields:
+    - name: title
+      label: Title
+      widget: string
+      required: false
+    - name: color
+      label: Colour
+      widget: select
+      options: *id003
+      required: false
+    - *id001
+    - *id002
+    - name: google_form
+      label: Google Form address
+      widget: string
+      required: false
+      hint: 'In Google Forms: Send > link icon > copy'
+    - name: entry_name
+      label: 'Field number: name'
+      widget: string
+      required: false
+      hint: From Google Forms > ⋮ > Get pre-filled link (the number after entry.)
+    - name: entry_email
+      label: 'Field number: email'
+      widget: string
+      required: false
+    - name: entry_message
+      label: 'Field number: message'
+      widget: string
+      required: false
+    - name: label_name
+      label: 'Label: name'
+      widget: string
+      required: false
+    - name: label_email
+      label: 'Label: email'
+      widget: string
+      required: false
+    - name: label_message
+      label: 'Label: message'
+      widget: string
+      required: false
+    - name: send
+      label: Send link text
+      widget: string
+      required: false
+    - name: thanks
+      label: Text after sending
+      widget: string
+      required: false
+    - name: error
+      label: Text when sending fails
+      widget: string
+      required: false
+    - name: open
+      label: (embed only) open text
+      widget: string
+      required: false
+    - name: newtab
+      label: (embed only) new tab text
+      widget: string
+      required: false
+  - name: contact-find-us
+    label: 'Contact: find us'
+    file: content/_blocks/contact-find-us.md
+    fields:
+    - *id005
+    - *id006
+    - *id007
+    - *id008
+    - *id009
+    - *id001
+    - *id002
+- name: pages
+  label: Pages
+  files:
+  - name: home
+    label: Home
+    file: pages/home.md
+    fields: &id010
+    - name: layout
+      widget: hidden
+    - name: permalink
+      widget: hidden
+    - name: cause
+      widget: hidden
+    - name: title
+      label: Page title
+      widget: string
+      required: false
+    - name: bubble
+      label: Speech bubble
+      widget: string
+      required: false
+    - name: color
+      label: Colour
+      widget: select
+      options: *id003
+      required: false
+    - name: side
+      label: Bubble side
+      widget: select
+      options:
+      - label: left
+        value: l
+      - label: right
+        value: r
+      required: false
+    - name: back
+      label: Back link
+      widget: string
+      required: false
+      hint: 'Optional:  Label | address , shown on the tour line'
+    - *id001
+    - name: body
+      label: Extra block under the title
+      widget: markdown
+      required: false
+      hint: Leave empty for none.
+  - name: products
+    label: DIY=DIO
+    file: pages/products.md
+    fields: *id010
+  - name: agenda
+    label: Agenda
+    file: pages/agenda.md
+    fields: *id010
+  - name: support
+    label: Support
+    file: pages/support.md
+    fields: *id010
+  - name: support-lebanon
+    label: 'Support: Lebanon'
+    file: pages/support-lebanon.md
+    fields: *id010
+  - name: support-merch
+    label: Merch
+    file: pages/support-merch.md
+    fields: *id010
+  - name: contact
+    label: Contact
+    file: pages/contact.md
+    fields: *id010
+  - name: gatherings
+    label: Gatherings (hidden)
+    file: pages/gatherings.md
+    fields: *id010
+- name: lists
+  label: Menu, tour and pop-ups
+  files:
+  - name: menu
+    label: Menu
+    file: _data/menu.yml
+    fields:
+    - name: items
+      label: Menu items
+      widget: list
+      root: true
+      fields:
+      - name: label
+        label: Label
+        widget: string
+        required: true
+      - name: url
+        label: Address
+        widget: string
+        required: true
+      - name: hidden
+        label: Hide
+        widget: boolean
+        required: false
+  - name: tour
+    label: Tour (home contents and next stop)
+    file: _data/tour.yml
+    fields:
+    - name: stops
+      label: Stops, in order
+      widget: list
+      root: true
+      fields:
+      - name: title
+        label: Title
+        widget: string
+        required: true
+      - name: url
+        label: Address
+        widget: string
+        required: true
+      - name: color
+        label: Colour
+        widget: select
+        options: *id003
+        required: true
+      - name: text
+        label: Short text
+        widget: text
+        required: false
+      - name: wip
+        label: Under construction
+        widget: boolean
+        required: false
+      - name: hidden
+        label: Hide
+        widget: boolean
+        required: false
+  - name: callouts
+    label: Pop-up callouts
+    file: _data/callouts.yml
+    fields:
+    - name: bubbles
+      label: Speech bubbles
+      widget: list
+      field:
+        name: text
+        label: Text
+        widget: string
+        required: false
+    - name: bursts
+      label: Bursts
+      widget: list
+      field:
+        name: text
+        label: Text
+        widget: string
+        required: false
+  - name: agenda_words
+    label: Agenda words
+    file: _data/agenda.yml
+    fields:
+    - name: upcoming
+      label: Coming up heading
+      widget: string
+      required: false
+    - name: past
+      label: Past heading
+      widget: string
+      required: false
+    - name: none
+      label: Text when nothing is planned
+      widget: string
+      required: false
+    - name: stamp
+      label: Stamp on past events
+      widget: string
+      required: false
+    - name: rsvp
+      label: Details link text
+      widget: string
+      required: false
+    - name: recap
+      label: Recap link text
+      widget: string
+      required: false
+  - name: site
+    label: Site settings
+    file: _data/site.yml
+    fields:
+    - name: title
+      label: Site name
+      widget: string
+      required: false
+    - name: description
+      label: Description for search engines
+      widget: text
+      required: false
+    - name: logo
+      label: Logo lines
+      widget: list
+      field:
+        name: line
+        label: Line
+        widget: string
+        required: false
+    - name: footer
+      label: Footer text
+      widget: string
+      required: false
+    - name: email_user
+      label: 'Email: part before @'
+      widget: string
+      required: false
+    - name: email_domain
+      label: 'Email: part after @'
+      widget: string
+      required: false
+    - name: goatcounter
+      label: GoatCounter code
+      widget: string
+      required: false
+      hint: Empty = no visitor counting

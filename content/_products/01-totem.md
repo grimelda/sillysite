@@ -2,6 +2,7 @@
 title: TOTEM
 color: pink
 # image: totem.jpg     (put the photo in content/images/)
+order: 10
 ---
 Our own sound system, and still a work in progress. TOTEM is omnidirectional: it sends sound all around, so you dance around it instead of standing in front of it.
 

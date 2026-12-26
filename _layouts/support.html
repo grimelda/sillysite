@@ -24,7 +24,8 @@ layout: default
 			{% endif %}
 		</div>
 		{% endif %}
-		{% for item in site.causes %}
+		{% assign causes = site.causes | sort: "order", "last" %}
+		{% for item in causes %}
 			{% comment %} A card links to its page when a page in /pages has the setting  cause: <file name> {% endcomment %}
 			{% assign cause_page = site.pages | where: "cause", item.slug | first %}
 			<div class="panel {{ item.color | default: 'green' }}">
@@ -45,7 +46,7 @@ layout: default
 		<h2>{{ merch_block.title }}</h2>
 		{{ merch_block.content | markdownify }}
 		<div class="designs">
-			{% for design in site.designs %}<span class="art tile" data-look="{{ design.look }}" style="--art-text:{{ design.text | jsonify | escape }}"></span>{% endfor %}
+			{% assign designs = site.designs | sort: "order", "last" %}{% for design in designs %}<span class="art tile" data-look="{{ design.look }}" style="--art-text:{{ design.text | jsonify | escape }}"></span>{% endfor %}
 		</div>
 		{% if merch_block.button %}{% include button.html spec=merch_block.button %}{% endif %}
 	</div>

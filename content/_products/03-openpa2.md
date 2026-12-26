@@ -1,6 +1,7 @@
 ---
 title: openPA2
 color: green
+order: 30
 ---
 <a href="https://grimelda.github.io/openPA2/">Try it out now</a> (or the <a href="https://grimelda.github.io/openPA2/?demo">demo without hardware</a>) · <a href="https://github.com/grimelda/openPA2">source code</a>
 

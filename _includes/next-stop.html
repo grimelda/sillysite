@@ -2,7 +2,7 @@
 	"Next stop" card at the end of every page in the tour (_data/tour.yml), so visitors can click through the whole site.
 	The last stop leads back to the first.
 {% endcomment %}
-{% assign tour = site.data.tour %}
+{% assign tour = site.data.tour | where_exp: "s", "s.hidden != true" %}
 {% assign here = -1 %}
 {% for s in tour %}{% if s.url == page.url %}{% assign here = forloop.index0 %}{% endif %}{% endfor %}
 {% if here > -1 %}

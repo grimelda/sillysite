@@ -1,6 +1,7 @@
 ---
 title: openDSP-4x4
 color: orange
+order: 40
 ---
 <a href="https://grimelda.github.io/opendsp-4x4/">Try it out now</a> · <a href="https://github.com/grimelda/opendsp-4x4">source code</a>
 
