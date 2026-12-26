@@ -9,7 +9,7 @@ where: "Every donation goes straight to the Donorbox fundraiser \"Help forcefull
 goal: 40000
 raised: 30940
 currency: "€"
-button: "Donate on Donorbox | https://donorbox.org/help-displaced-families-in-lebanon"
+button: "Give on Donorbox | https://donorbox.org/help-displaced-families-in-lebanon"
 read: Read more
 ---
 More than a million people in Lebanon have been forced to leave their homes.

@@ -14,7 +14,6 @@ layout: default
 			<span class="num">{{ forloop.index0 }}</span>{% if s.wip %} <span class="wip">Under construction</span>{% endif %}<br>
 			<h3>{{ s.title }}</h3>
 			<p>{{ s.text }}</p>
-			<span class="btn mini">{{ s.next | default: "Go" }} →</span>
 		</a>
 		{% endunless %}{% endfor %}
 	</div>

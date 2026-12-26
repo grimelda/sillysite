@@ -80,6 +80,16 @@
 		s.setProperty("--mt", U(-6, 30).toFixed(0) + "px");
 	});
 
+	/* 3b. Each block and the clock carry their own print texture, shifted a bit so no two look the same */
+	document.querySelectorAll(".panel,.clock").forEach(function (el) {
+		var t = document.createElement("i");
+		t.className = "tex";
+		t.setAttribute("aria-hidden", "true");
+		t.style.setProperty("--tx", (R() * 128 | 0) + "px");
+		t.style.setProperty("--ty", (R() * 128 | 0) + "px");
+		el.appendChild(t);
+	});
+
 	/* 4. Menu links float at slightly different heights and angles */
 	document.querySelectorAll("#nav a").forEach(function (a) {
 		a.style.setProperty("--r", U(-4, 4).toFixed(1) + "deg");

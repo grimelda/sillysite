@@ -5,7 +5,7 @@
 .pop.out{animation:popout .25s ease-in both}
 @keyframes popin{from{transform:scale(.1) rotate(calc(var(--pr) - 25deg));opacity:0}to{transform:scale(1) rotate(var(--pr));opacity:1}}
 @keyframes popout{from{transform:scale(1) rotate(var(--pr));opacity:1}to{transform:scale(.1) rotate(calc(var(--pr) + 20deg));opacity:0}}
-.pop .bubble{margin:0;max-width:250px;font-size:15px;padding:10px 16px;border-radius:22px}
+.pop .bubble{margin:0;max-width:240px;font-size:13px}
 .pop .sfx{transform:none}
 
 /* shine: a sheen sweeps across a block once, when it first scrolls into view (effects.js adds .lit).

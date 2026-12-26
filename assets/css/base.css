@@ -7,9 +7,10 @@ img{max-width:100%;height:auto}
 
 /* print texture 1: three offset CMYK halftone screens (main.js draws them into --screens) */
 body::before{content:"";position:fixed;inset:-50%;z-index:-1;pointer-events:none;transform:rotate(15deg);background:var(--screens) 0 0/480px 480px;will-change:transform}
-/* print texture 2: textile weave and ink speckle over everything (main.js draws the speckle into --noise) */
+/* print texture 2: textile weave and ink speckle on the page background (main.js draws the speckle into --noise).
+   Every card and the clock carry their own copy (.tex), so the texture moves with them. */
 body::after{
-	content:"";position:fixed;inset:0;z-index:60;pointer-events:none;opacity:.5;will-change:transform;
+	content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.5;will-change:transform;
 	background:
 		repeating-linear-gradient(0deg,rgba(0,0,0,.05) 0 1px,transparent 1px 3px),
 		repeating-linear-gradient(90deg,rgba(0,0,0,.05) 0 1px,transparent 1px 3px),
@@ -39,7 +40,7 @@ header{display:flex;flex-direction:column;align-items:center;gap:18px;padding:12
 	border:3px solid var(--bd,var(--purple));box-shadow:4px 4px 0 var(--shadow);
 	transform:translateY(var(--y,0)) rotate(var(--r,0deg));display:inline-block;
 }
-#nav a:hover{translate:-2px -4px}
+#nav a:hover{top:-4px}
 #nav li:nth-child(1) a{background:var(--yellow);color:#1a1030;--bd:#7a4a00}
 #nav li:nth-child(2) a{background:var(--cyan);color:#1a1030;--bd:#00596f}
 #nav li:nth-child(3) a{background:var(--green);color:#1a1030;--bd:#0b6b3a}
@@ -53,3 +54,8 @@ footer{margin:44px 0 20px;text-align:center;font-weight:600}
 .reg{display:flex;justify-content:center;align-items:center;gap:6px;margin-bottom:10px}
 .reg i{width:26px;height:26px;border:2px solid var(--ink)}
 .reg em{font-style:normal;font-size:30px;line-height:1;margin:0 6px}
+
+/* the texture each card and the clock carry (main.js adds <i class="tex">) */
+.tex{position:absolute;inset:0;pointer-events:none;z-index:4;opacity:.5;border-radius:inherit;
+	background:repeating-linear-gradient(0deg,rgba(0,0,0,.05) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(0,0,0,.05) 0 1px,transparent 1px 3px),var(--noise,none) var(--tx,0) var(--ty,0)/128px 128px}
+.clock .tex{border-radius:50%;z-index:5}

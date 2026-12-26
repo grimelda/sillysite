@@ -1,69 +1,76 @@
-/* inertia.js: blocks drift behind when you scroll and float slowly back, each with its own weight,
-   swaying a little sideways. Callouts are lighter and floatier. Off when the visitor asked for reduced motion.
+/* inertia.js: everything on the page drifts a little with the scroll and floats back when you stop.
+   The drift follows the scroll: scroll faster and things lag further behind, scroll the other way and
+   they lag the other way. Each kind of thing has its own weight ("depth"): the logo and the clock barely
+   move, cards a bit more, callouts most. Off when the visitor asked their device for reduced motion.
 
-   How it stays light: only blocks on screen are moved, positions are read once per frame before anything
-   is written, and every block sits on its own GPU layer (will-change in components.css), so moving it
-   never repaints it.
+   How it stays light: only things on screen move, the scroll speed is read once per frame, nothing is
+   measured, and every moving thing sits on its own GPU layer (will-change in the CSS), so nothing repaints.
 
-   Tuning per block (random within these ranges):
-     drag   how much of the scroll a block is left behind by (0 to 1)
-     decay  how long that pull lasts (closer to 1 = longer)
-     spring how fast the block follows (smaller = slower, woozier)
-     damp   how smoothly it settles (smaller = less overshoot)
-     sway   sideways drift as a share of the up/down drift */
+   Tuning:
+     STRENGTH  pixels of drift per pixel-per-frame of scroll speed (the overall amount)
+     MAX       the drift never goes past this many pixels (soft limit)
+     SMOOTH    how quickly the scroll speed is followed (smaller = lazier, woozier)
+     depth     per kind of thing, below (1 = normal) */
 (function () {
 	"use strict";
 	if (window.matchMedia("(prefers-reduced-motion:reduce)").matches) { return; }
+	if (!("IntersectionObserver" in window)) { return; }
 	var U = Silly.U;
-	var MAX = 60; // soft limit in pixels
+	var STRENGTH = .55, MAX = 26, SMOOTH = .06;
 
+	var kinds = [ // selector, depth range, sideways sway range
+		[".logo", .25, .35, .05],
+		["#nav a", .5, .9, .12],
+		[".page .panel,.tour .panel", .6, 1.1, .08],
+		[".clock", .2, .3, 0],
+		[".dots", .4, .5, 0],
+		["footer", .3, .35, 0],
+		[".pop", 1.3, 1.7, .25]
+	];
 	function setup(el) {
-		if (!el._in) {
-			el._in = el.classList.contains("pop")
-				? { T: 0, d: 0, v: 0, drag: U(.3, .45), decay: U(.955, .97), spring: U(.008, .014), damp: U(.88, .9), sway: U(-.5, .5) }
-				: { T: 0, d: 0, v: 0, drag: U(.1, .22), decay: U(.93, .96), spring: U(.018, .034), damp: U(.83, .87), sway: U(-.18, .18) };
+		if (el._in) { return; }
+		for (var i = 0; i < kinds.length; i++) {
+			if (el.matches(kinds[i][0])) {
+				el._in = { d: 0, depth: U(kinds[i][1], kinds[i][2]), sway: U(-kinds[i][3], kinds[i][3]), lag: U(.75, 1.25) };
+				return;
+			}
 		}
-		return el._in;
+		el._in = { d: 0, depth: 1, sway: 0, lag: 1 };
 	}
 
-	/* keep a list of the elements that are on (or near) the screen */
 	var visible = new Set();
-	var io = "IntersectionObserver" in window ? new IntersectionObserver(function (entries) {
+	var io = new IntersectionObserver(function (entries) {
 		entries.forEach(function (e) {
 			if (e.isIntersecting) { visible.add(e.target); }
-			else { visible.delete(e.target); e.target.style.translate = ""; if (e.target._in) { e.target._in.T = e.target._in.d = e.target._in.v = 0; } }
+			else { visible.delete(e.target); e.target.style.translate = ""; e.target._in.d = 0; }
 		});
-	}, { rootMargin: "200px 0px" }) : null;
-	if (!io) { return; }
-	function watch(el) { if (!el._watched) { el._watched = true; setup(el); io.observe(el); } }
-	document.querySelectorAll(".page .panel:not(.hero),.tour .panel").forEach(watch);
-	/* callouts come and go: watch new ones as they appear */
+	}, { rootMargin: "150px 0px" });
+	function watch(el) { if (!el._in) { setup(el); io.observe(el); } }
+	kinds.forEach(function (k) { document.querySelectorAll(k[0]).forEach(watch); });
 	new MutationObserver(function (list) {
 		list.forEach(function (m) { m.addedNodes.forEach(function (n) { if (n.classList && n.classList.contains("pop")) { watch(n); visible.add(n); } }); });
 	}).observe(document.querySelector(".wrap") || document.body, { childList: true });
 
-	var lastY = window.scrollY, running = false;
+	var lastY = window.scrollY, speed = 0, running = false;
 	function frame() {
-		var y = window.scrollY, dy = y - lastY;
+		var y = window.scrollY;
+		var dy = y - lastY;
 		lastY = y;
-		var moving = false;
+		speed += (dy - speed) * SMOOTH * 2.5;          // the scroll speed, smoothed
+		var moving = Math.abs(speed) > .02 || dy !== 0;
 		visible.forEach(function (el) {
 			if (!el.isConnected) { visible.delete(el); return; }
 			var s = el._in;
-			s.T = (s.T + dy * s.drag) * s.decay;
-			s.v = (s.v + (s.T - s.d) * s.spring) * s.damp;
-			s.d += s.v;
-			if (Math.abs(s.d) < .05 && Math.abs(s.v) < .05 && Math.abs(s.T) < .05) {
-				if (s.d !== 0) { s.T = s.d = s.v = 0; el.style.translate = ""; }
-				return;
-			}
+			var target = speed * STRENGTH * s.depth;      // faster scroll = further behind
+			s.d += (target - s.d) * SMOOTH * s.lag;       // follow lazily, no overshoot
+			if (Math.abs(s.d) < .05 && !moving) { if (s.d) { s.d = 0; el.style.translate = ""; } return; }
 			moving = true;
-			var d = MAX * Math.tanh(s.d / MAX); // soft limit: eases out instead of hitting a wall
-			el.style.translate = (d * s.sway).toFixed(1) + "px " + d.toFixed(1) + "px";
+			var d = MAX * Math.tanh(s.d / MAX);
+			el.style.translate = (d * s.sway).toFixed(2) + "px " + d.toFixed(2) + "px";
 		});
-		if (moving || dy) { requestAnimationFrame(frame); } else { running = false; }
+		if (moving) { requestAnimationFrame(frame); } else { running = false; speed = 0; }
 	}
 	window.addEventListener("scroll", function () {
-		if (!running) { running = true; requestAnimationFrame(frame); }
+		if (!running) { running = true; lastY = lastY || window.scrollY; requestAnimationFrame(frame); }
 	}, { passive: true });
 })();

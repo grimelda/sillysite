@@ -1,7 +1,7 @@
 /* PAGES: agenda, fundraisers, merch */
 
 /* ---- agenda ---- */
-.ev{display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap}
+.ev{display:flex;gap:20px;align-items:center;justify-content:center;flex-wrap:wrap}
 .events{margin:56px 0}
 .events>.strip{margin:0 auto 4px;display:table}
 #upcoming .ev{background:var(--yellow);color:#1a1030;--bd:#7a4a00}
@@ -54,12 +54,11 @@
 
 /* agenda: an event row shows the button in "Coming up" and the stamp in "Already happened" */
 #upcoming .recap,#past .rsvp{display:none}
-.panel.none{text-align:center}
+
 
 /* ---- home: table of contents, and the "next stop" card at the end of every page ---- */
 .toc .stop,.next-stop{display:block;text-decoration:none;color:inherit;transition:box-shadow .15s}
 .toc .stop:hover,.next-stop:hover{box-shadow:12px 12px 0 var(--shadow)}
-.toc .stop .btn{margin-top:6px}
 .tour{margin:64px 0 10px}
 .next-stop h2{font-size:clamp(22px,4.4vw,34px)}
 .dots{display:flex;justify-content:center;gap:12px;margin:8px 0 0}
@@ -69,12 +68,14 @@
 /* ---- support: Ko-fi card stays small; the donation form opens inside it ---- */
 .kofi-embed,.form-embed{margin-top:8px}
 .kofi-embed summary,.form-embed summary{list-style:none;display:inline-block}
+.kofi-embed[open] summary::after,.form-embed[open] summary::after{content:" ↓"}
 .kofi-embed summary::-webkit-details-marker,.form-embed summary::-webkit-details-marker{display:none}
 .kofi-embed iframe{display:block;width:100%;max-width:100%;border:4px solid var(--bd,var(--purple));background:#f9f9f9;margin-top:12px}
 .form-embed iframe{display:block;width:100%;border:4px solid var(--bd,var(--purple));background:#fff;margin-top:12px}
 .form-embed[open]{width:100%}
 .contact-card:has(.form-embed[open]){flex-basis:100%}
 .panel .small{font-size:14px;margin-top:6px}
+.panel .meter{margin-left:auto;margin-right:auto;max-width:420px}
 .panel .small a{color:inherit}
 .dots-label{text-align:center;font-size:14px;margin:10px auto 0;max-width:520px}
 .wip{display:inline-block;background:#1a1030;color:#ffd91a;font-family:var(--joke);font-weight:900;font-size:13px;padding:2px 10px;margin-left:6px;text-transform:uppercase;transform:rotate(2deg);border:2px dashed #ffd91a}

@@ -1,6 +1,6 @@
 ---
 title: Merch
-button: "Peek at the merch (under construction) | /support/merch/"
+button: "Merch (under construction) | /support/merch/"
 ---
 We all make it together, come join or flaunt all the good stuff :) 
 
