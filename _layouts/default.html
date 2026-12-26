@@ -12,7 +12,8 @@
 		- robots, tdm-reservation: ask AI systems not to use this site (see robots.txt and ai.txt). Search engines stay allowed.
 	{% endcomment %}
 	<meta name="referrer" content="no-referrer">
-	<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src https://ko-fi.com https://docs.google.com; form-action 'self' https://docs.google.com; base-uri 'self'; object-src 'none'">
+	{% assign gc = site.data.site.goatcounter | strip %}{% if gc != "" %}{% capture gc_url %}https://{{ gc }}.goatcounter.com{% endcapture %}{% endif %}
+	<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: {{ gc_url }}; font-src 'self'; connect-src 'self' {{ gc_url }}; frame-src https://ko-fi.com https://docs.google.com; form-action 'self' https://docs.google.com; base-uri 'self'; object-src 'none'">
 	<meta name="robots" content="noai, noimageai">
 	<meta name="tdm-reservation" content="1">
 	{% assign css_files = "tokens,base,components,pages,clock,effects" | split: "," %}
@@ -51,6 +52,8 @@
 {% assign js_files = "main,clock,effects,callouts,inertia,embeds" | split: "," %}
 {% for name in js_files %}<script src="{{ '/assets/js/' | append: name | append: '.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 {% endfor %}
+{% comment %} Visitor count (GoatCounter, cookieless). Its script is a copy kept on this site, so nothing loads from elsewhere. {% endcomment %}
+{% if gc_url %}<script data-goatcounter="{{ gc_url }}/count" async src="{{ '/assets/js/goatcounter-count.js' | relative_url }}"></script>{% endif %}
 {% if page.layout == "merch" %}<script src="{{ '/assets/js/merch.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>{% endif %}
 {% if page.layout == "agenda" %}<script src="{{ '/assets/js/agenda.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>{% endif %}
 </body>

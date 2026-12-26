@@ -62,6 +62,7 @@ Adding things (copy an existing file in the same folder and change it):
 - **Home page table of contents and the "Next stop" card at the bottom of each page:** `_data/tour.yml` (order, colours and short texts).
 - **Contact form:** a Google Form, linked in `content/_blocks/contact-form.md`. Messages show up under Responses in Google Forms.
 - **Ko-fi card:** `content/_blocks/support-kofi.md`.
+- **Visitor counts:** put your GoatCounter code after `goatcounter:` in `_data/site.yml` (instructions are there). Empty means nothing is counted.
 - **Menu:** `_data/menu.yml`. **Logo, footer, email:** `_data/site.yml`.
 
 You can edit files directly on github.com (open the file, click the pencil, "Commit changes"), or on your computer.
