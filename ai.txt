@@ -1,0 +1,8 @@
+---
+layout: null
+permalink: /ai.txt
+---
+# Silly Sound Systems does not allow its text, images or designs to be used to train or feed AI systems.
+# Under EU law (Directive 2019/790, article 4) we reserve our rights to text and data mining.
+User-Agent: *
+Disallow: /

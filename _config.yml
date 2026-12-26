@@ -18,6 +18,10 @@ collections:
   designs:    { output: false }
   merch:      { output: false }
 
+# Folders starting with a dot that ARE part of the website
+include:
+  - .well-known
+
 # Files that are not part of the website
 exclude:
   - README.md

@@ -5,6 +5,16 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 	<title>{% if page.url == "/" %}{{ site.data.site.title }}{% else %}{{ page.title }} · {{ site.data.site.title }}{% endif %}</title>
 	<meta name="description" content="{{ site.data.site.description | escape }}">
+	{% comment %}
+		Privacy and "humans first" settings. No cookies, no trackers, no outside fonts or scripts.
+		- referrer: sites we link to are not told which page a visitor came from.
+		- CSP: the browser only runs our own scripts, and only Ko-fi and Google Forms may load inside the page.
+		- robots, tdm-reservation: ask AI systems not to use this site (see robots.txt and ai.txt). Search engines stay allowed.
+	{% endcomment %}
+	<meta name="referrer" content="no-referrer">
+	<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src https://ko-fi.com https://docs.google.com; form-action 'self' https://docs.google.com; base-uri 'self'; object-src 'none'">
+	<meta name="robots" content="noai, noimageai">
+	<meta name="tdm-reservation" content="1">
 	{% assign css_files = "tokens,base,components,pages,clock,effects" | split: "," %}
 	{% for name in css_files %}<link rel="stylesheet" href="{{ '/assets/css/' | append: name | append: '.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 	{% endfor %}
@@ -36,9 +46,9 @@
 
 </div>
 
-<script>window.SILLY_CALLOUTS = {{ site.data.callouts | jsonify }};</script>
-{% if page.layout == "contact" %}<script defer src="{{ '/assets/js/contact.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>{% endif %}
-{% assign js_files = "main,clock,effects,callouts,inertia" | split: "," %}
+<script type="application/json" id="callout-texts">{{ site.data.callouts | jsonify }}</script>
+
+{% assign js_files = "main,clock,effects,callouts,inertia,embeds" | split: "," %}
 {% for name in js_files %}<script src="{{ '/assets/js/' | append: name | append: '.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 {% endfor %}
 {% if page.layout == "merch" %}<script src="{{ '/assets/js/merch.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>{% endif %}

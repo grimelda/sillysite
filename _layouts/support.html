@@ -51,12 +51,3 @@ layout: default
 	</div>
 	{% endif %}
 </main>
-<script>
-/* Load the Ko-fi form only when someone opens it, so the page stays light */
-document.querySelectorAll(".kofi-embed").forEach(function (d) {
-	d.addEventListener("toggle", function () {
-		var f = d.querySelector("iframe");
-		if (d.open && !f.src) { f.src = f.getAttribute("data-src"); }
-	});
-});
-</script>

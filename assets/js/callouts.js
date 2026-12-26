@@ -2,7 +2,8 @@
    The texts come from _data/callouts.yml. */
 (function () {
 	"use strict";
-	var data = window.SILLY_CALLOUTS || {};
+	var data = {};
+	try { data = JSON.parse(document.getElementById("callout-texts").textContent); } catch (e) {}
 	var bubbles = data.bubbles || [];
 	var bursts = data.bursts || [];
 	var R = Silly.R, U = Silly.U;
