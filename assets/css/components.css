@@ -83,3 +83,7 @@ label{display:block;font-family:var(--head);font-size:13px;text-transform:upperc
 input,textarea{width:100%;font:inherit;font-family:var(--joke);padding:10px;border:3px solid var(--bd,var(--purple));background:transparent;color:var(--text)}
 textarea{min-height:140px}
 .hp{position:absolute;left:-9999px}
+
+/* Ko-fi widget on the Support page: keep it on a light card so it stays readable */
+.kofi-embed { border-radius: 6px; overflow: hidden; max-width: 100%; }
+.kofi-embed iframe { display: block; max-width: 100%; box-sizing: border-box; }

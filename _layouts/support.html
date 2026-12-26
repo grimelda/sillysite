@@ -17,6 +17,9 @@ layout: default
 		{% endfor %}
 	</div>
 
+	{% comment %} Ko-fi donation widget. Edit it in content/_blocks/support-kofi.md {% endcomment %}
+	<div style="margin-top:56px">{% include block.html id="support-kofi" %}</div>
+
 	{% assign merch_block = site.blocks | where: "slug", "support-merch" | first %}
 	{% if merch_block %}
 	<div class="panel pink" style="margin-top:56px">
