@@ -19,7 +19,13 @@
 			var ok = form.querySelector(".ok"), err = form.querySelector(".err"), btn = form.querySelector("button");
 			ok.hidden = err.hidden = true;
 			btn.disabled = true;
-			fetch(form.action, { method: "POST", mode: "no-cors", body: new FormData(form) })
+			var data = new FormData(form);
+			var prefix = form.getAttribute("data-prefix");
+			if (prefix) { // mark where the message came from, for example "[Merch idea] "
+				var msg = form.querySelector("textarea");
+				data.set(msg.name, prefix + msg.value);
+			}
+			fetch(form.action, { method: "POST", mode: "no-cors", body: data })
 				.then(function () { form.reset(); ok.hidden = false; })
 				.catch(function () { err.hidden = false; })
 				.then(function () { btn.disabled = false; });

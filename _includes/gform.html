@@ -1,0 +1,21 @@
+{% comment %}
+	Our own small form that sends to the Google Form (settings in content/_blocks/contact-form.md).
+	Parameters: F = the contact-form block, T = an optional block whose words override F's
+	(label_message, send, thanks, prefix). "prefix" is put in front of the message, so messages from
+	different pages can be told apart in Google Forms.
+{% endcomment %}
+{% assign F = include.F %}{% assign T = include.T %}
+{% assign gf = F.google_form | split: "?" | first %}
+			{% comment %}
+				Our own small form. It sends the answers to the Google Form (formResponse), so they still
+				arrive under Responses in Google Forms. embeds.js sends it and shows the thanks or error text.
+			{% endcomment %}
+			{% assign action = gf | replace: "/viewform", "/formResponse" %}
+			<form class="gform" action="{{ action }}" method="post"{% if T.prefix %} data-prefix="{{ T.prefix | escape }}"{% endif %}>
+				<label for="n">{{ F.label_name | default: "Name" }}</label><input id="n" name="entry.{{ F.entry_name }}" autocomplete="name">
+				<label for="e">{{ F.label_email | default: "Email" }}</label><input id="e" name="entry.{{ F.entry_email }}" type="email" autocomplete="email">
+				<label for="m">{{ T.label_message | default: F.label_message | default: "Message" }}</label><textarea id="m" name="entry.{{ F.entry_message }}" required></textarea>
+				<p><button class="btn" type="submit">{{ T.send | default: F.send | default: "Send" }}</button></p>
+				<p class="form-note ok" hidden>{{ T.thanks | default: F.thanks | default: "Sent! We will be in touch." }}</p>
+				<p class="form-note err" hidden>{{ F.error | default: "That didn't go through. Please try again later, or write to us by email." }}</p>
+			</form>

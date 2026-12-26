@@ -379,6 +379,63 @@ collections:
     - *id009
     - *id001
     - *id002
+  - name: merch-ideas
+    label: 'Merch: share your ideas form'
+    file: content/_blocks/merch-ideas.md
+    fields:
+    - name: title
+      label: Title
+      widget: string
+      required: false
+    - name: color
+      label: Colour
+      widget: select
+      options:
+      - purple
+      - pink
+      - yellow
+      - cyan
+      - green
+      - orange
+      required: false
+    - name: sfx
+      label: Burst text
+      widget: string
+      required: false
+    - name: sfx_color
+      label: Burst colour
+      widget: select
+      options:
+      - pink
+      - yellow
+      - cyan
+      required: false
+    - name: label_message
+      label: 'Label: message'
+      widget: string
+      required: false
+    - name: send
+      label: Send link text
+      widget: string
+      required: false
+    - name: thanks
+      label: Text after sending
+      widget: string
+      required: false
+    - name: prefix
+      label: Message starts with
+      widget: string
+      required: false
+      hint: So you can tell these messages apart in Google Forms
+    - name: published
+      label: Show on the website
+      widget: boolean
+      default: true
+      required: false
+    - name: body
+      label: Text
+      widget: markdown
+      required: false
   - name: merch-wip
     label: 'Merch: under construction note'
     file: content/_blocks/merch-wip.md

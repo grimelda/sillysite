@@ -45,9 +45,10 @@ layout: default
 	<div class="panel pink">
 		<h2>{{ merch_block.title }}</h2>
 		{{ merch_block.content | markdownify }}
-		<div class="designs">
-			{% assign designs = site.designs | sort: "order", "last" %}{% for design in designs %}<span class="art tile" data-look="{{ design.look }}" style="--art-text:{{ design.text | jsonify | escape }}"></span>{% endfor %}
-		</div>
+		{% assign designs = site.designs | sort: "order", "last" %}
+		{% if designs.size > 0 %}<div class="designs">
+			{% for design in designs %}<span class="art tile" data-look="{{ design.look }}" style="--art-text:{{ design.text | jsonify | escape }}"></span>{% endfor %}
+		</div>{% endif %}
 		{% if merch_block.button %}{% include button.html spec=merch_block.button %}{% endif %}
 	</div>
 	{% endif %}

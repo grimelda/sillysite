@@ -1,7 +1,5 @@
 ---
 title: Merch
-button: "Merch (under construction) | /support/merch/"
+button: "Share your merch ideas | /support/merch/"
 ---
-We all make it together, come join or flaunt all the good stuff :) 
-
-<b>Under construction:</b> the merch is still in development and not for sale yet.
+There's no merch for sale yet. We're dreaming up stickers, totes and shirts, and we'd love to hear your ideas.

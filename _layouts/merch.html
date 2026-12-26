@@ -15,16 +15,32 @@ layout: default
 
 	{% include block.html id="merch-wip" %}
 
+	{% comment %} "Share your merch ideas" card: the contact form, with its own words (content/_blocks/merch-ideas.md) {% endcomment %}
+	{% assign ideas = site.blocks | where: "slug", "merch-ideas" | first %}
+	{% assign F = site.blocks | where: "slug", "contact-form" | first %}
+	{% if ideas and F.entry_name and F.entry_email and F.entry_message %}
+	<div class="panel {{ ideas.color | default: 'pink' }}">
+		{% if ideas.sfx %}<span class="sfx{% if ideas.sfx_color == 'yellow' %} y{% elsif ideas.sfx_color == 'cyan' %} c{% endif %}" style="position:absolute;right:12px;top:-40px"><b>{{ ideas.sfx }}</b></span>{% endif %}
+		<h2>{{ ideas.title }}</h2>
+		{{ ideas.content | markdownify }}
+		{% include gform.html F=F T=ideas %}
+	</div>
+	{% endif %}
+
+	{% comment %} Designs and products show only when they are published (all hidden for now) {% endcomment %}
+	{% if designs.size > 0 and intro %}
 	<div class="panel yellow">
 		<h2>{{ intro.title | default: "Pick a design" }}</h2>
 		<p>{% for d in designs %}<button class="dz" type="button" data-look="{{ d.look }}" data-text="{{ d.text | escape }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">{{ d.title }}</button>{% endfor %}</p>
 		{{ intro.content | markdownify }}
 	</div>
+	{% endif %}
 
 	{% for g in groups %}
 	{% assign gid = "merch-" | append: g %}
 	{% assign gb = site.blocks | where: "slug", gid | first %}
 	{% assign products = site.merch | where: "group", g | sort: "position", "last" %}
+	{% if products.size > 0 %}
 	<div class="panel{% if gb.color %} {{ gb.color }}{% endif %}">
 		<h2>{{ gb.title | default: g }}</h2>
 		{{ gb.content | markdownify }}
@@ -40,6 +56,7 @@ layout: default
 			{% endfor %}
 		</div>
 	</div>
+	{% endif %}
 	{% endfor %}
 
 </main>
