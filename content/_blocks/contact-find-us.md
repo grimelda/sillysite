@@ -3,8 +3,8 @@ title: Find us
 color: yellow
 sfx: Hi!
 ---
-hello@example.com
+dev <at> silly systems <dot> org
 
-Placeholder phone
+phone: do we still use those? find us on insta!
 
-Placeholder city / region
+Based in Amsterdam
