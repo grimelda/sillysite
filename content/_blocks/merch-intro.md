@@ -1,4 +1,4 @@
 ---
-title: Pick a design
+title: We make stuff.. together
 ---
-Placeholder: tell people about the designs. Every design is available on every product.
+If you have an idea, lets do it!
