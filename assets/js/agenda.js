@@ -13,8 +13,10 @@
 	var events = [].slice.call(document.querySelectorAll(".ev"));
 	events.sort(function (a, b) { return a.getAttribute("data-day") < b.getAttribute("data-day") ? -1 : 1; });
 
-	var coming = events.filter(function (e) { return e.getAttribute("data-day") >= today; });
-	var gone = events.filter(function (e) { return e.getAttribute("data-day") < today; }).reverse(); // newest first
+	// data-last is the last day of the event (the same as data-day for one-day events)
+	var last = function (e) { return e.getAttribute("data-last") || e.getAttribute("data-day"); };
+	var coming = events.filter(function (e) { return last(e) >= today; });
+	var gone = events.filter(function (e) { return last(e) < today; }).reverse(); // newest first
 	coming.forEach(function (e) { upcoming.appendChild(e); });
 	gone.forEach(function (e) { past.appendChild(e); });
 

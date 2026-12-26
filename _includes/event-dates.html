@@ -1,0 +1,13 @@
+{% comment %}
+	Works out the hidden dates of one event (include.e) and sets:
+	  ev_start  the date used for sorting (YYYY-MM-DD)
+	  ev_last   the last day of the event, used for "Coming up" vs "Already happened"
+	  ev_exact  true when "day" is itself a YYYY-MM-DD date
+	"day" is the text visitors see. "date" (and optional "end") are hidden.
+{% endcomment %}
+{% assign ev_day = include.e.day | append: "" | strip %}
+{% assign ev_year = ev_day | slice: 0, 4 | plus: 0 %}
+{% assign ev_exact = false %}
+{% if ev_day.size == 10 and ev_year > 1900 %}{% assign ev_exact = true %}{% endif %}
+{% if ev_exact %}{% assign ev_start = ev_day %}{% else %}{% assign ev_start = include.e.date | date: "%Y-%m-%d" %}{% endif %}
+{% if include.e.end %}{% assign ev_last = include.e.end | date: "%Y-%m-%d" %}{% else %}{% assign ev_last = ev_start %}{% endif %}

@@ -6,6 +6,7 @@
 .ev .tx{flex:1 1 240px}
 .date{flex:none;width:92px;text-align:center;background:var(--bd,var(--purple));color:#fff;border:4px solid #fffaf0;box-shadow:4px 4px 0 var(--shadow);font-family:var(--head);line-height:1;padding:10px 4px;transform:rotate(-3deg)}
 .date b{display:block;font-size:42px;font-weight:400}
+.date.month b{font-size:30px;text-transform:uppercase;padding:6px 0}
 .date span{font-size:15px;letter-spacing:2px;text-transform:uppercase}
 .past{filter:saturate(.55)}
 .stamp{display:inline-block;font-family:var(--joke);font-weight:900;text-transform:uppercase;border:3px solid #1a1030;color:#1a1030;padding:2px 10px;margin-right:10px;transform:rotate(-4deg);opacity:.8}

@@ -2,15 +2,20 @@
 layout: default
 ---
 {% comment %}
-	Events are files in content/_events/. The "day" setting decides the block they appear in.
+	Events are files in content/_events/. "day" is the text that is shown; the hidden "date"
+	(and optional "end") decide the order and the block they appear in (see _includes/event-dates.html).
 	This list is sorted at build time, and agenda.js sorts it again with the visitor's date,
 	so events move from "Coming up" to "Already happened" by themselves.
 {% endcomment %}
 {% assign L = site.data.agenda %}
 {% assign today = site.time | date: "%Y-%m-%d" %}
-{% assign sorted = site.events | sort: "day" %}
+{% assign keys = "" | split: "" %}
+{% for e in site.events %}{% include event-dates.html e=e %}{% assign k = ev_start | append: "~" | append: forloop.index0 %}{% assign keys = keys | push: k %}{% endfor %}
+{% assign keys = keys | sort %}
+{% assign sorted = "" | split: "" %}
+{% for k in keys %}{% assign i = k | split: "~" | last | plus: 0 %}{% assign sorted = sorted | push: site.events[i] %}{% endfor %}
 {% assign n_up = 0 %}{% assign n_past = 0 %}
-{% for e in sorted %}{% assign d = e.day | date: "%Y-%m-%d" %}{% if d >= today %}{% assign n_up = n_up | plus: 1 %}{% else %}{% assign n_past = n_past | plus: 1 %}{% endif %}{% endfor %}
+{% for e in sorted %}{% include event-dates.html e=e %}{% if ev_last >= today %}{% assign n_up = n_up | plus: 1 %}{% else %}{% assign n_past = n_past | plus: 1 %}{% endif %}{% endfor %}
 <main class="page">
 	{% include hero.html title=page.title bubble=page.bubble color=page.color side=page.side %}
 	{% include extra.html body=content %}
@@ -18,12 +23,12 @@ layout: default
 	<div class="panel yellow" id="upcoming">
 		<h2>{{ L.upcoming }}</h2>
 		<p class="none"{% if n_up > 0 %} hidden{% endif %}>{{ L.none }}</p>
-		{% for e in sorted %}{% assign d = e.day | date: "%Y-%m-%d" %}{% if d >= today %}{% include event.html e=e d=d %}{% endif %}{% endfor %}
+		{% for e in sorted %}{% include event-dates.html e=e %}{% if ev_last >= today %}{% include event.html e=e %}{% endif %}{% endfor %}
 	</div>
 
 	<div class="panel past" id="past"{% if n_past == 0 %} hidden{% endif %}>
 		<h2>{{ L.past }}</h2>
 		{% assign newest_first = sorted | reverse %}
-		{% for e in newest_first %}{% assign d = e.day | date: "%Y-%m-%d" %}{% if d < today %}{% include event.html e=e d=d %}{% endif %}{% endfor %}
+		{% for e in newest_first %}{% include event-dates.html e=e %}{% if ev_last < today %}{% include event.html e=e %}{% endif %}{% endfor %}
 	</div>
 </main>
