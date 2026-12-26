@@ -1,9 +1,12 @@
 # Pop-up easter eggs that peek out from behind the blocks. Add as many lines as you like.
 bubbles:
-  - "Placeholder: write a silly sentence here."
-  - "Placeholder: something the movement believes."
-  - "Is this thing on?"
-  - "Placeholder: a tip for your next gathering."
+  - "Is this weird?"
+  - "Think first... or not?"
+  - "How do you turn this thing on?"
+  - "Silly"
+  - "(:"
+  - "n'importeqoui"
+  - "What is hip?"
 bursts:
   - "Boom!"
   - "Wub!"
