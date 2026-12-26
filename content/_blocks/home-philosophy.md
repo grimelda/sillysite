@@ -1,11 +1,12 @@
 ---
-title: Our philosophy
+title: Silly philosophy
 color: purple
-sfx: Boom!
+sfx: skkrtt!
 sfx_color: yellow
 ---
-Placeholder text. Write the heart of the movement here: why sound, why silly, why together. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.
 
-Placeholder second paragraph. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+These systems that surround us, that form us, that contain us.. are powerless in the face of silliness. 
 
-Placeholder third paragraph. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+We believe in doing things ourselves. Earnesty. Putting in the work. Believing in core values of dignity and sovereignty. But not taking ourselves too seriously.
+
+And definitely not taking the oppressive forces that contain us seriously at all.. because they crumble as soon as we let go of our belief in them and instead trust those around us.
