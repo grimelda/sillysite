@@ -42,7 +42,11 @@
 			else if (side === 1) { x = box.left - w * U(.5, .75); y = U(box.top - h * .2, box.bottom - h * .6); }
 			else if (side === 2) { x = U(box.left, box.right - w * .6); y = box.top - h * U(.5, .7); }
 			else { x = U(box.left, box.right - w * .6); y = box.bottom - h * U(.25, .45); }
-			el.style.left = Math.max(-10, Math.min(x - wr.left, wr.width - w * .55)) + "px";
+			// keep the whole callout inside the page, also on narrow phone screens
+			var vw = document.documentElement.clientWidth;
+			var m = 14 + h * .1; // room for the tilt and the wobble
+			x = Math.max(m, Math.min(x, vw - w - m));
+			el.style.left = (x - wr.left) + "px";
 			el.style.top = (y - wr.top) + "px";
 
 			setTimeout(function () {
