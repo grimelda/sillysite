@@ -1,5 +1,5 @@
 # The menu, in order. The colours follow the position (1 yellow, 2 cyan, 3 green, 4 orange, 5 purple, 6 pink).
-- label: Philosophy
+- label: Home
   url: /
 - label: DIY=DIO
   url: /products/

@@ -1,5 +1,5 @@
-/* callouts.js: comic speech bubbles and bursts that appear and vanish, tucked behind the blocks like easter eggs.
-   The texts come from content/callouts/bubbles.txt and bursts.txt (one per line). */
+/* callouts.js: comic speech bubbles and bursts that appear and vanish over the edges of the blocks.
+   The texts come from _data/callouts.yml. */
 (function () {
 	"use strict";
 	var data = window.SILLY_CALLOUTS || {};
@@ -33,7 +33,7 @@
 			}
 			wrap.appendChild(el);
 
-			/* peek out from behind a random visible block: 0 right, 1 left, 2 top, 3 bottom */
+			/* sit on the edge of a random visible block: 0 right, 1 left, 2 top, 3 bottom */
 			var box = panels[Math.floor(R() * panels.length)].getBoundingClientRect();
 			var wr = wrap.getBoundingClientRect();
 			var w = el.offsetWidth, h = el.offsetHeight, side = Math.floor(R() * 4), x, y;

@@ -2,7 +2,7 @@
 group: shirts
 title: Tank top
 shape: tank
-price: "Placeholder · € 0,00"
+price: "Price tba"
 bag: "#ff3d9a"
-# order: "https://example.org/shop"   (where the Order button goes)
+# order: "https://..."   (where the Order button goes; until then it goes to the contact page)
 ---

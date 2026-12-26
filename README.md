@@ -8,7 +8,6 @@ A static website built with Jekyll. Edit the plain text files in `content/`, `pa
 .
 ├── content/                 <<< YOUR TEXTS. One file per thing. (folders start with _ on purpose)
 │   ├── _blocks/             single text blocks: philosophy, intros, call to action, "find us", merch group titles
-│   ├── _principles/         the three principles on the home page
 │   ├── _products/           products
 │   ├── _gatherings/         types of gathering
 │   ├── _events/             agenda events (one file each)
@@ -54,13 +53,16 @@ Adding things (copy an existing file in the same folder and change it):
   - If `day:` is itself a date like `"2027-03-06"`, you can leave `date:` out.
   - `content/_events/_template.md` is a blank event to copy.
   - **Hide an event** without deleting it: add the line `published: false` to its settings. Changing the file extension does not hide it, because the site reads every file in the folder that has settings. To remove it for good, delete the file.
-- **Product, gathering, principle:** copy a file in its folder. Photo: put it in `content/images/` and add `image: name.jpg`.
+- **Product, gathering:** copy a file in its folder. Photo: put it in `content/images/` and add `image: name.jpg`.
 - **Fundraiser for an outside party:** copy `content/_causes/lebanon.md` to `nepal.md` (causes are listed in file-name order). Then copy `pages/support-lebanon.md` to `pages/support-nepal.md` and change `permalink: /support/nepal/`, `title:` and `cause: nepal`. The card on the Support page then links to the new page.
 - **Merch product:** copy a file in `content/_merch/`. `group:` is stickers, totes or shirts. `shape:` is round, burst, rect (stickers), tote, tote-big (totes), tee, tank, crop (shirts). `order:` is where the Order button goes.
 - **Merch design:** copy a file in `content/_designs/`. `text:` is printed on the product, `look:` is one of yellow-dots, cyan-rays, pink-dots, purple-rays, green-dots (more can be added in `assets/css/pages.css`).
 - **Pop-up callouts:** add lines to `_data/callouts.yml`.
 - **Page title and hero bubble:** the settings in `pages/<page>.md`. Text below the settings in a page file shows up as an extra block under the title.
-- **Menu:** `_data/menu.yml`. **Logo, footer, email:** `_data/site.yml`.
+- **Home page table of contents and the "Next stop" card at the bottom of each page:** `_data/tour.yml` (order, colours and short texts).
+- **Contact form:** texts in `content/_blocks/contact-form.md`, which also explains the one-time Formspree setup.
+- **Ko-fi card:** `content/_blocks/support-kofi.md`.
+- **Menu:** `_data/menu.yml`. **Logo, footer, email, Formspree id:** `_data/site.yml`.
 - **Contact form:** a static site cannot send mail by itself. Make a free form at formspree.io and paste its id into `formspree:` in `_data/site.yml`. Until then the contact page shows an "Email us" button.
 
 You can edit files directly on github.com (open the file, click the pencil, "Commit changes"), or on your computer.

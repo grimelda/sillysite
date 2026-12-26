@@ -2,7 +2,7 @@
 group: totes
 title: Big shopper
 shape: tote-big
-price: "Placeholder · € 0,00"
+price: "Price tba"
 bag: "#ffd91a"
-# order: "https://example.org/shop"   (where the Order button goes)
+# order: "https://..."   (where the Order button goes; until then it goes to the contact page)
 ---

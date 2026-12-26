@@ -23,6 +23,8 @@
 
 	{{ content }}
 
+	{% include next-stop.html %}
+
 	{% include clock.html %}
 
 	<footer>
@@ -35,7 +37,8 @@
 </div>
 
 <script>window.SILLY_CALLOUTS = {{ site.data.callouts | jsonify }};</script>
-{% assign js_files = "main,clock,effects,callouts" | split: "," %}
+{% if page.layout == "contact" %}<script defer src="{{ '/assets/js/contact.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>{% endif %}
+{% assign js_files = "main,clock,effects,callouts,inertia" | split: "," %}
 {% for name in js_files %}<script src="{{ '/assets/js/' | append: name | append: '.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 {% endfor %}
 {% if page.layout == "merch" %}<script src="{{ '/assets/js/merch.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>{% endif %}

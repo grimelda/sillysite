@@ -1,28 +1,47 @@
 ---
 layout: default
 ---
+{% comment %}
+	Support page: why, then Ko-fi (content/_blocks/support-kofi.md) and the fundraisers (content/_causes/), then the merch teaser.
+{% endcomment %}
+{% assign kofi = site.blocks | where: "slug", "support-kofi" | first %}
 <main class="page">
 	{% include hero.html title=page.title bubble=page.bubble color=page.color side=page.side %}
 	{% include extra.html body=content %}
 	{% include block.html id="support-intro" %}
 
 	<div class="grid">
-		{% include block.html id="support-direct" tag="h3" %}
+		{% if kofi %}
+		<div class="panel {{ kofi.color | default: 'cyan' }} kofi-card">
+			<h2>{{ kofi.title }}</h2>
+			{{ kofi.content | markdownify }}
+			{% if kofi.button %}{% include button.html spec=kofi.button %}{% endif %}
+			{% if kofi.kofi %}
+			<details class="kofi-embed">
+				<summary class="btn mini">Donate right here</summary>
+				<iframe data-src="{{ kofi.kofi | escape }}" title="Donate to Silly Sound Systems on Ko-fi" height="640" loading="lazy"></iframe>
+			</details>
+			{% endif %}
+		</div>
+		{% endif %}
 		{% for item in site.causes %}
 			{% comment %} A card links to its page when a page in /pages has the setting  cause: <file name> {% endcomment %}
 			{% assign cause_page = site.pages | where: "cause", item.slug | first %}
-			{% assign spec = "" %}
-			{% if cause_page %}{% capture spec %}{{ item.read | default: "Read more" }} | {{ cause_page.url }}{% endcapture %}{% endif %}
-			{% include panel.html doc=item tag="h3" button=spec %}
+			<div class="panel {{ item.color | default: 'green' }}">
+				<h2>{{ item.title }}</h2>
+				{% if item.bubble %}<p><b>{{ item.bubble }}</b></p>{% endif %}
+				{% if item.goal and item.goal > 0 %}{% assign pct = item.raised | default: 0 | times: 100 | divided_by: item.goal %}{% if pct > 100 %}{% assign pct = 100 %}{% endif %}
+				<div class="meter" role="img" aria-label="{{ pct }}% of the goal"><i style="width:{{ pct }}%"></i></div>
+				<p>{{ item.currency | default: "€" }} {{ item.raised }} raised of {{ item.currency | default: "€" }} {{ item.goal }}</p>{% endif %}
+				{% if cause_page %}<a class="btn" href="{{ cause_page.url | relative_url }}">{{ item.read | default: "Read more" }}</a>{% endif %}
+				{% if item.button %}{% include button.html spec=item.button class="btn mini" %}{% endif %}
+			</div>
 		{% endfor %}
 	</div>
 
-	{% comment %} Ko-fi donation widget. Edit it in content/_blocks/support-kofi.md {% endcomment %}
-	<div style="margin-top:56px">{% include block.html id="support-kofi" %}</div>
-
 	{% assign merch_block = site.blocks | where: "slug", "support-merch" | first %}
 	{% if merch_block %}
-	<div class="panel pink" style="margin-top:56px">
+	<div class="panel pink">
 		<h2>{{ merch_block.title }}</h2>
 		{{ merch_block.content | markdownify }}
 		<div class="designs">
@@ -32,3 +51,12 @@ layout: default
 	</div>
 	{% endif %}
 </main>
+<script>
+/* Load the Ko-fi form only when someone opens it, so the page stays light */
+document.querySelectorAll(".kofi-embed").forEach(function (d) {
+	d.addEventListener("toggle", function () {
+		var f = d.querySelector("iframe");
+		if (d.open && !f.src) { f.src = f.getAttribute("data-src"); }
+	});
+});
+</script>

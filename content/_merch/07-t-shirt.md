@@ -2,7 +2,7 @@
 group: shirts
 title: T-shirt
 shape: tee
-price: "Placeholder · € 0,00"
+price: "Price tba"
 bag: "#fffaf0"
-# order: "https://example.org/shop"   (where the Order button goes)
+# order: "https://..."   (where the Order button goes; until then it goes to the contact page)
 ---

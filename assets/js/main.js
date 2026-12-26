@@ -52,14 +52,16 @@
 		root.style.setProperty("--screens", 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")');
 	})();
 
-	/* 3. Blocks: slightly different tilt, width and position each time. Width follows the amount of text. */
+	/* 3. Blocks: slightly different tilt, width and position each time. Width follows the amount of text.
+	   Blocks sit around the middle, each pushed a random bit to the left or right. */
 	document.querySelectorAll(".panel").forEach(function (el) {
 		var s = el.style;
 		var chars = el.textContent.length;
 		var width = el.classList.contains("hero") ? 86 : Math.min(96, Math.max(46, 34 + chars * .15 + U(-5, 5)));
 		s.setProperty("--rot", U(-2.4, 2.4).toFixed(2) + "deg");
 		s.setProperty("--w", width.toFixed(0) + "%");
-		s.setProperty("--ml", (R() * (100 - width)).toFixed(0) + "%");
+		var room = (100 - width) / 2;
+		s.setProperty("--ml", (room + U(-.75, .75) * room).toFixed(0) + "%");
 		s.setProperty("--fb", (el.querySelector("form") ? 380 : Math.min(400, Math.max(230, 150 + chars * 1.1 + U(-20, 20)))).toFixed(0) + "px");
 		s.setProperty("--mt", U(-6, 30).toFixed(0) + "px");
 	});

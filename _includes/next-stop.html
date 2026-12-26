@@ -1,0 +1,20 @@
+{% comment %}
+	"Next stop" card at the end of every page in the tour (_data/tour.yml), so visitors can click through the whole site.
+	The last stop leads back to the first.
+{% endcomment %}
+{% assign tour = site.data.tour %}
+{% assign here = -1 %}
+{% for s in tour %}{% if s.url == page.url %}{% assign here = forloop.index0 %}{% endif %}{% endfor %}
+{% if here > -1 %}
+	{% assign n = tour.size %}
+	{% assign nx = here | plus: 1 | modulo: n %}
+	{% assign s = tour[nx] %}
+	<nav class="tour" aria-label="Next page">
+		<a class="panel {{ s.color }} next-stop" href="{{ s.url | relative_url }}">
+			<span class="num">Next stop · {{ nx | plus: 1 }} of {{ n }}</span><br>
+			<h2>{{ s.next | default: s.title }} →</h2>
+			<p>{{ s.text }}</p>
+		</a>
+		<p class="dots" aria-hidden="true">{% for t in tour %}<a href="{{ t.url | relative_url }}" class="{{ t.color }}{% if forloop.index0 == here %} on{% endif %}" title="{{ t.title | escape }}"></a>{% endfor %}</p>
+	</nav>
+{% endif %}

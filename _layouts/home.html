@@ -1,12 +1,21 @@
 ---
 layout: default
 ---
+{% comment %} Home: the philosophy, then a table of contents of the whole site (from _data/tour.yml). {% endcomment %}
 <main class="page">
 	{% include hero.html title=page.title bubble=page.bubble color=page.color side=page.side %}
 	{% include extra.html body=content %}
 	{% include block.html id="home-philosophy" %}
-	<div class="grid">
-		{% for item in site.principles %}{% include panel.html doc=item tag="h3" %}{% endfor %}
+
+	{% include block.html id="home-tour" %}
+	<div class="grid toc">
+		{% for s in site.data.tour %}{% unless forloop.first %}
+		<a class="panel {{ s.color }} stop" href="{{ s.url | relative_url }}">
+			<span class="num">{{ forloop.index0 }}</span><br>
+			<h3>{{ s.title }}</h3>
+			<p>{{ s.text }}</p>
+			<span class="btn mini">{{ s.next | default: "Go" }} →</span>
+		</a>
+		{% endunless %}{% endfor %}
 	</div>
-	{% include block.html id="home-cta" %}
 </main>

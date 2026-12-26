@@ -11,7 +11,6 @@ future: true                      # show events with a date in the future
 collections_dir: content
 collections:
   blocks:     { output: false }   # single text blocks (philosophy, intros, ...)
-  principles: { output: false }
   products:   { output: false }
   gatherings: { output: false }
   events:     { output: false }

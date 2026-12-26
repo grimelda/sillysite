@@ -2,7 +2,7 @@
 group: totes
 title: Natural tote
 shape: tote
-price: "Placeholder · € 0,00"
+price: "Price tba"
 bag: "#f3ecdf"
-# order: "https://example.org/shop"   (where the Order button goes)
+# order: "https://..."   (where the Order button goes; until then it goes to the contact page)
 ---

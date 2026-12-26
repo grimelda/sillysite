@@ -1,0 +1,33 @@
+# The guided tour through the site, in order.
+# The home page shows these as its table of contents, and every page ends with a "Next stop" card to the next one.
+# title: name of the stop · url: the page · color: card colour · text: one or two lines · next: words on the next-stop card
+- title: Home
+  url: /
+  color: yellow
+  text: "Where it all starts: a sound system that takes silliness seriously, and nothing else."
+  next: "Back to the start"
+- title: DIY=DIO
+  url: /products/
+  color: cyan
+  text: "Doing it (y)ourself = doing it ourselves. Meet TOTEM, our omnidirectional sound system, and the open-source tools we build and share."
+  next: "See what we build"
+- title: Agenda
+  url: /agenda/
+  color: orange
+  text: "Where the bass goes next, and where it has been: dance jams, parades, chill-out spaces and the odd video shoot."
+  next: "Find out where we play next"
+- title: Support
+  url: /support/
+  color: purple
+  text: "We support events that challenge injustice. Help us keep going, or back the families we raise money for in Lebanon."
+  next: "Help keep the bass rolling"
+- title: Merch
+  url: /support/merch/
+  color: pink
+  text: "Stickers, totes and shirts in Boom!, Wub! and Silly designs. Wear the noise, stick the noise."
+  next: "Wear the noise"
+- title: Contact
+  url: /contact/
+  color: green
+  text: "Want TOTEM at your gathering, have an idea, or just want to say hi? Drop us a line."
+  next: "Say hello"

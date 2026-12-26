@@ -2,7 +2,7 @@
 layout: support
 permalink: /support/
 title: "Support us"
-bubble: "Placeholder: why your support keeps the bass rolling."
+bubble: "Keep the bass rolling for the ones who need it."
 color: purple
 side: r
 ---

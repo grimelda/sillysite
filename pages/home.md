@@ -2,7 +2,7 @@
 layout: home
 permalink: /
 title: "Silly Sound Systems"
-bubble: "Placeholder tagline: a short, joyful sentence about the movement goes here."
+bubble: "Dance around it, not in front of it!"
 color: yellow
 side: r
 ---

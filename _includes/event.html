@@ -4,7 +4,7 @@
 {% endcomment %}
 {% assign e = include.e %}
 {% assign L = site.data.agenda %}
-<div class="ev" data-day="{{ ev_start }}" data-last="{{ ev_last }}">
+<div class="panel ev" data-day="{{ ev_start }}" data-last="{{ ev_last }}">
 	{% comment %} Exact date: big day number and month. Free text ("Aug 12-15", "March"): big month and year. {% endcomment %}
 	{% if ev_exact %}<div class="date"><b>{{ ev_start | date: "%-d" }}</b><span>{{ ev_start | date: "%b" }}</span></div>
 	{% else %}<div class="date month"><b>{{ ev_start | date: "%b" }}</b><span>{{ ev_start | date: "%Y" }}</span></div>{% endif %}

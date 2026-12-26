@@ -1,31 +1,37 @@
 ---
 layout: default
 ---
+{% comment %}
+	Contact page. Texts of the form: content/_blocks/contact-form.md. "Find us": content/_blocks/contact-find-us.md.
+	The form sends through formspree.io once a form id is set in _data/site.yml (formspree:).
+	Without it, the card shows an "Email us" button (contact.js puts the address together).
+{% endcomment %}
 {% assign S = site.data.site %}
+{% assign F = site.blocks | where: "slug", "contact-form" | first %}
 {% assign form_id = S.formspree | strip %}
 <main class="page">
 	{% include hero.html title=page.title bubble=page.bubble color=page.color side=page.side %}
 	{% include extra.html body=content %}
 
-	<div class="grid" style="margin-top:24px">
-		<div class="panel">
-			<div class="bubble note" id="sent" hidden>Sent! We will be in touch.</div>
+	<div class="grid">
+		<div class="panel {{ F.color | default: 'green' }} contact-card">
+			<div class="bubble note" id="sent" hidden>{{ F.thanks | default: "Sent! We will be in touch." }}</div>
+			<h2>{{ F.title | default: "Write to us" }}</h2>
+			{{ F.content | markdownify }}
 			{% if form_id != "" %}
-			{% comment %} Real form through formspree.io (free plan). Messages arrive in your inbox. {% endcomment %}
 			<form action="https://formspree.io/f/{{ form_id }}" method="post">
 				<input type="hidden" name="_next" value="{{ '/contact/?sent=1' | absolute_url }}">
-				<label for="n">Name</label><input id="n" name="name" required>
-				<label for="e">Email</label><input id="e" name="email" type="email" required>
-				<label for="m">Message</label><textarea id="m" name="message" required></textarea>
+				<input type="hidden" name="_subject" value="Message from the Silly Sound Systems website">
+				<label for="n">{{ F.name | default: "Name" }}</label><input id="n" name="name" required>
+				<label for="e">{{ F.email | default: "Email" }}</label><input id="e" name="email" type="email" required>
+				<label for="m">{{ F.message | default: "Message" }}</label><textarea id="m" name="message" required></textarea>
 				<input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
-				<p style="margin-top:16px"><button class="btn" type="submit">Send it!</button></p>
+				<p style="margin-top:16px"><button class="btn" type="submit">{{ F.send | default: "Send it!" }}</button></p>
 			</form>
 			{% else %}
-			<p>Write to us and tell us what you have in mind.</p>
-			<a class="btn" href="mailto:{{ S.email }}">Email us</a>
+			<a class="btn mail" href="{{ '/contact/' | relative_url }}" data-u="{{ S.email_user }}" data-d="{{ S.email_domain }}">Email us</a>
 			{% endif %}
 		</div>
 		{% include block.html id="contact-find-us" tag="h3" %}
 	</div>
 </main>
-<script>if (location.search.indexOf("sent=1") > -1) { document.getElementById("sent").hidden = false; }</script>

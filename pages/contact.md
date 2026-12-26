@@ -2,7 +2,7 @@
 layout: contact
 permalink: /contact/
 title: "Contact us"
-bubble: "Placeholder: tell us what you have in mind."
+bubble: "Got an idea? Lets do it, together!"
 color: green
 side: l
 ---

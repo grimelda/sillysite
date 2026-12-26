@@ -2,7 +2,7 @@
 layout: cause
 permalink: /support/lebanon/
 title: "Lebanon"
-bubble: "Placeholder: a short line about this fundraiser."
+bubble: "Food, blankets and a warm meal for families forced from their homes."
 color: green
 side: r
 cause: lebanon

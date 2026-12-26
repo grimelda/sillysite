@@ -4,6 +4,8 @@ description: Home of silly systems... and the sound system where we give the dan
 logo:                       # one line per entry, the logo breaks there
   - Silly Sound
   - Systems
-footer: "© Silly Sound Systems · placeholder footer text"
-email: dev <at > sillysystems <dot> org    # used by the contact page when no form service is set
-formspree:                  # optional: paste a Formspree form id (like xyzabcde) to get a real contact form
+footer: "© Silly Sound Systems · made by us, together · Amsterdam"
+# Contact email, in two halves so spam robots can't read it from the page. The site puts it together in the browser.
+email_user: dev
+email_domain: sillysystems.org
+formspree:                  # paste your Formspree form id here (like xyzabcde) to switch on the contact form. See content/_blocks/contact-form.md

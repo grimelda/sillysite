@@ -14,7 +14,7 @@
 .panel.editor>*:last-child{margin-bottom:0}
 
 /* width and position are randomised by main.js; on phones every block is full width */
-@media (min-width:700px){.page>.panel{width:var(--w,100%);margin-left:var(--ml,0)}}
+@media (min-width:700px){.page>.panel,.page>.events>.panel,.tour>.panel{width:var(--w,100%);margin-left:var(--ml,0)}}
 
 /* heading strips */
 .panel h2,.panel h3{
@@ -23,6 +23,9 @@
 	font-family:var(--head);font-weight:400;text-transform:uppercase;line-height:1.15;transform:rotate(-1.5deg);
 }
 .panel h2 a,.panel h3 a{color:inherit;text-decoration:none}
+/* a heading strip on its own, outside a block (agenda: "Coming up", "Past events") */
+.strip{display:inline-block;padding:6px 22px;border:4px solid #fffaf0;box-shadow:5px 5px 0 var(--shadow);font-size:clamp(22px,4vw,32px);background:var(--deep);color:#fff;font-family:var(--head);font-weight:400;text-transform:uppercase;line-height:1.15;transform:rotate(-1.5deg)}
+.strip.yellow{background:#7a4a00}
 
 /* colours: fill + a deep shade of the same colour for borders and heading strips */
 .purple{background:var(--purple);color:#fff;--bd:var(--deep)}
@@ -37,7 +40,7 @@
 .sun-b{background-image:repeating-conic-gradient(from 0deg at 0% 100%,rgba(255,255,255,.26) 0 5deg,transparent 5deg 10deg)}
 
 /* rows of blocks with different widths */
-.grid{display:flex;flex-wrap:wrap;gap:44px 40px;align-items:flex-start}
+.grid{display:flex;flex-wrap:wrap;gap:44px 40px;align-items:flex-start;justify-content:center}
 .grid .panel{margin:var(--mt,0) 0 0;flex:0 1 var(--fb,260px);min-width:min(220px,100%)}
 
 /* ---- hero: title box on a sunburst, speech bubble floating beside it ---- */
@@ -84,6 +87,4 @@ input,textarea{width:100%;font:inherit;font-family:var(--joke);padding:10px;bord
 textarea{min-height:140px}
 .hp{position:absolute;left:-9999px}
 
-/* Ko-fi widget on the Support page: keep it on a light card so it stays readable */
-.kofi-embed { border-radius: 6px; overflow: hidden; max-width: 100%; }
-.kofi-embed iframe { display: block; max-width: 100%; box-sizing: border-box; }
+

@@ -1,7 +1,8 @@
 ---
 title: Support us on Ko-fi
 color: cyan
+button: "Donate on Ko-fi | https://ko-fi.com/sillysystems"
+# The donation form opens inside the card when someone clicks "Donate right here".
+kofi: "https://ko-fi.com/sillysystems/?hidefeed=true&widget=true&embed=true&preview=true"
 ---
-<div class="kofi-embed">
-<iframe id="kofiframe" src="https://ko-fi.com/sillysystems/?hidefeed=true&amp;widget=true&amp;embed=true&amp;preview=true" style="border:none;width:100%;padding:4px;background:#f9f9f9;" height="712" title="sillysystems"></iframe>
-</div>
+Buy us a coffee, or a new speaker cone. Every gift keeps the bass rolling: repairs, transport, power and building TOTEM.
