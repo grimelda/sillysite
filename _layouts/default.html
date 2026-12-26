@@ -13,7 +13,7 @@
 	{% endcomment %}
 	<meta name="referrer" content="no-referrer">
 	{% assign gc = site.data.site.goatcounter | strip %}{% if gc != "" %}{% capture gc_url %}https://{{ gc }}.goatcounter.com{% endcapture %}{% endif %}
-	<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: {{ gc_url }}; font-src 'self'; connect-src 'self' {{ gc_url }}; frame-src https://ko-fi.com https://docs.google.com; form-action 'self' https://docs.google.com; base-uri 'self'; object-src 'none'">
+	<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: {{ gc_url }}; font-src 'self'; connect-src 'self' https://docs.google.com {{ gc_url }}; frame-src https://ko-fi.com https://docs.google.com; form-action 'self' https://docs.google.com; base-uri 'self'; object-src 'none'">
 	<meta name="robots" content="noai, noimageai">
 	<meta name="tdm-reservation" content="1">
 	{% assign css_files = "tokens,base,components,pages,clock,effects" | split: "," %}

@@ -3,7 +3,8 @@ layout: default
 ---
 {% comment %}
 	Contact page. The card and its Google Form link: content/_blocks/contact-form.md. "Find us": content/_blocks/contact-find-us.md.
-	The form opens inside the card on click. Without a google_form, the card shows an "Email us" button (contact.js puts the address together).
+	With the entry numbers filled in, the card shows our own small form that sends to the Google Form.
+	Without them, the Google Form itself opens inside the card. Without a google_form, an "Email us" link (embeds.js builds the address).
 {% endcomment %}
 {% assign S = site.data.site %}
 {% assign F = site.blocks | where: "slug", "contact-form" | first %}
@@ -17,11 +18,27 @@ layout: default
 			{{ F.content | markdownify }}
 			{% if F.google_form %}
 			{% assign gf = F.google_form | split: "?" | first %}
+			{% if F.entry_name and F.entry_email and F.entry_message %}
+			{% comment %}
+				Our own small form. It sends the answers to the Google Form (formResponse), so they still
+				arrive under Responses in Google Forms. embeds.js sends it and shows the thanks or error text.
+			{% endcomment %}
+			{% assign action = gf | replace: "/viewform", "/formResponse" %}
+			<form class="gform" action="{{ action }}" method="post">
+				<label for="n">{{ F.name | default: "Name" }}</label><input id="n" name="entry.{{ F.entry_name }}" autocomplete="name">
+				<label for="e">{{ F.email | default: "Email" }}</label><input id="e" name="entry.{{ F.entry_email }}" type="email" autocomplete="email">
+				<label for="m">{{ F.message | default: "Message" }}</label><textarea id="m" name="entry.{{ F.entry_message }}" required></textarea>
+				<p><button class="btn" type="submit">{{ F.send | default: "Send" }}</button></p>
+				<p class="form-note ok" hidden>{{ F.thanks | default: "Sent! We will be in touch." }}</p>
+				<p class="form-note err" hidden>{{ F.error | default: "That didn't go through. Please try again later, or write to us by email." }}</p>
+			</form>
+			{% else %}
 			<details class="form-embed">
 				<summary class="btn">{{ F.open | default: "Write us a message" }}</summary>
-				<iframe data-src="{{ gf }}?embedded=true" title="Contact form" height="900" loading="lazy"></iframe>
+				<iframe data-src="{{ gf }}?embedded=true" title="Contact form" height="620" loading="lazy"></iframe>
 			</details>
 			<p class="small"><a href="{{ gf }}" target="_blank" rel="noopener">{{ F.newtab | default: "or open the form in a new tab" }}</a></p>
+			{% endif %}
 			{% else %}
 			<a class="btn mail" href="{{ '/contact/' | relative_url }}" data-u="{{ S.email_user }}" data-d="{{ S.email_domain }}">Email us</a>
 			{% endif %}

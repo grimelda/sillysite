@@ -7,6 +7,15 @@ color: green
 google_form: "https://docs.google.com/forms/d/e/1FAIpQLScCwGPVEvR-zluYUhyApuGTQAd2N8u8uMgu3zKiSkI-bWfPgg/viewform"
 open: Write us a message
 newtab: or open the form in a new tab
-# Without a google_form, the card shows an "Email us" button instead.
+# Our own clean form sends to the Google Form when these three numbers are filled in.
+# They are the "entry" numbers of the questions: in Google Forms click ⋮ > Get pre-filled link,
+# type something in each field, click Get link, and copy the numbers after each "entry." in that link.
+entry_name:
+entry_email:
+entry_message:
+send: Send
+thanks: "Sent! We will be in touch."
+error: "That didn't go through. Please try again later, or write to us by email."
+# Without a google_form, the card shows an "Email us" link instead.
 ---
 Want TOTEM at your gathering, have an idea for something we could make together, or just want to say hi? Tell us what you have in mind.

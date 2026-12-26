@@ -3,8 +3,8 @@ title: Find us
 color: yellow
 sfx: Hi!
 ---
-dev <at> silly systems <dot> org
+email: dev &lt;at&gt; sillysystems &lt;dot&gt; org
 
-phone: do we still use those? find us on insta!
+phone: check us on Instagram
 
-Based in Amsterdam
+Based in Amsterdam.

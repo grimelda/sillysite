@@ -9,6 +9,23 @@
 			if (d.open && f && !f.src) { f.src = f.getAttribute("data-src"); }
 		});
 	});
+	/* our own contact form: send it to Google Forms in the background, then say thanks or sorry.
+	   Google doesn't tell other sites whether it worked, so "sent" means it left the browser;
+	   only a network failure (offline, blocked) shows the error. */
+	document.querySelectorAll("form.gform").forEach(function (form) {
+		form.addEventListener("submit", function (ev) {
+			if (!window.fetch) { return; } // old browser: normal form post, Google shows its own thanks page
+			ev.preventDefault();
+			var ok = form.querySelector(".ok"), err = form.querySelector(".err"), btn = form.querySelector("button");
+			ok.hidden = err.hidden = true;
+			btn.disabled = true;
+			fetch(form.action, { method: "POST", mode: "no-cors", body: new FormData(form) })
+				.then(function () { form.reset(); ok.hidden = false; })
+				.catch(function () { err.hidden = false; })
+				.then(function () { btn.disabled = false; });
+		});
+	});
+
 	document.querySelectorAll("a.mail[data-u]").forEach(function (a) {
 		var address = a.getAttribute("data-u") + "@" + a.getAttribute("data-d");
 		a.href = "mailto:" + address;
