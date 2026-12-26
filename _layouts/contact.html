@@ -2,32 +2,26 @@
 layout: default
 ---
 {% comment %}
-	Contact page. Texts of the form: content/_blocks/contact-form.md. "Find us": content/_blocks/contact-find-us.md.
-	The form sends through formspree.io once a form id is set in _data/site.yml (formspree:).
-	Without it, the card shows an "Email us" button (contact.js puts the address together).
+	Contact page. The card and its Google Form link: content/_blocks/contact-form.md. "Find us": content/_blocks/contact-find-us.md.
+	The form opens inside the card on click. Without a google_form, the card shows an "Email us" button (contact.js puts the address together).
 {% endcomment %}
 {% assign S = site.data.site %}
 {% assign F = site.blocks | where: "slug", "contact-form" | first %}
-{% assign form_id = S.formspree | strip %}
 <main class="page">
 	{% include hero.html title=page.title bubble=page.bubble color=page.color side=page.side %}
 	{% include extra.html body=content %}
 
 	<div class="grid">
 		<div class="panel {{ F.color | default: 'green' }} contact-card">
-			<div class="bubble note" id="sent" hidden>{{ F.thanks | default: "Sent! We will be in touch." }}</div>
 			<h2>{{ F.title | default: "Write to us" }}</h2>
 			{{ F.content | markdownify }}
-			{% if form_id != "" %}
-			<form action="https://formspree.io/f/{{ form_id }}" method="post">
-				<input type="hidden" name="_next" value="{{ '/contact/?sent=1' | absolute_url }}">
-				<input type="hidden" name="_subject" value="Message from the Silly Sound Systems website">
-				<label for="n">{{ F.name | default: "Name" }}</label><input id="n" name="name" required>
-				<label for="e">{{ F.email | default: "Email" }}</label><input id="e" name="email" type="email" required>
-				<label for="m">{{ F.message | default: "Message" }}</label><textarea id="m" name="message" required></textarea>
-				<input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
-				<p style="margin-top:16px"><button class="btn" type="submit">{{ F.send | default: "Send it!" }}</button></p>
-			</form>
+			{% if F.google_form %}
+			{% assign gf = F.google_form | split: "?" | first %}
+			<details class="form-embed">
+				<summary class="btn">{{ F.open | default: "Write us a message" }}</summary>
+				<iframe data-src="{{ gf }}?embedded=true" title="Contact form" height="900" loading="lazy"></iframe>
+			</details>
+			<p class="small"><a href="{{ gf }}" target="_blank" rel="noopener">{{ F.newtab | default: "or open the form in a new tab" }}</a></p>
 			{% else %}
 			<a class="btn mail" href="{{ '/contact/' | relative_url }}" data-u="{{ S.email_user }}" data-d="{{ S.email_domain }}">Email us</a>
 			{% endif %}

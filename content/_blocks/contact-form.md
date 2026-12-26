@@ -1,16 +1,12 @@
 ---
 title: Write to us
 color: green
-# Words on the form. Change them as you like.
-name: Your name
-email: Your email
-message: Your message
-send: Send it!
-thanks: "Sent! We will be in touch."
-# HOW TO SWITCH ON THE FORM (once, about 5 minutes):
-# 1. Make a free account at https://formspree.io with the email address that should receive the messages.
-# 2. Create a new form. Formspree shows its id, the letters after /f/ (like xyzabcde).
-# 3. Paste that id after  formspree:  in _data/site.yml and commit.
-# Until then, the card shows an "Email us" button instead of the form.
+# The contact form is a Google Form. Messages land in its "Responses" tab in Google Forms,
+# and you can turn on email alerts there (Responses > ⋮ > Get email notifications for new responses).
+# To use another form: open it in Google Forms, click Send, pick the link icon, copy the link and paste it here.
+google_form: "https://docs.google.com/forms/d/e/1FAIpQLScCwGPVEvR-zluYUhyApuGTQAd2N8u8uMgu3zKiSkI-bWfPgg/viewform"
+open: Write us a message
+newtab: or open the form in a new tab
+# Without a google_form, the card shows an "Email us" button instead.
 ---
 Want TOTEM at your gathering, have an idea for something we could make together, or just want to say hi? Tell us what you have in mind.

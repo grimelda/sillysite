@@ -60,9 +60,8 @@ Adding things (copy an existing file in the same folder and change it):
 - **Pop-up callouts:** add lines to `_data/callouts.yml`.
 - **Page title and hero bubble:** the settings in `pages/<page>.md`. Text below the settings in a page file shows up as an extra block under the title.
 - **Home page table of contents and the "Next stop" card at the bottom of each page:** `_data/tour.yml` (order, colours and short texts).
-- **Contact form:** texts in `content/_blocks/contact-form.md`, which also explains the one-time Formspree setup.
+- **Contact form:** a Google Form, linked in `content/_blocks/contact-form.md`. Messages show up under Responses in Google Forms.
 - **Ko-fi card:** `content/_blocks/support-kofi.md`.
-- **Menu:** `_data/menu.yml`. **Logo, footer, email, Formspree id:** `_data/site.yml`.
-- **Contact form:** a static site cannot send mail by itself. Make a free form at formspree.io and paste its id into `formspree:` in `_data/site.yml`. Until then the contact page shows an "Email us" button.
+- **Menu:** `_data/menu.yml`. **Logo, footer, email:** `_data/site.yml`.
 
 You can edit files directly on github.com (open the file, click the pencil, "Commit changes"), or on your computer.
