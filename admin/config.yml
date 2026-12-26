@@ -731,6 +731,10 @@ collections:
       label: Past heading
       widget: string
       required: false
+    - name: scroll_hint
+      label: Small card under coming up, pointing to past events
+      widget: string
+      required: false
     - name: none
       label: Text when nothing is planned
       widget: string

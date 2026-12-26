@@ -17,6 +17,10 @@
 		</a>
 		{% assign cur = tour[here] %}
 		<p class="dots">{% for t in tour %}<a href="{{ t.url | relative_url }}" class="{{ t.color }}{% if forloop.index0 == here %} on{% endif %}" title="{{ forloop.index }}. {{ t.title | escape }}" aria-label="Stop {{ forloop.index }}: {{ t.title | escape }}"></a>{% endfor %}</p>
-		<p class="dots-label">You are at stop {{ here | plus: 1 }} of {{ n }}: <b>{{ cur.title }}</b>{% if page.back %}{% assign bp = page.back | split: "|" %} · <a href="{{ bp[1] | strip | relative_url }}">← back to {{ bp[0] | strip }}</a>{% endif %}</p>
+		<p class="dots-label">You are at stop {{ here | plus: 1 }} of {{ n }}: <b>{{ cur.title }}</b></p>
+		{% comment %} Back goes to the previous stop (Home goes round to the last one). A page can name its own with back: "Title | /url/". {% endcomment %}
+		{% assign pv = here | plus: n | minus: 1 | modulo: n %}
+		{% if page.back %}{% assign bp = page.back | split: "|" %}{% assign b_title = bp[0] | strip %}{% assign b_url = bp[1] | strip %}{% else %}{% assign b_title = tour[pv].title %}{% assign b_url = tour[pv].url %}{% endif %}
+		<p class="dots-label back"><a href="{{ b_url | relative_url }}">← back to {{ b_title }}</a></p>
 	</nav>
 {% endif %}

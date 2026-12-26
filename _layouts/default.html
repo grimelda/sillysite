@@ -38,9 +38,12 @@
 
 	{{ content }}
 
+	{% comment %} The agenda page places these itself, between coming up and past events. {% endcomment %}
+	{% unless page.layout == "agenda" %}
 	{% include next-stop.html %}
 
 	{% include clock.html %}
+	{% endunless %}
 
 	<footer>
 		<div class="reg" aria-hidden="true">
