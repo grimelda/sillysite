@@ -10,9 +10,13 @@ newtab: or open the form in a new tab
 # Our own clean form sends to the Google Form when these three numbers are filled in.
 # They are the "entry" numbers of the questions: in Google Forms click ⋮ > Get pre-filled link,
 # type something in each field, click Get link, and copy the numbers after each "entry." in that link.
-entry_name:
-entry_email:
-entry_message:
+entry_name: 2044785710
+entry_email: 294914965
+entry_message: 114145072
+# Words on the form
+label_name: Your name
+label_email: Your email
+label_message: Your message
 send: Send
 thanks: "Sent! We will be in touch."
 error: "That didn't go through. Please try again later, or write to us by email."
