@@ -1,8 +1,8 @@
 ---
 layout: products
 permalink: /products/
-title: "What we bring"
-bubble: "Placeholder: a one-line promise about the sound we bring."
+title: "DIY=DIO"
+bubble: "Doing it (y)ourself = doing it ourselves!"
 color: cyan
 side: l
 ---

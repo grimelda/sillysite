@@ -1,10 +1,11 @@
 # The menu, in order. The colours follow the position (1 yellow, 2 cyan, 3 green, 4 orange, 5 purple, 6 pink).
 - label: Philosophy
   url: /
-- label: Products
+- label: DIY=DIO
   url: /products/
-- label: Gatherings
-  url: /gatherings/
+# Gatherings page is unpublished for now. Remove the # on the next two lines to bring it back.
+# - label: Gatherings
+#   url: /gatherings/
 - label: Agenda
   url: /agenda/
 - label: Support

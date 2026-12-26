@@ -12,6 +12,7 @@ layout: default
 			<h3>{{ item.title }}</h3>
 			{{ item.content | markdownify }}
 			{% if item.good_for %}<p><b>Good for:</b> {{ item.good_for }}</p>{% endif %}
+			{% if item.button %}{% include button.html spec=item.button %}{% endif %}
 		</div>
 		{% endfor %}
 	</div>
