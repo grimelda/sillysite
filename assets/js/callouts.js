@@ -29,8 +29,16 @@
 				el.innerHTML = '<span class="sfx ' + ["", "y", "c"][Math.floor(R() * 3)] + '" style="width:' + size + "px;height:" + size + 'px"><b></b></span>';
 				el.querySelector("b").textContent = text;
 			} else {
-				el.innerHTML = '<div class="bubble"></div>';
-				el.firstChild.textContent = text;
+				// "Line — Artist": the artist goes on its own small line under the quote
+				var parts = text.split(" — ");
+				el.innerHTML = '<div class="bubble"><q></q></div>';
+				el.querySelector("q").textContent = parts[0];
+				if (parts[1]) {
+					var by = document.createElement("span");
+					by.className = "by";
+					by.textContent = parts[1];
+					el.firstChild.appendChild(by);
+				}
 			}
 			wrap.appendChild(el);
 

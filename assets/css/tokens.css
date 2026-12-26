@@ -1,10 +1,10 @@
 /* TOKENS: colours, fonts and dark mode. Change the look of the whole site here. */
 
 /* Fonts kept on this site, so every phone and computer shows the same letters (and nothing loads from elsewhere).
-   Comic Neue stands in for Comic Sans, Archivo Black for Arial Black. Both are free fonts (SIL Open Font License,
+   Comic Relief stands in for Comic Sans, Archivo Black for Arial Black. Both are free fonts (SIL Open Font License,
    see assets/fonts/). */
-@font-face{font-family:"Comic Neue";src:url("../fonts/comic-neue-latin-400-normal.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
-@font-face{font-family:"Comic Neue";src:url("../fonts/comic-neue-latin-700-normal.woff2") format("woff2");font-weight:700 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Comic Relief";src:url("../fonts/comic-relief-latin-400-normal.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Comic Relief";src:url("../fonts/comic-relief-latin-700-normal.woff2") format("woff2");font-weight:700 900;font-style:normal;font-display:swap}
 @font-face{font-family:"Archivo Black";src:url("../fonts/archivo-black-latin-400-normal.woff2") format("woff2");font-weight:400 900;font-style:normal;font-display:swap}
 :root{
 	/* palette */
@@ -23,7 +23,7 @@
 
 	/* fonts: normal text is a system font, Comic Sans is the joke */
 	--head:"Archivo Black","Arial Black",sans-serif;
-	--joke:"Comic Neue","Comic Sans MS",sans-serif;
+	--joke:"Comic Relief","Comic Sans MS",sans-serif;
 
 	box-sizing:border-box;
 	padding-top:env(safe-area-inset-top,0px);

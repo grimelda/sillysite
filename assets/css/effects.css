@@ -7,6 +7,9 @@
 @keyframes popout{from{transform:scale(1) rotate(var(--pr));opacity:1}to{transform:scale(.1) rotate(calc(var(--pr) + 20deg));opacity:0}}
 .pop .bubble{margin:0;max-width:min(240px,calc(100vw - 48px));font-size:13px}
 .pop .sfx{transform:none}
+.pop .bubble q{quotes:none;display:block;font-weight:700}
+.pop .bubble .by{display:block;margin-top:5px;font-size:.85em;font-weight:400;font-style:italic;color:var(--purple)}
+.pop .bubble .by::before{content:"♪ "}
 
 /* shine: a sheen sweeps across a block once, when it first scrolls into view (effects.js adds .lit).
    Only transform and opacity animate, so the browser never has to repaint the block. */

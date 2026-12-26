@@ -4,7 +4,7 @@ description: Home of silly systems... and the sound system where we give the dan
 logo:                       # one line per entry, the logo breaks there
   - Silly Sound
   - Systems
-footer: "© Silly Sound Systems · Amsterdam · disclaimer: this website uses vibe coding"
+footer: "© Silly Sound Systems · Amsterdam · this website relies on vibe coding (:"
 # Contact email, in two halves so spam robots can't read it from the page. The site puts it together in the browser.
 email_user: dev
 email_domain: sillysystems.org

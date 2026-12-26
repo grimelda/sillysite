@@ -18,7 +18,7 @@
 	<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: {{ gc_url }}; font-src 'self'; connect-src 'self' https://docs.google.com {{ gc_url }}; frame-src https://ko-fi.com https://docs.google.com; form-action 'self' https://docs.google.com; base-uri 'self'; object-src 'none'">
 	<meta name="robots" content="noai, noimageai">
 	<meta name="tdm-reservation" content="1">
-	<link rel="preload" href="{{ '/assets/fonts/comic-neue-latin-700-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+	<link rel="preload" href="{{ '/assets/fonts/comic-relief-latin-700-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
 	<link rel="preload" href="{{ '/assets/fonts/archivo-black-latin-400-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
 	{% assign css_files = "tokens,base,components,pages,clock,effects" | split: "," %}
 	{% for name in css_files %}<link rel="stylesheet" href="{{ '/assets/css/' | append: name | append: '.css' | relative_url }}?v={{ site.time | date: '%s' }}">
