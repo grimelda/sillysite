@@ -1,4 +1,4 @@
 ---
 color: cyan
 ---
-Placeholder intro: what kind of coming-together do we make possible?
+Because sound brings us together... 
