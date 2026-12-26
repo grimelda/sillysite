@@ -1,6 +1,7 @@
 # The guided tour through the site, in order.
 # The home page shows these as its table of contents, and every page ends with a "Next stop" card to the next one.
 # title: name of the stop · url: the page · color: card colour · text: one or two lines · next: words on the next-stop card
+# wip: true marks a stop as under construction
 - title: Home
   url: /
   color: yellow
@@ -24,8 +25,9 @@
 - title: Merch
   url: /support/merch/
   color: pink
-  text: "Stickers, totes and shirts in Boom!, Wub! and Silly designs. Wear the noise, stick the noise."
-  next: "Wear the noise"
+  wip: true          # shows an "Under construction" tag
+  text: "Under construction: stickers, totes and shirts in Boom!, Wub! and Silly designs are on the way. Not for sale yet."
+  next: "Peek at the merch (under construction)"
 - title: Contact
   url: /contact/
   color: green

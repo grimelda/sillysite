@@ -26,30 +26,44 @@
 	}
 	root.style.setProperty("--burst", "polygon(" + points.join(",") + ")");
 
-	/* 2. CMYK halftone screens: jittered dots that swell and shrink across the page (CSS variable --screens) */
+	/* 2. Print textures, drawn once on a small canvas and used as plain images (much lighter than SVG):
+	   --screens: CMYK halftone dots that swell and shrink across the page, a few missing
+	   --noise:   ink speckle for the overlay on top of everything */
 	(function () {
-		var step = 24, cells = 20, svg = "";
+		var c = document.createElement("canvas");
+		if (!c.getContext) { return; }
+		var step = 24, cells = 20, size = step * cells;
+		c.width = c.height = size;
+		var g = c.getContext("2d");
 		var inks = [ // colour, opacity, x offset, y offset, wave frequency
 			["0,200,240", .26, 0, 0, 2],
 			["255,43,181", .22, 12, 8, 3],
 			["255,225,0", .4, 6, 16, 1]
 		];
 		inks.forEach(function (ink) {
-			var dots = "";
+			g.fillStyle = "rgba(" + ink[0] + "," + ink[1] + ")";
 			for (var gx = 0; gx < cells; gx++) {
 				for (var gy = 0; gy < cells; gy++) {
 					if (R() < .08) { continue; } // a few dots missing
 					var x = gx * step + ink[2] + U(-4, 4);
 					var y = gy * step + ink[3] + U(-4, 4);
-					var wave = .5 + .5 * Math.sin(6.2832 * (ink[4] * x / 480 + y / 480 * (ink[4] % 2 + 1)));
+					var wave = .5 + .5 * Math.sin(6.2832 * (ink[4] * x / size + y / size * (ink[4] % 2 + 1)));
 					var r = .9 + 2.6 * wave + U(-.3, .3);
-					dots += "<circle cx='" + x.toFixed(1) + "' cy='" + y.toFixed(1) + "' r='" + r.toFixed(1) + "'/>";
+					g.beginPath(); g.arc(x % size, y % size, r, 0, 6.2832); g.fill();
 				}
 			}
-			svg += "<g fill='rgb(" + ink[0] + ")' fill-opacity='" + ink[1] + "'>" + dots + "</g>";
 		});
-		svg = "<svg xmlns='http://www.w3.org/2000/svg' width='480' height='480'>" + svg + "</svg>";
-		root.style.setProperty("--screens", 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")');
+		root.style.setProperty("--screens", "url(" + c.toDataURL("image/png") + ")");
+
+		var n = document.createElement("canvas"), ns = 128;
+		n.width = n.height = ns;
+		var ng = n.getContext("2d"), img = ng.createImageData(ns, ns);
+		for (var i = 0; i < img.data.length; i += 4) {
+			var a = R();
+			img.data[i + 3] = a * a * a * 90; // mostly clear, a few dark specks
+		}
+		ng.putImageData(img, 0, 0);
+		root.style.setProperty("--noise", "url(" + n.toDataURL("image/png") + ")");
 	})();
 
 	/* 3. Blocks: slightly different tilt, width and position each time. Width follows the amount of text.

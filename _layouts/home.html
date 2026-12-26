@@ -11,7 +11,7 @@ layout: default
 	<div class="grid toc">
 		{% for s in site.data.tour %}{% unless forloop.first %}
 		<a class="panel {{ s.color }} stop" href="{{ s.url | relative_url }}">
-			<span class="num">{{ forloop.index0 }}</span><br>
+			<span class="num">{{ forloop.index0 }}</span>{% if s.wip %} <span class="wip">Under construction</span>{% endif %}<br>
 			<h3>{{ s.title }}</h3>
 			<p>{{ s.text }}</p>
 			<span class="btn mini">{{ s.next | default: "Go" }} →</span>

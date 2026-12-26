@@ -2,7 +2,7 @@
 layout: merch
 permalink: /support/merch/
 title: "Merch"
-bubble: "Wear the noise, stick the noise."
+bubble: "Under construction! Not for sale yet."
 color: pink
 side: l
 ---

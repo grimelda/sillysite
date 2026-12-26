@@ -12,6 +12,8 @@ layout: default
 	{% include hero.html title=page.title bubble=page.bubble color=page.color side=page.side %}
 	{% include extra.html body=content %}
 
+	{% include block.html id="merch-wip" %}
+
 	<div class="panel yellow">
 		<h2>{{ intro.title | default: "Pick a design" }}</h2>
 		<p>{% for d in site.designs %}<button class="dz" type="button" data-look="{{ d.look }}" data-text="{{ d.text | escape }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">{{ d.title }}</button>{% endfor %}</p>
@@ -32,7 +34,7 @@ layout: default
 				<div class="mock">{% include mock.html shape=m.shape bag=m.bag %}</div>
 				<b>{{ m.title }}</b><br>
 				{{ m.price }}<br>
-				<a class="btn mini" href="{% if order contains '://' %}{{ order }}{% else %}{{ order | relative_url }}{% endif %}">{{ m.button | default: "Order" }}</a>
+				<a class="btn mini" href="{% if order contains '://' %}{{ order }}{% else %}{{ order | relative_url }}{% endif %}">{{ m.button | default: "Coming soon" }}</a>
 			</div>
 			{% endfor %}
 		</div>

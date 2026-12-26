@@ -11,10 +11,12 @@
 	{% assign s = tour[nx] %}
 	<nav class="tour" aria-label="Next page">
 		<a class="panel {{ s.color }} next-stop" href="{{ s.url | relative_url }}">
-			<span class="num">Next stop · {{ nx | plus: 1 }} of {{ n }}</span><br>
+			<span class="num">Next stop · {{ nx | plus: 1 }} of {{ n }}</span>{% if s.wip %} <span class="wip">Under construction</span>{% endif %}<br>
 			<h2>{{ s.next | default: s.title }} →</h2>
 			<p>{{ s.text }}</p>
 		</a>
-		<p class="dots" aria-hidden="true">{% for t in tour %}<a href="{{ t.url | relative_url }}" class="{{ t.color }}{% if forloop.index0 == here %} on{% endif %}" title="{{ t.title | escape }}"></a>{% endfor %}</p>
+		{% assign cur = tour[here] %}
+		<p class="dots">{% for t in tour %}<a href="{{ t.url | relative_url }}" class="{{ t.color }}{% if forloop.index0 == here %} on{% endif %}" title="{{ forloop.index }}. {{ t.title | escape }}" aria-label="Stop {{ forloop.index }}: {{ t.title | escape }}"></a>{% endfor %}</p>
+		<p class="dots-label">You are at stop {{ here | plus: 1 }} of {{ n }}: <b>{{ cur.title }}</b>. Each diamond is a stop on the tour, click one to jump there.</p>
 	</nav>
 {% endif %}

@@ -13,6 +13,10 @@
 .panel p{margin:0 0 10px}
 .panel.editor>*:last-child{margin-bottom:0}
 
+/* every block (except the title) is its own GPU layer, so the scroll drift in inertia.js only moves it
+   and never repaints it. */
+.page .panel:not(.hero),.tour .panel{will-change:translate}
+
 /* width and position are randomised by main.js; on phones every block is full width */
 @media (min-width:700px){.page>.panel,.page>.events>.panel,.tour>.panel{width:var(--w,100%);margin-left:var(--ml,0)}}
 
