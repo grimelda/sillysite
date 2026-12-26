@@ -1,5 +1,5 @@
 ---
 title: Merch
-button: "Browse merch | /support/merch/"
+button: "Support Silliness with our MERCH | /support/merch/"
 ---
-Placeholder: stickers, tote bags and shirts with our designs.
+We all make it together, come join or flaunt all the good stuff :) 
