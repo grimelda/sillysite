@@ -1,29 +1,36 @@
-# The guided tour through the site, in order.
-# The home page shows these as its table of contents, and every page ends with a "Next stop" card to the next one.
-# title: name of the stop · url: the page · color: card colour · text: one or two lines
-# wip: true marks a stop as under construction
 - title: Home
   url: /
   color: yellow
-  text: "Where it all starts: a sound system that takes silliness seriously, and nothing else."
+  text: 'Where it all starts: a sound system that takes silliness seriously, and nothing else.'
+  wip: false
+  hidden: false
 - title: DIY=DIO
   url: /products/
   color: cyan
-  text: "Doing it (y)ourself = doing it ourselves. TOTEM, our omnidirectional sound system, and the open-source tools we make and share."
+  text: Doing it (y)ourself = doing it ourselves. TOTEM, our omnidirectional sound system, and the open-source tools we make and share.
+  wip: false
+  hidden: false
 - title: Agenda
   url: /agenda/
   color: orange
-  text: "Where the bass goes next, and where it has been: dance jams, parades, chill-out spaces and the odd video shoot."
+  text: 'Where we live: dance jams, parades, chill-out spaces, video projects.'
+  wip: false
+  hidden: false
 - title: Support
   url: /support/
   color: purple
-  text: "We support events that challenge injustice, and we need some support to keep going. Also: the families in Lebanon we raise money for."
+  text: We support events that challenge injustice, and we need some support to keep going.
+  wip: false
+  hidden: false
 - title: Merch
   url: /support/merch/
   color: pink
-  wip: true          # shows an "Under construction" tag
-  text: "Under construction: stickers, totes and shirts in Boom!, Wub! and Silly designs are on the way. Not for sale yet."
+  text: 'Under construction: MERCH and other silly designs are on the way. Not for sale yet.'
+  wip: true
+  hidden: false
 - title: Contact
   url: /contact/
   color: green
-  text: "Questions, ideas, or want TOTEM at your gathering? Write to us."
+  text: Questions, ideas, or want TOTEM at your gathering? Write to us.
+  wip: false
+  hidden: false
