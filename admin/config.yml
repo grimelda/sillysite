@@ -583,6 +583,11 @@ collections:
       hint: 'The address of this page, like /building/. If you change it, change it in "Menu, tour and pop-ups" too (menu and tour), so the links still go here.'
     - name: cause
       widget: hidden
+    - name: callouts
+      label: Pop-up callouts on this page
+      widget: boolean
+      required: false
+      default: true
     - name: title
       label: Page title
       widget: string

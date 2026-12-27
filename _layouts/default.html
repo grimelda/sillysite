@@ -54,7 +54,7 @@
 
 </div>
 
-<script type="application/json" id="callout-texts">{{ site.data.callouts | jsonify }}</script>
+{% unless page.callouts == false %}<script type="application/json" id="callout-texts">{{ site.data.callouts | jsonify }}</script>{% endunless %}
 
 {% assign js_files = "main,clock,effects,callouts,inertia,embeds" | split: "," %}
 {% for name in js_files %}<script src="{{ '/assets/js/' | append: name | append: '.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
