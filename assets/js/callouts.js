@@ -51,13 +51,21 @@
 			var others = [].map.call(document.querySelectorAll(".pop:not(.out)"), function (o) { return o === el ? null : o.getBoundingClientRect(); }).filter(Boolean);
 			var keep = [].map.call(document.querySelectorAll("h1,h2,h3,.strip,a,button,input,textarea,select,label,.num"), function (k) { return k.getBoundingClientRect(); })
 				.filter(function (r) { return r.width && r.bottom > 0 && r.top < vh; });
+			// running text counts too, line by line (each line's own box, so the gaps between lines and around short lines stay usable)
+			[].forEach.call(document.querySelectorAll(".panel p,.panel li,.panel dd,.panel blockquote,.dots-label"), function (t) {
+				var tr = t.getBoundingClientRect();
+				if (!tr.height || tr.bottom < 0 || tr.top > vh) { return; }
+				var rg = document.createRange();
+				rg.selectNodeContents(t);
+				[].forEach.call(rg.getClientRects(), function (r) { if (r.width > 2 && r.bottom > 0 && r.top < vh) { keep.push(r); } });
+			});
 			function overlap(x, y, r, pad) {
 				var ox = Math.min(x + w + pad, r.right) - Math.max(x - pad, r.left);
 				var oy = Math.min(y + h + pad, r.bottom) - Math.max(y - pad, r.top);
 				return ox > 0 && oy > 0 ? ox * oy : 0;
 			}
 			var best = null, bestCost = Infinity;
-			for (var t = 0; t < 40; t++) {
+			for (var t = 0; t < 60; t++) {
 				var box = panels[Math.floor(R() * panels.length)].getBoundingClientRect();
 				var side = Math.floor(R() * 4), x, y;
 				if (side === 0) { x = box.right - w * U(.25, .5); y = U(box.top - h * .2, box.bottom - h * .6); }
