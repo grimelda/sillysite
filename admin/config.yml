@@ -577,7 +577,10 @@ collections:
     - name: layout
       widget: hidden
     - name: permalink
-      widget: hidden
+      label: Page address
+      widget: string
+      required: false
+      hint: 'The address of this page, like /building/. If you change it, change it in "Menu, tour and pop-ups" too (menu and tour), so the links still go here.'
     - name: cause
       widget: hidden
     - name: title
@@ -661,6 +664,7 @@ collections:
         label: Address
         widget: string
         required: true
+        hint: Must be the same as the page's own address (Pages, Page address), like /building/.
       - name: hidden
         label: Hide
         widget: boolean
@@ -682,6 +686,7 @@ collections:
         label: Address
         widget: string
         required: true
+        hint: Must be the same as the page's own address (Pages, Page address), like /building/.
       - name: color
         label: Colour
         widget: select
