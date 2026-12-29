@@ -77,7 +77,7 @@ projects:
       color: pink
       image: /assets/uploads/26-11-29_X100VI__DSF0338.JPG
       ratio: 4/3
-      size: medium
+      width: medium
       crop: center
       text: "Our first sound system: omnidirectional, so you dance around it, not in front of it."
       bubble: "Dance around sound"
