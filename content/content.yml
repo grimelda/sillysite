@@ -90,7 +90,7 @@ projects:
       slug: klankbeeld
       color: cyan
       image: "/assets/uploads/Klankbeeld 2026-12-26 16.56.png"
-      text: "Watch sound fall like water: a sound recroder, tuner, and spectrogram in your browser."
+      text: "Watch sound fall like water: a sound recorder, tuner, and spectrogram in your browser."
       bubble: "Watch sound fall like water."
       try: "https://grimelda.github.io/klankbeeld/"
       code: "https://github.com/grimelda/klankbeeld"
