@@ -22,7 +22,7 @@ site:
   description: "Home of silly systems... and the sound system where we give the dancefloor back to the dancers."
   logo: [Silly Sound, Systems]        # the logo breaks between these
   footer: "© Silly Sound Systems · Amsterdam · this website relies on vibe coding (:"
-  manifesto: "https://docs.google.com/document/d/1uEvzl6jt1tbbhoxORnFjpMfGD1ByjbmZRNSrn7AXxK8/view"
+  manifesto: /manifesto/              # the manifesto page (its text is further down, under "manifesto")
   instagram: "https://www.instagram.com/silly.sound.systems/"
   # Email in two halves so spam robots can't read it from the page.
   email_user: dev
@@ -202,6 +202,44 @@ contact:
     phone: check us on [Instagram](https://www.instagram.com/silly.sound.systems/)
 
     Based in Amsterdam.
+
+# --------------------------------------------------------------------------------------------
+#  MANIFESTO (sillysystems.org/manifesto/). Every visit it is cut and pasted a little differently.
+#  Put **two stars** around words that should jump out: they get a random collage look each time.
+#  Other words are picked by chance too. A blank line starts a new paragraph.
+# --------------------------------------------------------------------------------------------
+manifesto:
+  title: Manifesto
+  bubble: "Read it out loud!"
+  color: pink
+  side: r
+  callouts: false
+  sections:
+    - title: Silliness is stronger than the systems
+      text: |
+        These systems that surround us, that form us, that contain us... are **powerless in the face of silliness**. They crumble as soon as we let go of our belief in them and instead **trust those around us**. If we trust in silliness, at least we will **have fun** along the way.
+    - title: Everyone aboard
+      text: |
+        Come join us aboard this **arc of silliness**. You are welcome if you... **want to?**
+
+        Dance jams, parades, chill-out spaces, holding space, video shoots with dancers: we make gatherings where people can **move freely**, connect and **craft new worlds**.
+    - title: Standing with
+      text: |
+        We support events that **challenge injustice**, and we stand with people in crisis. When we give, we give **directly**, through people we know, to people who need it. If you find alignment with this, **please reach out**.
+    - title: D.I.WHY x Do It Yourself x doing it ourselves
+      text: |
+        Alone we are powerless, **together we can fly :)**
+
+        We build our sound how we want it, and we **share our tools openly** so anyone can rebuild, change and improve them. TOTEM, Klankbeeld, openPA2 and our openDSP fork are **open source**. If you have an idea, **let's do it**.
+
+        If we keep asking **why**, maybe we can eventually **cut through all the bullshit**. Why did speakers look the same? Why build it this way? **Why build it at all?** Think first... **or not?**
+    - title: Dance around it, not in front of it
+      text: |
+        Our minds weave stories, trying to make sense of the world. But **sense makes no cents**. Thoughts are fleeting and fallible. **Our bodies cannot lie.** So we speak in body language: **we dance to speak our truths**.
+
+        We humans love to dance **around fires and music**, and to gather around each other. TOTEM, our first sound system, is **omnidirectional**: it sends sound all around, so you dance around it instead of standing in front of it.
+
+        We believe it **breaks the broken dance floor**. No stage, no front row, no passive recipients of a spectacle. **Give the dancefloor back to the dancers**, and let the music bring us together.
 
 # --------------------------------------------------------------------------------------------
 #  THE FORM (contact and merch ideas). It sends to our Google Form; answers are under Responses there.

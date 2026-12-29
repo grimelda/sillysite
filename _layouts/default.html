@@ -24,6 +24,7 @@
 	{% assign css_files = "tokens,base,components,pages,clock,effects" | split: "," %}
 	{% for name in css_files %}<link rel="stylesheet" href="{{ '/assets/css/' | append: name | append: '.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 	{% endfor %}
+	{% if page.layout == "manifesto" %}<link rel="stylesheet" href="{{ '/assets/css/manifesto.css' | relative_url }}?v={{ site.time | date: '%s' }}">{% endif %}
 </head>
 <body>
 <div class="wrap">
@@ -62,6 +63,7 @@
 {% endfor %}
 {% comment %} Visitor count (GoatCounter, cookieless). Its script is a copy kept on this site, so nothing loads from elsewhere. {% endcomment %}
 {% if gc_url %}<script data-goatcounter="{{ gc_url }}/count" async src="{{ '/assets/js/goatcounter-count.js' | relative_url }}"></script>{% endif %}
+{% if page.layout == "manifesto" %}<script src="{{ '/assets/js/manifesto.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>{% endif %}
 {% if page.layout == "agenda" %}<script src="{{ '/assets/js/agenda.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>{% endif %}
 </body>
 </html>
