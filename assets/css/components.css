@@ -76,11 +76,14 @@
 /* ---- sound-effect burst. Outline shape (--burst) comes from main.js. ---- */
 .sfx{position:relative;display:inline-block;width:132px;height:132px;transform:rotate(10deg)}
 .sfx::before{content:"";position:absolute;inset:0;background:var(--shadow);clip-path:var(--burst);transform:translate(7px,7px)}
+.sfx::after{content:"";position:absolute;inset:0;clip-path:var(--burst);
+	background:radial-gradient(circle,rgba(255,255,255,.4) 0 30%,transparent 31%),radial-gradient(circle,rgba(26,16,48,.45) 1.6px,transparent 2.1px) 0 0/8px 8px,var(--sc,var(--pink));
+}
+/* the words float on top of the burst and may stick out of it: they are never cut off */
 .sfx b{
-	position:absolute;inset:0;display:grid;place-items:center;clip-path:var(--burst);
+	position:absolute;inset:0;z-index:1;display:grid;place-items:center;text-align:center;line-height:.95;white-space:nowrap;
 	font-family:var(--joke);font-weight:900;font-size:24px;text-transform:uppercase;color:#fff;
 	text-shadow:2px 2px 0 #1a1030,-2px -2px 0 #1a1030,2px -2px 0 #1a1030,-2px 2px 0 #1a1030,4px 4px 0 #1a1030;
-	background:radial-gradient(circle,rgba(255,255,255,.4) 0 30%,transparent 31%),radial-gradient(circle,rgba(26,16,48,.45) 1.6px,transparent 2.1px) 0 0/8px 8px,var(--sc,var(--pink));
 }
 .sfx.y{--sc:var(--yellow)}
 .sfx.c{--sc:var(--cyan)}

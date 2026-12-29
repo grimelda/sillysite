@@ -1,0 +1,15 @@
+---
+layout: default
+---
+{% comment %} One project. Its words: content.md, projects > items, the item whose slug matches this page. {% endcomment %}
+{% assign C = site.pages | where: "name", "content.md" | first %}{% assign P = C[page.key] %}
+{% assign item = P.items | where: "slug", page.slug | first %}
+<main class="page">
+	{% include hero.html title=item.title bubble=item.bubble color=item.color side="r" %}
+	<div class="panel {{ item.color | default: 'cyan' }}">
+		{% if item.image %}<img class="photo" src="{{ item.image | relative_url }}" alt="{{ item.title | escape }}">{% endif %}
+		{% if item.try or item.code %}<p>{% if item.try %}<a href="{{ item.try }}"><b>{{ P.try | default: "Try it out now" }}</b></a>{% endif %}{% if item.try and item.code %} · {% endif %}{% if item.code %}<a href="{{ item.code }}">{{ P.code | default: "source code" }}</a>{% endif %}</p>{% endif %}
+		{{ item.details | markdownify }}
+	</div>
+	<p class="dots-label back"><a href="{{ '/projects/' | relative_url }}">← all {{ P.title | downcase }}</a></p>
+</main>

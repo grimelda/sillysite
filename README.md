@@ -22,7 +22,7 @@ pages/                      one small file per page: its address and which part 
 _layouts/ _includes/        the page structure (HTML)
 assets/css/ assets/js/      the design. Colours and fonts: assets/css/tokens.css
 assets/uploads/             photos
-tuner/ products/            small redirect pages
+tuner/ building/ products/  small redirect pages
 ```
 
 A new page needs a file in `pages/` (copy one and change `permalink:` and `key:`), a section in `content.md` with that key, and a layout.

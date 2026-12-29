@@ -36,7 +36,7 @@ site:
 # --------------------------------------------------------------------------------------------
 menu:
   - { label: Home,     url: /,               color: yellow }
-  - { label: D.I.WHY,  url: /building/,      color: cyan }
+  - { label: Projects, url: /projects/,      color: cyan }
   - { label: Agenda,   url: /agenda/,        color: orange }
   - { label: Support,  url: /support/,       color: purple }
   - { label: Merch,    url: /support/merch/, color: pink, wip: true }
@@ -53,36 +53,67 @@ home:
   manifesto_card: "Manifesto"         # the card that links to the manifesto
   manifesto_link: "Read it"
 
-diwhy:
-  title: D.I.WHY
+projects:
+  title: Projects
   bubble: "Doing it (y)ourself = doing it ourselves!"
   color: cyan
   side: l
   try: Try it out now                 # link words
   code: source code
+  more: More about it
+  # Every project gets its own page at /projects/<slug>/. A new project also needs a small file
+  # pages/projects/<slug>.md (copy one of the others and change the slug).
   items:
     - title: TOTEM
+      slug: totem
       color: pink
       image: /assets/uploads/26-11-29_X100VI__DSF0338.JPG
-      text: "Omnidirectional. You dance around it, not in front of it."
+      text: "Our first sound system: omnidirectional, so you dance around it, not in front of it."
+      bubble: "Dance around it, not in front of it!"
+      details: |
+        Our first sound system, and still a work in progress. TOTEM is omnidirectional: it sends sound all around, so you dance around it instead of standing in front of it.
+
+        The idea is: we, humans, love to dance around fires and music, gather around each other. TOTEM is a way to bring that to the dance floor.
+
+        We showed the first prototype in October 2026 with an open sound check in our workshop, carried it through Amsterdam at ADEV, and played a night-long downtempo chill-out space with it at Skybox.
     - title: Klankbeeld
+      slug: klankbeeld
       color: cyan
       image: "/assets/uploads/Klankbeeld 2026-12-26 16.56.png"
-      text: "Watch sound fall like water."
+      text: "Watch sound fall like water: a spectrogram, tuner and recorder in your browser."
+      bubble: "Watch sound fall like water."
       try: "https://grimelda.github.io/klankbeeld/"
       code: "https://github.com/grimelda/klankbeeld"
+      details: |
+        Watch sound fall like water. Klankbeeld (Dutch for "sound image") is a spectrogram, tuner and recorder that runs in the browser of a laptop or phone. Everything stays on your device.
+
+        It names the notes it hears, can tune several strings at once, and picks out steady hums and the peaks and dips of a room, which you can then dial into a parametric EQ.
+
+        Straight to the tuner: [sillysystems.org/tuner](/tuner/)
     - title: openPA2
+      slug: openpa2
       color: green
       image: "/assets/uploads/Screenshot 2026-12-26 at 16.59.54.png"
-      text: "Open control for the dbx DriveRack PA2."
+      text: "Open control for the dbx DriveRack PA2, in the browser and on Android."
+      bubble: "The whole signal chain, opened up."
       try: "https://grimelda.github.io/openPA2/"
       code: "https://github.com/grimelda/openPA2"
+      details: |
+        An open control app for the dbx DriveRack PA2 loudspeaker processor. It runs in the browser and as an Android app, and reaches the whole signal chain: graphic EQ (you can draw a curve in one stroke), AutoEQ, feedback suppression, sub synth, compressor, delays, crossover with speaker protection, output EQs and limiters, plus meters, the RTA and all 75 presets.
+
+        No hardware at hand? Try the [demo without hardware](https://grimelda.github.io/openPA2/?demo).
     - title: openDSP-4x4
+      slug: opendsp-4x4
       color: orange
       image: "/assets/uploads/Screenshot 2026-12-26 at 17.00.57.png"
-      text: "Open control for the t.racks DSP 4x4."
+      text: "Open control for the t.racks DSP 4x4, with nothing to install."
+      bubble: "No Windows needed."
       try: "https://grimelda.github.io/opendsp-4x4/"
       code: "https://github.com/grimelda/opendsp-4x4"
+      details: |
+        Our fork of openDSP-4x4: open-source control software for the t.racks DSP 4x4 Mini Pro and the t.amp DSP 4x4 Amp 4.250, which otherwise only come with Windows editors. It works in desktop Chrome or Edge with nothing to install, and on Android phones and tablets over USB-OTG.
+
+        The aim is to cover everything the original editor does: parametric EQ, crossovers, delays, limiters, gain and mute, routing and presets.
 
 agenda:
   title: Agenda
@@ -321,5 +352,5 @@ callouts:
     - "We make stuff... together!"
     - "n'importequoi"
     - "(:"
-  bursts: [Boom!, Wub!, Bass!, Funk!, Groove!, Dance!, Reclaim!, Silly!, Free!, Riot!, Pow!, Zing!, Skkrtt!]
+  bursts: [D.I.WHY?, DIY=DIO, Boom!, Wub!, Bass!, Funk!, Groove!, Dance!, Reclaim!, Silly!, Free!, Riot!, Pow!, Zing!, Skkrtt!]
 ---
