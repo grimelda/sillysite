@@ -28,12 +28,3 @@ tuner/ building/ products/ support/lebanon/   small redirect pages
 ```
 
 A new page needs a file in `pages/` (copy one and change `permalink:` and `key:`), a section in `content/content.yml` with that key, and a layout.
-
-## Trying it on your own computer
-
-```
-bundle install
-bundle exec jekyll serve
-```
-
-Then open http://localhost:4000.
