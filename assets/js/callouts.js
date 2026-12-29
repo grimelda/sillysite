@@ -45,6 +45,7 @@
 					by.className = "by";
 					by.textContent = parts[1];
 					el.firstChild.appendChild(by);
+					el.firstChild.classList.add("has-by");
 				}
 			}
 			wrap.appendChild(el);
