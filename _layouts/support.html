@@ -1,15 +1,15 @@
 ---
 layout: default
 ---
-{% comment %} Support: Ko-fi, the Lebanon fundraiser and merch. Words: content.md, "support" (and "lebanon" for the meter). {% endcomment %}
-{% assign C = site.pages | where: "name", "content.md" | first %}{% assign P = C[page.key] %}{% assign K = P.kofi %}{% assign LB = C.lebanon %}
+{% comment %} Support: Ko-fi, the Lebanon fundraiser and merch. Words: content/content.yml, "support". {% endcomment %}
+{% assign C = site.data.content %}{% assign P = C[page.key] %}{% assign K = P.kofi %}
 <main class="page">
 	{% include hero.html title=P.title bubble=P.bubble color=P.color side=P.side %}
 	<div class="grid">
 		{% if K %}
 		<div class="panel {{ K.color | default: 'cyan' }} kofi-card">
 			<h2>{{ K.title }}</h2>
-			{% if K.text %}<p>{{ K.text }}</p>{% endif %}
+			{% if K.text %}<p>{% include md.html t=K.text %}</p>{% endif %}
 			{% if K.embed %}
 			<details class="kofi-embed">
 				<summary class="btn">{{ K.open | default: "Donate right here" }}</summary>
@@ -19,16 +19,16 @@ layout: default
 			{% if K.link %}<p class="small"><a href="{{ K.link }}" style="white-space:nowrap">{{ K.link | remove: "https://" }}</a></p>{% endif %}
 		</div>
 		{% endif %}
-		{% if LB %}
-		<div class="panel {{ LB.color | default: 'green' }}">
-			<h2>{{ P.lebanon_card | default: LB.title }}</h2>
-			{% if P.lebanon_text %}<p>{{ P.lebanon_text }}</p>{% endif %}
-			<a class="btn" href="{{ '/support/lebanon/' | relative_url }}">{{ LB.title }}</a>
+		{% if P.lebanon_card %}
+		<div class="panel green quiet">
+			<h2>{{ P.lebanon_card }}</h2>
+			{% if P.lebanon_text %}<p>{% include md.html t=P.lebanon_text %}</p>{% endif %}
+			{% if P.lebanon_link %}<p><b>{% include md.html t=P.lebanon_link %}</b></p>{% endif %}
 		</div>
 		{% endif %}
 		<a class="panel pink stop" href="{{ '/support/merch/' | relative_url }}">
 			<h2>{{ P.merch_card | default: "Merch" }}</h2>
-			{% if P.merch_text %}<p>{{ P.merch_text }}</p>{% endif %}
+			{% if P.merch_text %}<p>{% include md.html t=P.merch_text %}</p>{% endif %}
 			<p><span class="btn">{{ P.merch_link }}</span></p>
 		</a>
 	</div>

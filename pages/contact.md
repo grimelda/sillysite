@@ -1,5 +1,5 @@
 ---
-# All words for this page are in content.md (under "contact").
+# All words for this page are in content/content.yml (under "contact").
 layout: contact
 permalink: /contact/
 key: contact

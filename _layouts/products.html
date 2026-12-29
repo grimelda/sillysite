@@ -1,17 +1,17 @@
 ---
 layout: default
 ---
-{% comment %} Projects: what we build. Each card leads to its own page (_layouts/project.html). Words and photos: content.md, "projects". {% endcomment %}
-{% assign C = site.pages | where: "name", "content.md" | first %}{% assign P = C[page.key] %}
+{% comment %} Projects: what we build. Each card leads to its own page (_layouts/project.html). Words and photos: content/content.yml, "projects". {% endcomment %}
+{% assign C = site.data.content %}{% assign P = C[page.key] %}
 <main class="page">
 	{% include hero.html title=P.title bubble=P.bubble color=P.color side=P.side %}
-	{% if P.intro %}<p class="panel intro">{{ P.intro }}</p>{% endif %}
+	{% if P.intro %}<p class="panel intro">{% include md.html t=P.intro %}</p>{% endif %}
 	<div class="grid">
 		{% for item in P.items %}{% unless item.hidden %}
 		<div class="panel {{ item.color | default: 'cyan' }}">
 			{% if item.image %}<a href="{{ '/projects/' | append: item.slug | append: '/' | relative_url }}"><img class="photo" src="{{ item.image | relative_url }}" alt="{{ item.title | escape }}" loading="lazy"></a>{% endif %}
 			<h3><a href="{{ '/projects/' | append: item.slug | append: '/' | relative_url }}">{{ item.title }}</a></h3>
-			{% if item.text %}<p>{{ item.text }}</p>{% endif %}
+			{% if item.text %}<p>{% include md.html t=item.text %}</p>{% endif %}
 			<p><a class="btn" href="{{ '/projects/' | append: item.slug | append: '/' | relative_url }}">{{ P.more | default: "More" }}</a></p>
 			{% if item.try or item.code %}<p>{% if item.try %}<a href="{{ item.try }}">{{ P.try | default: "Try it out now" }}</a>{% endif %}{% if item.try and item.code %} · {% endif %}{% if item.code %}<a href="{{ item.code }}">{{ P.code | default: "source code" }}</a>{% endif %}</p>{% endif %}
 		</div>

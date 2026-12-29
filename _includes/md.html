@@ -1,0 +1,1 @@
+{% comment %} One line of text in which [words](https://address) become links (and **stars** bold). Parameter: t {% endcomment %}{{ include.t | markdownify | remove: "<p>" | remove: "</p>" | strip }}

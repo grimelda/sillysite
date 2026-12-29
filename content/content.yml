@@ -1,21 +1,23 @@
----
 # ============================================================================================
-#  ALL THE WORDS ON THE WEBSITE LIVE IN THIS ONE FILE.
-#  Edit it on GitHub (the pencil icon), then "Commit changes". The site updates in a minute or two.
+#  ALL THE WORDS ON THE WEBSITE LIVE HERE (the agenda is in events.yml, next to this file).
+#  Edit on GitHub with the pencil icon, then "Commit changes". The site updates in a minute or two.
 #
 #  A few rules, because this is YAML:
 #  - Indentation (spaces at the start of a line) matters. Keep it as it is. Never use tabs.
 #  - A line starting with # is a note for you. Visitors never see it.
 #  - Put text in "double quotes" when it contains a colon followed by a space, or starts with
-#    a special sign like [ { * & ! | > ' " % @
-#  - A dash (-) starts a new item in a list (a menu item, an event, a pop-up).
-#  - Text after  |  on the next lines can be several lines long (Markdown works there).
+#    a special sign like [ { * & ! | > ' " % @   Every quote you open must be closed on the same line.
+#  - A dash (-) starts a new item in a list (a menu item, a project, a pop-up).
+#  - After  |  the next lines (indented further) can be several paragraphs long.
 #  - To hide something without deleting it, put  hidden: true  in it.
+#
+#  LINKS: in any text, write  [the words people click](https://the-address)
+#  For a page of this site, use its path:  [our agenda](/agenda/)
+#  A few links have their own line instead, with a name ending in  link, try, code  or  url.
+#  Search this file for  http  or  ](/  to find every link.
+#
 #  Photos: upload them to assets/uploads on GitHub (Add file > Upload files) and put the path here.
 # ============================================================================================
-layout: null
-permalink: /content-source.txt
-sitemap: false
 
 site:
   title: Silly Sound Systems
@@ -128,75 +130,7 @@ agenda:
   stamp: Happened!
   rsvp: Details
   recap: Photos
-  # day  = what visitors see (write it any way you like: "Aug 12 - 15 2027", "March 2027").
-  #        A plain date like "2027-05-01" is shown nicely by itself.
-  # date = hidden, YYYY-MM-DD, for the order and for "Coming up" vs "Past". Not needed when day is a plain date.
-  # end  = optional last day. link = "Details" while coming up. recap = "Photos" once past.
-  events:
-    - title: "TOTEM launch: open sound check"
-      day: "2026-10-22"
-      time: "from 18:00"
-      place: Our workshop
-      recap: "https://www.instagram.com/p/DewPjhqCE_9/"
-      text: |
-        The night we revealed our prototype: TOTEM, a work in progress. An omnidirectional sound system you dance around instead of standing in front of.
-
-        We humans love to dance around fires and music, and to watch each other. TOTEM brings that to the dance floor. The sound check in our workshop was open to everybody.
-    - title: "ADEV: Amsterdam Danst Ergens Voor"
-      day: "2026-10-24"
-      time: "from 13:00"
-      place: Through the streets of Amsterdam
-      recap: "https://www.instagram.com/p/DewPjhqCE_9/"
-      text: |
-        We paraded TOTEM through town at ADEV, Amsterdam Danst Ergens Voor ("Amsterdam dances for something"): the yearly dancing protest march during ADE, against the commercialisation of the city and for reclaiming Amsterdam's alternative and creative spaces. See [@adev.nu](https://www.instagram.com/adev.nu/).
-
-        On TOTEM: Otro Hombre, Phlo-em and DJ Tombatron.
-    - title: Downtempo chill-out at Skybox
-      day: "Sat 24 Oct 22:00 to Sun 25 Oct 10:00"
-      date: 2026-10-24
-      end: 2026-10-25
-      place: Skybox
-      recap: "https://www.instagram.com/p/DewPjhqCE_9/"
-      text: |
-        After the parade we brought TOTEM to Skybox and hosted a downtempo chill-out space all night long.
-
-        With Diskman Mink, Phlo-em, Otro Hombre and Tombatron.
-    - title: Free Dance Jam
-      day: "2026-11-29"
-      place: What Is Happening Here gallery
-      recap: "https://www.instagram.com/p/DfxBhuPCAC0/"
-      text: |
-        A free dance jam at the What Is Happening Here gallery, with DJs Zo, Nympho, Bo Dré, Phlo-em and ELEKTROLUX.
-    - title: Free Dance Jam
-      day: "March 2027, date tba"
-      date: 2027-03-01
-      place: What Is Happening Here gallery
-      link: "https://www.instagram.com/p/DfxBhuPCAC0/"
-      text: |
-        The next dance jam at WIHH gallery. Date and line-up will follow soon.
-    - title: Holding Space
-      day: "March 2027, date tba"
-      date: 2027-03-01
-      place: Amsterdam Noord
-      link: /contact/
-      text: |
-        Holding space is a quiet and conscious gathering about connection and crafting new worlds.
-    - title: "Video shoot: IKIGAI + Movement Laboratory"
-      day: "2027-03-13"
-      place: Location tba
-      link: "https://www.instagram.com/p/DT2SkmEjGga/"
-      text: |
-        We return to [Movement Laboratory](https://www.instagram.com/movement.laboratory/), the group we performed IKIGAI with, for a video shoot about dancers reclaiming the dancefloor.
-
-        About IKIGAI: a live composition in which 13 dancers create a piece in real time. No pre-written scores or agreements, and the dancers don't know the music in advance. Everything you see is improvised, and it only happens once.
-    - title: Landjuweel 2027
-      day: "Aug 12 - 15 2027"
-      date: 2027-08-12
-      end: 2027-08-15
-      place: Ruigoord
-      link: /contact/
-      text: |
-        Silly Sound Systems will be part of an important gathering in the huge world of the tiny kaboutertjes. Find us in the Kaboutergarden next to kabouterhuys at Landjuweel 2027.
+  # The events themselves are in content/events.yml
 
 support:
   title: Support
@@ -210,26 +144,12 @@ support:
     embed: "https://ko-fi.com/sillysystems/?hidefeed=true&widget=true&embed=true&preview=true"
     link: "https://ko-fi.com/sillysystems"
     text: "If you want to support us financially, you can do that through Ko-fi. It goes to repairs, transport, power and building TOTEM."
-  lebanon_card: Lebanon              # the card that leads to the Lebanon page
-  lebanon_text: "Friends of ours are organising food, blankets and warm meals to families forced from their homes in Lebanon.
-  lebanon_link : "Please support their fundraiser [on donorbox](https://donorbox.org/help-displaced-families-in-lebanon)"
+  lebanon_card: Lebanon
+  lebanon_text: "Friends of ours are organising food, blankets and warm meals to families forced from their homes in Lebanon."
+  lebanon_link: "Please support their fundraiser [on Donorbox](https://donorbox.org/help-displaced-families-in-lebanon)"
   merch_card: Merch
   merch_text: "There's no merch for sale yet. We're dreaming up stickers, totes and shirts, and we'd love to hear your ideas."
   merch_link: "Share your merch ideas"
-
-# The Lebanon page. No pop-ups here: it is about a crisis.
-lebanon:
-  title: Lebanon
-  bubble: "Food, blankets and a warm meal for families forced from their homes."
-  color: green
-  side: r
-  callouts: false
-  text: |
-    This is not our fundraiser. We're pointing the way to it, because we know the people behind it and trust that the help goes directly to those who need it.
-
-    Our friend Tania, with Mira, Yasmine and Cherri (Aid for Lebanon by the Shoukair family), runs "Help forcefully displaced families in Lebanon" on Donorbox. More than a million people in Lebanon have been forced to leave their homes. The group buys food parcels, warm meals, blankets, mattresses and hygiene products and hands them out to displaced families.
-  give: Go to their fundraiser on Donorbox
-  link: "https://donorbox.org/help-displaced-families-in-lebanon"
 
 merch:
   title: Merch
@@ -356,5 +276,4 @@ callouts:
     - "We make stuff... together!"
     - "n'importequoi"
     - "(:"
-  bursts: [D.I.WHY?, DIY=DIO, Boom!, Wub!, Bass!, Funk!, Groove!, Dance!, Reclaim!, Silly!, Free!, Riot!, Pow!, Zing!, Skkrtt!]
----
+  bursts: ["D.I.WHY?", "DIY=DIO", Boom!, Wub!, Bass!, Funk!, Groove!, Dance!, Reclaim!, Silly!, Free!, Riot!, Pow!, Zing!, Skkrtt!]

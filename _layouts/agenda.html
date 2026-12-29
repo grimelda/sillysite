@@ -2,12 +2,12 @@
 layout: default
 ---
 {% comment %}
-	Events are listed in content.md, under agenda > events. "day" is the text that is shown; the hidden "date"
+	Events are listed in content/events.yml. "day" is the text that is shown; the hidden "date"
 	(and optional "end") decide the order and the block they appear in (see _includes/event-dates.html).
 	This list is sorted at build time, and agenda.js sorts it again with the visitor's date,
 	so events move from "Coming up" to "Already happened" by themselves.
 {% endcomment %}
-{% assign C = site.pages | where: "name", "content.md" | first %}{% assign P = C[page.key] %}{% assign L = P %}{% assign all = P.events | where_exp: "e", "e.hidden != true" %}
+{% assign C = site.data.content %}{% assign P = C[page.key] %}{% assign L = P %}{% assign all = site.data.events | where_exp: "e", "e.hidden != true" %}
 {% assign today = site.time | date: "%Y-%m-%d" %}
 {% assign keys = "" | split: "" %}
 {% for e in all %}{% include event-dates.html e=e %}{% assign k = ev_start | append: "~" | append: forloop.index0 %}{% assign keys = keys | push: k %}{% endfor %}

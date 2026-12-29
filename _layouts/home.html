@@ -1,8 +1,8 @@
 ---
 layout: default
 ---
-{% comment %} Home: the manifesto, then every page as a card (the menu in content.md). Words: content.md, "home". {% endcomment %}
-{% assign C = site.pages | where: "name", "content.md" | first %}{% assign P = C[page.key] %}
+{% comment %} Home: the manifesto, then every page as a card (the menu in content/content.yml). Words: content/content.yml, "home". {% endcomment %}
+{% assign C = site.data.content %}{% assign P = C[page.key] %}
 <main class="page">
 	{% include hero.html title=P.title bubble=P.bubble color=P.color side=P.side %}
 	{% if C.site.manifesto %}

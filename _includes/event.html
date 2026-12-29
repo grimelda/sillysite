@@ -3,7 +3,7 @@
 	the stylesheet shows the right one depending on the block the row sits in.
 {% endcomment %}
 {% assign e = include.e %}
-{% assign C = site.pages | where: "name", "content.md" | first %}{% assign L = C.agenda %}
+{% assign C = site.data.content %}{% assign L = C.agenda %}
 <div class="panel ev" data-day="{{ ev_start }}" data-last="{{ ev_last }}">
 	{% comment %} Exact date: big day number and month. Free text ("Aug 12-15", "March"): big month and year. {% endcomment %}
 	{% if ev_exact %}<div class="date"><b>{{ ev_start | date: "%-d" }}</b><span>{{ ev_start | date: "%b" }}</span></div>

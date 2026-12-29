@@ -1,5 +1,5 @@
 ---
-# One project page. Its words are in content.md, under projects > items, with slug: opendsp-4x4
+# One project page. Its words are in content/content.yml, under projects > items, with slug: opendsp-4x4
 layout: project
 permalink: /projects/opendsp-4x4/
 key: projects

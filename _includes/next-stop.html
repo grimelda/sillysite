@@ -1,8 +1,8 @@
 {% comment %}
 	"Next stop" card at the end of every page in the tour (_data/tour.yml), so visitors can click through the whole site.
-	The last stop leads back to the first. The stops are the menu in content.md.
+	The last stop leads back to the first. The stops are the menu in content/content.yml.
 {% endcomment %}
-{% assign C = site.pages | where: "name", "content.md" | first %}{% assign tour = C.menu | where_exp: "s", "s.hidden != true" %}{% assign P = C[page.key] %}
+{% assign C = site.data.content %}{% assign tour = C.menu | where_exp: "s", "s.hidden != true" %}{% assign P = C[page.key] %}
 {% assign here = -1 %}
 {% for s in tour %}{% if s.url == page.url %}{% assign here = forloop.index0 %}{% endif %}{% endfor %}
 {% if here > -1 %}

@@ -11,7 +11,8 @@
 	if (!wrap) { return; }
 
 	function pop() {
-		var panels = [].filter.call(document.querySelectorAll(".panel"), function (p) {
+		// a .quiet block (the Lebanon card) never gets a callout on or near it
+		var panels = [].filter.call(document.querySelectorAll(".panel:not(.quiet)"), function (p) {
 			var r = p.getBoundingClientRect();
 			return r.height && r.bottom > 60 && r.top < window.innerHeight - 60;
 		});
@@ -49,6 +50,7 @@
 			var w = el.offsetWidth, h = el.offsetHeight, vw = document.documentElement.clientWidth, vh = window.innerHeight;
 			var m = 14 + h * .1; // room for the tilt and the wobble
 			var others = [].map.call(document.querySelectorAll(".pop:not(.out)"), function (o) { return o === el ? null : o.getBoundingClientRect(); }).filter(Boolean);
+			var quiet = [].map.call(document.querySelectorAll(".quiet"), function (q) { return q.getBoundingClientRect(); });
 			var keep = [].map.call(document.querySelectorAll("h1,h2,h3,.strip,a,button,input,textarea,select,label,.num"), function (k) { return k.getBoundingClientRect(); })
 				.filter(function (r) { return r.width && r.bottom > 0 && r.top < vh; });
 			// running text counts too, line by line (each line's own box, so the gaps between lines and around short lines stay usable)
@@ -75,6 +77,7 @@
 				x = Math.max(m, Math.min(x, vw - w - m));
 				if (y < 10 || y + h > vh - 10) { continue; }                 // fully on screen
 				if (others.some(function (r) { return overlap(x, y, r, 24); })) { continue; } // never on another callout
+				if (quiet.some(function (r) { return overlap(x, y, r, 30); })) { continue; } // never on a quiet block
 				var cost = 0;
 				keep.forEach(function (r) { cost += overlap(x, y, r, 8); });
 				if (cost < bestCost) { bestCost = cost; best = [x, y]; if (!cost) { break; } }

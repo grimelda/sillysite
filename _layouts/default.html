@@ -1,5 +1,5 @@
 <!doctype html>
-{% assign C = site.pages | where: "name", "content.md" | first %}{% assign S = C.site %}{% assign P = C[page.key] %}
+{% assign C = site.data.content %}{% assign S = C.site %}{% assign P = C[page.key] %}
 <html lang="en">
 <head>
 	<meta charset="utf-8">

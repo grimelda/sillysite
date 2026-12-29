@@ -1,5 +1,5 @@
 {% comment %} The menu. The current page is the menu item whose address matches the most of the page's address. {% endcomment %}
-{% assign C = site.pages | where: "name", "content.md" | first %}{% assign menu = C.menu | where_exp: "i", "i.hidden != true" %}
+{% assign C = site.data.content %}{% assign menu = C.menu | where_exp: "i", "i.hidden != true" %}
 {% assign best = "" %}
 {% for item in menu %}
 	{% if item.url == "/" %}{% if page.url == "/" %}{% assign best = item.url %}{% endif %}

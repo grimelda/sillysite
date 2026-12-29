@@ -1,0 +1,74 @@
+# ============================================================================================
+#  THE AGENDA. One event per block, starting with "- title:". Newest or oldest first, it doesn't matter:
+#  the site sorts them, and moves them from "Coming up" to "Past events" by itself.
+#  Links: write them in the text like [words people click](https://the-address). See content.yml for the rules.
+#  To hide an event without deleting it, add a line  hidden: true
+# ============================================================================================
+# day  = what visitors see (write it any way you like: "Aug 12 - 15 2027", "March 2027").
+#        A plain date like "2027-05-01" is shown nicely by itself.
+# date = hidden, YYYY-MM-DD, for the order and for "Coming up" vs "Past". Not needed when day is a plain date.
+# end  = optional last day. link = "Details" while coming up. recap = "Photos" once past.
+- title: "TOTEM launch: open sound check"
+  day: "2026-10-22"
+  time: "from 18:00"
+  place: Our workshop
+  recap: "https://www.instagram.com/p/DewPjhqCE_9/"
+  text: |
+    The night we revealed our prototype: TOTEM, a work in progress. An omnidirectional sound system you dance around instead of standing in front of.
+
+    We humans love to dance around fires and music, and to watch each other. TOTEM brings that to the dance floor. The sound check in our workshop was open to everybody.
+- title: "ADEV: Amsterdam Danst Ergens Voor"
+  day: "2026-10-24"
+  time: "from 13:00"
+  place: Through the streets of Amsterdam
+  recap: "https://www.instagram.com/p/DewPjhqCE_9/"
+  text: |
+    We paraded TOTEM through town at ADEV, Amsterdam Danst Ergens Voor ("Amsterdam dances for something"): the yearly dancing protest march during ADE, against the commercialisation of the city and for reclaiming Amsterdam's alternative and creative spaces. See [@adev.nu](https://www.instagram.com/adev.nu/).
+
+    On TOTEM: Otro Hombre, Phlo-em and DJ Tombatron.
+- title: Downtempo chill-out at Skybox
+  day: "Sat 24 Oct 22:00 to Sun 25 Oct 10:00"
+  date: 2026-10-24
+  end: 2026-10-25
+  place: Skybox
+  recap: "https://www.instagram.com/p/DewPjhqCE_9/"
+  text: |
+    After the parade we brought TOTEM to Skybox and hosted a downtempo chill-out space all night long.
+
+    With Diskman Mink, Phlo-em, Otro Hombre and Tombatron.
+- title: Free Dance Jam
+  day: "2026-11-29"
+  place: What Is Happening Here gallery
+  recap: "https://www.instagram.com/p/DfxBhuPCAC0/"
+  text: |
+    A free dance jam at the What Is Happening Here gallery, with DJs Zo, Nympho, Bo Dré, Phlo-em and ELEKTROLUX.
+- title: Free Dance Jam
+  day: "March 2027, date tba"
+  date: 2027-03-01
+  place: What Is Happening Here gallery
+  link: "https://www.instagram.com/p/DfxBhuPCAC0/"
+  text: |
+    The next dance jam at WIHH gallery. Date and line-up will follow soon.
+- title: Holding Space
+  day: "March 2027, date tba"
+  date: 2027-03-01
+  place: Amsterdam Noord
+  link: /contact/
+  text: |
+    Holding space is a quiet and conscious gathering about connection and crafting new worlds.
+- title: "Video shoot: IKIGAI + Movement Laboratory"
+  day: "2027-03-13"
+  place: Location tba
+  link: "https://www.instagram.com/p/DT2SkmEjGga/"
+  text: |
+    We return to [Movement Laboratory](https://www.instagram.com/movement.laboratory/), the group we performed IKIGAI with, for a video shoot about dancers reclaiming the dancefloor.
+
+    About IKIGAI: a live composition in which 13 dancers create a piece in real time. No pre-written scores or agreements, and the dancers don't know the music in advance. Everything you see is improvised, and it only happens once.
+- title: Landjuweel 2027
+  day: "Aug 12 - 15 2027"
+  date: 2027-08-12
+  end: 2027-08-15
+  place: Ruigoord
+  link: /contact/
+  text: |
+    Silly Sound Systems will be part of an important gathering in the huge world of the tiny kaboutertjes. Find us in the Kaboutergarden next to kabouterhuys at Landjuweel 2027.

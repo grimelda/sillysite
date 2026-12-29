@@ -2,10 +2,10 @@
 layout: default
 ---
 {% comment %}
-	The manifesto as a collage. Words: content.md, "manifesto". **Starred** words get a random cut-and-paste
+	The manifesto as a collage. Words: content/content.yml, "manifesto". **Starred** words get a random cut-and-paste
 	look on every visit (assets/js/manifesto.js, assets/css/manifesto.css) and pop into place as you scroll.
 {% endcomment %}
-{% assign C = site.pages | where: "name", "content.md" | first %}{% assign P = C[page.key] %}
+{% assign C = site.data.content %}{% assign P = C[page.key] %}
 <main class="page manifesto-page">
 	{% include hero.html title=P.title bubble=P.bubble color=P.color side=P.side %}
 	{% for s in P.sections %}{% unless s.hidden %}

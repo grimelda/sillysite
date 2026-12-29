@@ -1,10 +1,11 @@
 # Site settings. You rarely need to touch this file.
-# All the words on the site live in content.md.
+# All the words on the site live in content/content.yml, the agenda in content/events.yml.
 
 title: Silly Sound Systems
 url: "https://sillysystems.org"   # your domain (used for absolute links)
 baseurl: ""                       # keep empty when you use a custom domain
 markdown: kramdown
+data_dir: content                 # content/content.yml and content/events.yml
 future: true                      # show events with a date in the future
 
 # Folders starting with a dot that ARE part of the website

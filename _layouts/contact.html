@@ -1,8 +1,8 @@
 ---
 layout: default
 ---
-{% comment %} Contact: our form (sends to the Google Form) and "Find us". Words: content.md, "contact" and "form". {% endcomment %}
-{% assign C = site.pages | where: "name", "content.md" | first %}{% assign P = C[page.key] %}{% assign F = C.form %}{% assign S = C.site %}
+{% comment %} Contact: our form (sends to the Google Form) and "Find us". Words: content/content.yml, "contact" and "form". {% endcomment %}
+{% assign C = site.data.content %}{% assign P = C[page.key] %}{% assign F = C.form %}{% assign S = C.site %}
 <main class="page">
 	{% include hero.html title=P.title bubble=P.bubble color=P.color side=P.side %}
 	<div class="grid">

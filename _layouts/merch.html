@@ -1,14 +1,14 @@
 ---
 layout: default
 ---
-{% comment %} Merch: for now only the "share your merch ideas" form. Words: content.md, "merch". {% endcomment %}
-{% assign C = site.pages | where: "name", "content.md" | first %}{% assign P = C[page.key] %}{% assign F = C.form %}
+{% comment %} Merch: for now only the "share your merch ideas" form. Words: content/content.yml, "merch". {% endcomment %}
+{% assign C = site.data.content %}{% assign P = C[page.key] %}{% assign F = C.form %}
 <main class="page">
 	{% include hero.html title=P.title bubble=P.bubble color=P.color side=P.side %}
 	{% if F.entry_name and F.entry_email and F.entry_message %}
 	<div class="panel pink">
 		<h2>{{ P.form_title }}</h2>
-		{% if P.form_text %}<p>{{ P.form_text }}</p>{% endif %}
+		{% if P.form_text %}<p>{% include md.html t=P.form_text %}</p>{% endif %}
 		{% include gform.html F=F T=P %}
 	</div>
 	{% endif %}
