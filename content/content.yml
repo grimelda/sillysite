@@ -36,13 +36,14 @@ site:
 #  MENU. Also the order of the "Next stop" cards at the bottom of each page.
 #  url must match the page's address. Colours: yellow, cyan, green, orange, purple, pink.
 # --------------------------------------------------------------------------------------------
+#  text = the tiny description on the Home cards.
 menu:
   - { label: Home,     url: /,               color: yellow }
-  - { label: Projects, url: /projects/,      color: cyan }
-  - { label: Agenda,   url: /agenda/,        color: orange }
-  - { label: Support,  url: /support/,       color: purple }
-  - { label: Merch,    url: /support/merch/, color: pink, wip: true }
-  - { label: Contact,  url: /contact/,       color: green }
+  - { label: Projects, url: /projects/,      color: cyan,   text: "What we build.. and give away. Come tinker :)" }
+  - { label: Agenda,   url: /agenda/,        color: orange, text: "Where the bass goes next. And where it's been." }
+  - { label: Support,  url: /support/,       color: purple, text: "Keep the silliness rolling, for us and for those who need it more." }
+  - { label: Merch,    url: /support/merch/, color: pink, wip: true, text: "Nothing to buy yet.. dream it up with us?" }
+  - { label: Contact,  url: /contact/,       color: green,  text: "Got an idea? Let's do it, together!" }
 
 # --------------------------------------------------------------------------------------------
 #  PAGES. title = the big title, bubble = the speech bubble next to it, side = l or r.
@@ -52,15 +53,13 @@ home:
   bubble: "Dance around it, not in front of it!"
   color: yellow
   side: r
-  manifesto_card: "Manifesto"         # the card that links to the manifesto
-  manifesto_link: "Read it here"
 
 projects:
   title: Projects
   bubble: "Doing it (y)ourself = doing it ourselves!"
   color: cyan
   side: l
-  intro: "The projects of our sound system: the speaker we built, and the open tools we made to tune, measure and control sound. All of it is shared, so you can build on it too."
+  intro: "The projects of our sound system: the speaker we built, and the open tools we made to tune, measure and control sound. All of it is shared, so you can build on it too. Why? [Keep asking why](/manifesto/)."
   try: Try it out now                 # link words
   code: source code
   more: More about it
@@ -146,6 +145,7 @@ support:
   bubble: "Keep the bass rolling for the ones who need it."
   color: purple
   side: r
+  intro: "We bring our sound to gatherings that challenge injustice, mostly for free. Cones blow, cables break and TOTEM wants to grow, so a little help goes a long way. And when others need it more, we point the way to them. We [stand with](/manifesto/), not in front of."
   kofi:
     title: Ko-fi
     color: cyan
@@ -183,7 +183,7 @@ contact:
 
     phone: check us on [Instagram](https://www.instagram.com/silly.sound.systems/)
 
-    Based in Amsterdam.
+    Based in Amsterdam. Or somewhere in our [manifesto](/manifesto/), dancing around it.
 
     You can also follow Date's software projects at [grimelda.github.io](https://grimelda.github.io)
 

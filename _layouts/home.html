@@ -1,21 +1,16 @@
 ---
 layout: default
 ---
-{% comment %} Home: the manifesto, then every page as a card (the menu in content/content.yml). Words: content/content.yml, "home". {% endcomment %}
+{% comment %} Home: every page as a card with a tiny description (the menu in content/content.yml). Words: content/content.yml, "home". {% endcomment %}
 {% assign C = site.data.content %}{% assign P = C[page.key] %}
 <main class="page">
 	{% include hero.html title=P.title bubble=P.bubble color=P.color side=P.side %}
-	{% if C.site.manifesto %}
-	<a class="panel purple stop manifesto" href="{{ C.site.manifesto }}">
-		<h2>{{ P.manifesto_card | default: "Manifesto" }}</h2>
-		<p><span class="btn">{{ P.manifesto_link | default: "Read it" }}</span></p>
-	</a>
-	{% endif %}
 	<div class="grid toc">
 		{% assign tour = C.menu | where_exp: "s", "s.hidden != true" %}{% for s in tour %}{% unless forloop.first %}
 		<a class="panel {{ s.color }} stop" href="{{ s.url | relative_url }}">
 			<span class="num">{{ forloop.index0 }}</span>{% if s.wip %} <span class="wip">Under construction</span>{% endif %}<br>
 			<h3>{{ s.label }}</h3>
+			{% if s.text %}<p>{{ s.text }}</p>{% endif %}
 		</a>
 		{% endunless %}{% endfor %}
 	</div>

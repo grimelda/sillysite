@@ -5,6 +5,7 @@ layout: default
 {% assign C = site.data.content %}{% assign P = C[page.key] %}{% assign K = P.kofi %}
 <main class="page">
 	{% include hero.html title=P.title bubble=P.bubble color=P.color side=P.side %}
+	{% if P.intro %}<p class="panel intro">{% include md.html t=P.intro %}</p>{% endif %}
 	<div class="grid">
 		{% if K %}
 		<div class="panel {{ K.color | default: 'cyan' }} kofi-card">
