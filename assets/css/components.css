@@ -93,7 +93,7 @@
 /* ---- small things ---- */
 .num{display:inline-block;background:var(--bd,var(--purple));color:#fff;font-family:var(--joke);font-weight:900;padding:2px 12px;margin-bottom:8px;transform:rotate(-3deg)}
 .ph{height:140px;margin-bottom:12px;border:3px solid var(--bd,var(--purple));background:repeating-linear-gradient(45deg,rgba(26,16,48,.12) 0 8px,transparent 8px 16px),var(--paper);color:#1a1030;display:flex;align-items:center;justify-content:center;font-weight:700}
-.panel .photo{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;margin-left:auto;margin-right:auto;border:3px solid var(--bd,var(--purple));margin-bottom:12px}
+.panel .photo{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border:3px solid var(--bd,var(--purple));margin-bottom:12px}
 
 /* ---- buttons ---- */
 /* links that used to be buttons: plain, bold, underlined, in the comic font */
@@ -111,3 +111,7 @@ textarea{min-height:140px}
 .hp{position:absolute;left:-9999px}
 
 
+
+/* a card with a sized photo is as wide as its photo (photo.html sets --pw) */
+.grid .panel.sized{flex:0 0 auto;width:calc(var(--pw) + 52px);max-width:100%}
+.page>.panel.sized{width:calc(var(--pw) + 52px)!important;max-width:100%;margin-left:auto!important;margin-right:auto!important}

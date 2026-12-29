@@ -41,7 +41,8 @@
 				var parts = m ? [m[1], m[2]] : [text];
 				el.innerHTML = '<div class="bubble"><q></q></div>';
 				el.querySelector("q").textContent = parts[0];
-				el.firstChild.classList.add(kind); // short shouts in capitals, longer lines as written
+				el.firstChild.classList.add(kind); // short shouts bold, longer lines lighter and as written
+				if (kind === "short" && R() < .5) { el.firstChild.classList.add("lower"); } // half the shouts in CAPITALS, half as written
 				if (parts[1]) {
 					var by = document.createElement("span");
 					by.className = "by";

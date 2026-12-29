@@ -69,15 +69,16 @@ projects:
   # Photos: image = the file. Optional, per project:
   #   ratio: 16/9   shape of the frame on the overview: 16/9, 4/3, 1/1, 3/4 ... or full (whole photo, uncut)
   #   crop: center  the part that stays in view: center, top, bottom, left, right, or "30% 70%" (across, down)
-  #   width: full   small, medium, large, full, or a percentage like 70%
-  #   page_ratio, page_width, page_crop: the same, for the project's own page (there the whole photo shows by default)
+  #   size: full    small, medium, large, full, a width like 360px, or a percentage like 70%.
+  #                 The card is made as wide as the photo.
+  #   page_ratio, page_size, page_crop: the same, for the project's own page (there the whole photo shows by default)
   items:
     - title: TOTEM
       slug: totem
       color: pink
       image: /assets/uploads/26-11-29_X100VI__DSF0338.JPG
       ratio: 5/7
-      width: medium
+      size: medium
       crop: center
       text: "Our first sound system: omnidirectional, so you dance around it, not in front of it."
       bubble: "Dance around sound"
@@ -242,8 +243,8 @@ form:
 
 # --------------------------------------------------------------------------------------------
 #  POP-UPS ("dubs").
-#  short  = short shouts, shown in CAPITALS.
-#  long   = longer lines, shown as you write them (capitals and punctuation kept).
+#  short  = short shouts: bold, half of the time in CAPITALS.
+#  long   = longer lines (quotes): a lighter letter, shown as you write them.
 #  bursts = starbursts (one or two words).
 #  For a song, put the artist after " — " (space, long dash, space): it shows on a small tag underneath.
 # --------------------------------------------------------------------------------------------

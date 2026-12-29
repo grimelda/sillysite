@@ -8,7 +8,8 @@ layout: default
 	{% if P.intro %}<p class="panel intro">{% include md.html t=P.intro %}</p>{% endif %}
 	<div class="grid">
 		{% for item in P.items %}{% unless item.hidden %}
-		<div class="panel {{ item.color | default: 'cyan' }}">
+		{% assign pw = "" %}{% if item.image %}{% include photo.html item=item mode="size" %}{% endif %}
+		<div class="panel {{ item.color | default: 'cyan' }}{% if pw != '' %} sized{% endif %}"{% if pw != "" %} style="--pw:{{ pw }}"{% endif %}>
 			{% if item.image %}<a href="{{ '/projects/' | append: item.slug | append: '/' | relative_url }}">{% include photo.html item=item alt=item.title %}</a>{% endif %}
 			<h3><a href="{{ '/projects/' | append: item.slug | append: '/' | relative_url }}">{{ item.title }}</a></h3>
 			{% if item.text %}<p>{% include md.html t=item.text %}</p>{% endif %}

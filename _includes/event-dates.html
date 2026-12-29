@@ -11,3 +11,17 @@
 {% if ev_day.size == 10 and ev_year > 1900 %}{% assign ev_exact = true %}{% endif %}
 {% if ev_exact %}{% assign ev_start = ev_day %}{% else %}{% assign ev_start = include.e.date | date: "%Y-%m-%d" %}{% endif %}
 {% if include.e.end %}{% assign ev_last = include.e.end | date: "%Y-%m-%d" %}{% else %}{% assign ev_last = ev_start %}{% endif %}
+{% comment %}
+	ev_has_day: true when the day of the month is known, so the big date shows the day ("24 OCT") and not only
+	the month ("OCT 2026"). Known when "day" is a plain date, or when the day number of "date" appears in the
+	"day" text (like "Sat 24 Oct ..." with date 2026-10-24) and the text doesn't say tba.
+{% endcomment %}
+{% assign ev_has_day = ev_exact %}
+{% unless ev_exact %}
+	{% assign ev_dnum = ev_start | date: "%-d" %}
+	{% assign ev_low = include.e.day | append: "" | downcase %}
+	{% unless ev_low contains "tba" %}
+		{% assign ev_words = ev_low | replace: ",", " " | replace: "-", " " | replace: "–", " " | replace: ".", " " | replace: "/", " " | split: " " %}
+		{% for wd in ev_words %}{% assign wn = wd | plus: 0 | append: "" %}{% if wn == ev_dnum and wd != "" %}{% assign ev_has_day = true %}{% endif %}{% endfor %}
+	{% endunless %}
+{% endunless %}

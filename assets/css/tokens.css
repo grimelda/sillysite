@@ -3,7 +3,8 @@
 /* Fonts kept on this site, so every phone and computer shows the same letters (and nothing loads from elsewhere).
    Comic Relief stands in for Comic Sans, Archivo Black for Arial Black. Both are free fonts (SIL Open Font License,
    see assets/fonts/). */
-@font-face{font-family:"Comic Relief";src:url("../fonts/comic-relief-latin-700-normal.woff2") format("woff2");font-weight:100 900; /* always the bold: it reads better */font-style:normal;font-display:swap}
+@font-face{font-family:"Comic Relief";src:url("../fonts/comic-relief-latin-400-normal.woff2") format("woff2");font-weight:100 499;font-style:normal;font-display:swap} /* regular: only the longer dubs */
+@font-face{font-family:"Comic Relief";src:url("../fonts/comic-relief-latin-700-normal.woff2") format("woff2");font-weight:500 900; /* bold for nearly everything */font-style:normal;font-display:swap}
 @font-face{font-family:"Archivo Black";src:url("../fonts/archivo-black-latin-400-normal.woff2") format("woff2");font-weight:400 900;font-style:normal;font-display:swap}
 :root{
 	/* palette */

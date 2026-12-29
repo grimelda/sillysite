@@ -5,8 +5,8 @@
 {% assign e = include.e %}
 {% assign C = site.data.content %}{% assign L = C.agenda %}
 <div class="panel ev" data-day="{{ ev_start }}" data-last="{{ ev_last }}">
-	{% comment %} Exact date: big day number and month. Free text ("Aug 12-15", "March"): big month and year. {% endcomment %}
-	{% if ev_exact %}<div class="date"><b>{{ ev_start | date: "%-d" }}</b><span>{{ ev_start | date: "%b" }}</span></div>
+	{% comment %} Day known: big day number and month. Only a month known ("March 2027, date tba"): big month and year. {% endcomment %}
+	{% if ev_has_day %}<div class="date"><b>{{ ev_start | date: "%-d" }}</b><span>{{ ev_start | date: "%b" }}</span></div>
 	{% else %}<div class="date month"><b>{{ ev_start | date: "%b" }}</b><span>{{ ev_start | date: "%Y" }}</span></div>{% endif %}
 	<div class="tx">
 		<h3>{{ e.title }}</h3>

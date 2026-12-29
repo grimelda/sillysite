@@ -1,12 +1,20 @@
 {% comment %}
-	A photo with its own crop. Parameters: item (with image, and optional ratio, crop, width), alt, page (true on a project's own page).
-	ratio: shape of the frame: 16/9, 4/3, 1/1, 3/4, 9/16 ... or "full" for the whole photo uncut.
-	crop:  which part stays in view when the frame cuts: center, top, bottom, left, right, or two numbers like "30% 70%" (left-right, top-bottom).
-	width: how wide: small, medium, large or full (or a percentage like 70%).
-	On a project's own page, page_ratio, page_width (and page_crop) are used when they are set.
+	A photo with its own crop, and the size of its card. Parameters: item, alt, page (true on a project's own page), mode.
+	mode="size" only works out the size (sets pw, used for the card); otherwise it draws the photo.
+	ratio: shape of the frame: 16/9, 4/3, 1/1, 5/7, 3/4 ... or "full" for the whole photo uncut.
+	crop:  which part stays in view: center, top, bottom, left, right, or "30% 70%" (across, down).
+	size:  small, medium, large, full (the card's full width), a width in pixels like 360px, or a percentage like 70%.
+	       The card is made as wide as the photo, so the text fits the photo.
+	On a project's own page, page_ratio, page_size and page_crop are used when set (there the whole photo shows by default).
 {% endcomment %}
 {% assign it = include.item %}
-{% if include.page %}{% assign ratio = it.page_ratio | default: "full" %}{% assign size = it.page_width | default: it.width | default: "full" %}{% assign crop = it.page_crop | default: it.crop | default: "center" %}
-{% else %}{% assign ratio = it.ratio | default: "16/9" %}{% assign size = it.width | default: "full" %}{% assign crop = it.crop | default: "center" %}{% endif %}
-{% case size %}{% when "small" %}{% assign w = "45%" %}{% when "medium" %}{% assign w = "65%" %}{% when "large" %}{% assign w = "85%" %}{% when "full" %}{% assign w = "100%" %}{% else %}{% assign w = size %}{% endcase %}
-<img class="photo" src="{{ it.image | relative_url }}" alt="{{ include.alt | escape }}" loading="lazy" style="width:{{ w }};{% if ratio == 'full' %}height:auto;aspect-ratio:auto;object-fit:contain{% else %}aspect-ratio:{{ ratio }};height:auto;object-fit:cover{% endif %};object-position:{{ crop }}">
+{% assign size = "full" %}
+{% if include.page %}
+	{% assign ratio = it.page_ratio | default: "full" %}{% assign crop = it.page_crop | default: it.crop | default: "center" %}
+	{% if it contains "page_size" %}{% assign size = it.page_size %}{% elsif it contains "size" %}{% assign size = it["size"] %}{% endif %}
+{% else %}
+	{% assign ratio = it.ratio | default: "16/9" %}{% assign crop = it.crop | default: "center" %}
+	{% if it contains "size" %}{% assign size = it["size"] %}{% endif %}
+{% endif %}
+{% case size %}{% when "small" %}{% assign pw = "200px" %}{% when "medium" %}{% assign pw = "300px" %}{% when "large" %}{% assign pw = "440px" %}{% when "full" %}{% assign pw = "" %}{% else %}{% assign pw = size %}{% endcase %}
+{% unless include.mode == "size" %}<img class="photo" src="{{ it.image | relative_url }}" alt="{{ include.alt | escape }}" loading="lazy" style="{% if ratio == 'full' %}aspect-ratio:auto;object-fit:contain{% else %}aspect-ratio:{{ ratio }};object-fit:cover{% endif %};object-position:{{ crop }}">{% endunless %}

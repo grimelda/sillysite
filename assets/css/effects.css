@@ -9,8 +9,10 @@
 .pop .sfx{transform:none}
 .pop .bubble q{quotes:none;display:block;font-weight:700}
 /* short shouts in capitals; longer lines keep their own capitals and punctuation */
-.pop .bubble.long{text-transform:none;letter-spacing:0;font-size:14.5px}
-.pop .bubble.short{font-size:14.5px}
+.pop .bubble.long{text-transform:none;letter-spacing:0;font-size:14.5px;-webkit-text-stroke:.25px currentColor}
+.pop .bubble.long q{font-weight:400}
+.pop .bubble.short{font-size:15px;-webkit-text-stroke:.7px currentColor}
+.pop .bubble.short.lower{text-transform:none;letter-spacing:.01em}
 /* the artist of a song line: a small dark tag stuck over the bottom edge of the bubble, clear of the tail */
 /* on the left half of the screen the bubble is mirrored: its tail points the other way (the words stay readable) */
 .pop .bubble.flip{border-radius:48% 52% 50% 50%/58% 60% 40% 42%}
