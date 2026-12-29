@@ -34,6 +34,7 @@
 				var parts = text.split(" — ");
 				el.innerHTML = '<div class="bubble"><q></q></div>';
 				el.querySelector("q").textContent = parts[0];
+				el.firstChild.classList.add(parts[0].length <= 24 ? "short" : "long"); // short shouts in capitals, longer lines as written
 				if (parts[1]) {
 					var by = document.createElement("span");
 					by.className = "by";
@@ -49,7 +50,7 @@
 			var wr = wrap.getBoundingClientRect();
 			var w = el.offsetWidth, h = el.offsetHeight, vw = document.documentElement.clientWidth, vh = window.innerHeight;
 			var m = 14 + h * .1; // room for the tilt and the wobble
-			var others = [].map.call(document.querySelectorAll(".pop:not(.out)"), function (o) { return o === el ? null : o.getBoundingClientRect(); }).filter(Boolean);
+			var others = [].map.call(document.querySelectorAll(".pop:not(.out),.hero>.bubble,.panel>.sfx"), function (o) { return o === el ? null : o.getBoundingClientRect(); }).filter(Boolean);
 			var quiet = [].map.call(document.querySelectorAll(".quiet"), function (q) { return q.getBoundingClientRect(); });
 			var keep = [].map.call(document.querySelectorAll("h1,h2,h3,.strip,a,button,input,textarea,select,label,.num"), function (k) { return k.getBoundingClientRect(); })
 				.filter(function (r) { return r.width && r.bottom > 0 && r.top < vh; });
