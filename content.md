@@ -21,7 +21,7 @@ site:
   title: Silly Sound Systems
   description: "Home of silly systems... and the sound system where we give the dancefloor back to the dancers."
   logo: [Silly Sound, Systems]        # the logo breaks between these
-  footer: "© Silly Sound Systems · Amsterdam · this website relies on vibe coding (:"
+  footer: "© Silly Sound Systems, Amsterdam"
   manifesto: /manifesto/              # the manifesto page (its text is further down, under "manifesto")
   instagram: "https://www.instagram.com/silly.sound.systems/"
   # Email in two halves so spam robots can't read it from the page.
@@ -51,7 +51,7 @@ home:
   color: yellow
   side: r
   manifesto_card: "Manifesto"         # the card that links to the manifesto
-  manifesto_link: "Read it"
+  manifesto_link: "Read it here"
 
 projects:
   title: Projects
@@ -70,13 +70,13 @@ projects:
       color: pink
       image: /assets/uploads/26-11-29_X100VI__DSF0338.JPG
       text: "Our first sound system: omnidirectional, so you dance around it, not in front of it."
-      bubble: "Dance around it, not in front of it!"
+      bubble: "Dance around sound"
       details: |
         Our first sound system, and still a work in progress. TOTEM is omnidirectional: it sends sound all around, so you dance around it instead of standing in front of it.
 
         The idea is: we, humans, love to dance around fires and music, gather around each other. TOTEM is a way to bring that to the dance floor.
 
-        We showed the first prototype in October 2026 with an open sound check in our workshop, carried it through Amsterdam at ADEV, and played a night-long downtempo chill-out space with it at Skybox.
+        We showed the first prototype in October 2026 with an open sound check in our workshop, carried it through Amsterdam at ADEV, and hosted a night-long downtempo chill-out space with it at Skybox.
     - title: Klankbeeld
       slug: klankbeeld
       color: cyan
@@ -100,7 +100,7 @@ projects:
       try: "https://grimelda.github.io/openPA2/"
       code: "https://github.com/grimelda/openPA2"
       details: |
-        An open control app for the dbx DriveRack PA2 loudspeaker processor. It runs in the browser and as an Android app, and reaches the whole signal chain: graphic EQ (you can draw a curve in one stroke), AutoEQ, feedback suppression, sub synth, compressor, delays, crossover with speaker protection, output EQs and limiters, plus meters, the RTA and all 75 presets.
+        An open control app for the dbx DriveRack PA2 loudspeaker processor. It runs in the browser and as an Android app, and reaches the whole signal chain: graphic EQ (you can draw a curve in one stroke), AutoEQ, feedback suppression, sub synth, compressor, delays, crossover with speaker protection, output EQs and limiters, etc.
 
         No hardware at hand? Try the [demo without hardware](https://grimelda.github.io/openPA2/?demo).
     - title: openDSP-4x4
