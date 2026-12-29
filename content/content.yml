@@ -29,8 +29,8 @@ site:
   # Email in two halves so spam robots can't read it from the page.
   email_user: dev
   email_domain: sillysystems.org
-  # Visitor counts with GoatCounter (no cookies). Put your GoatCounter code here, or leave empty to count nothing.
-  goatcounter:
+  # Visitor counts with Umami (no cookies). The website id from umami.is; leave empty to count nothing.
+  umami: "05d550f9-7b5b-45f3-ab18-e3b588e2bb42"
 
 # --------------------------------------------------------------------------------------------
 #  MENU. Also the order of the "Next stop" cards at the bottom of each page.

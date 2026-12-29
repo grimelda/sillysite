@@ -9,14 +9,15 @@
 	<link rel="apple-touch-icon" href="{{ '/assets/img/apple-touch-icon.png' | relative_url }}">
 	<meta name="description" content="{{ S.description | escape }}">
 	{% comment %}
-		Privacy and "humans first" settings. No cookies, no trackers, no outside fonts or scripts.
+		Privacy and "humans first" settings. No cookies, no outside fonts. The only outside script is the Umami visitor count (no cookies, no personal data).
 		- referrer: sites we link to are not told which page a visitor came from.
-		- CSP: the browser only runs our own scripts, and only Ko-fi and Google Forms may load inside the page.
+		- CSP: the browser only runs our own scripts plus Umami, and only Ko-fi and Google Forms may load inside the page.
 		- robots, tdm-reservation: ask AI systems not to use this site (see robots.txt and ai.txt). Search engines stay allowed.
 	{% endcomment %}
 	<meta name="referrer" content="no-referrer">
-	{% assign gc = S.goatcounter | strip %}{% if gc != "" %}{% capture gc_url %}https://{{ gc }}.goatcounter.com{% endcapture %}{% endif %}
-	<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: {{ gc_url }}; font-src 'self'; connect-src 'self' https://docs.google.com {{ gc_url }}; frame-src https://ko-fi.com https://docs.google.com; form-action 'self' https://docs.google.com; base-uri 'self'; object-src 'none'">
+	{% comment %} Visitor counts with Umami (no cookies): only when content.yml > site > umami holds the website id. {% endcomment %}
+	{% assign um = S.umami | append: "" | strip %}{% if um != "" %}{% assign um_src = "https://cloud.umami.is" %}{% assign um_api = "https://cloud.umami.is https://api-gateway.umami.dev" %}{% endif %}
+	<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' {{ um_src }}; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://docs.google.com {{ um_api }}; frame-src https://ko-fi.com https://docs.google.com; form-action 'self' https://docs.google.com; base-uri 'self'; object-src 'none'">
 	<meta name="robots" content="noai, noimageai">
 	<meta name="tdm-reservation" content="1">
 	<link rel="preload" href="{{ '/assets/fonts/comic-relief-latin-700-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
@@ -61,8 +62,7 @@
 {% assign js_files = "main,clock,effects,callouts,inertia,embeds" | split: "," %}
 {% for name in js_files %}<script src="{{ '/assets/js/' | append: name | append: '.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 {% endfor %}
-{% comment %} Visitor count (GoatCounter, cookieless). Its script is a copy kept on this site, so nothing loads from elsewhere. {% endcomment %}
-{% if gc_url %}<script data-goatcounter="{{ gc_url }}/count" async src="{{ '/assets/js/goatcounter-count.js' | relative_url }}"></script>{% endif %}
+{% if um != "" %}<script defer src="https://cloud.umami.is/script.js" data-website-id="{{ um | escape }}"></script>{% endif %}
 {% if page.layout == "manifesto" %}<script src="{{ '/assets/js/manifesto.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>{% endif %}
 {% if page.layout == "agenda" %}<script src="{{ '/assets/js/agenda.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>{% endif %}
 </body>
