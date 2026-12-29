@@ -9,7 +9,7 @@ layout: default
 	<div class="grid">
 		{% for item in P.items %}{% unless item.hidden %}
 		<div class="panel {{ item.color | default: 'cyan' }}">
-			{% if item.image %}<a href="{{ '/projects/' | append: item.slug | append: '/' | relative_url }}"><img class="photo" src="{{ item.image | relative_url }}" alt="{{ item.title | escape }}" loading="lazy"></a>{% endif %}
+			{% if item.image %}<a href="{{ '/projects/' | append: item.slug | append: '/' | relative_url }}">{% include photo.html item=item alt=item.title %}</a>{% endif %}
 			<h3><a href="{{ '/projects/' | append: item.slug | append: '/' | relative_url }}">{{ item.title }}</a></h3>
 			{% if item.text %}<p>{% include md.html t=item.text %}</p>{% endif %}
 			<p><a class="btn" href="{{ '/projects/' | append: item.slug | append: '/' | relative_url }}">{{ P.more | default: "More" }}</a></p>

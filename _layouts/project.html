@@ -7,7 +7,7 @@ layout: default
 <main class="page">
 	{% include hero.html title=item.title bubble=item.bubble color=item.color side="r" %}
 	<div class="panel {{ item.color | default: 'cyan' }}">
-		{% if item.image %}<img class="photo" src="{{ item.image | relative_url }}" alt="{{ item.title | escape }}">{% endif %}
+		{% if item.image %}{% include photo.html item=item alt=item.title page=true %}{% endif %}
 		{% if item.try or item.code %}<p>{% if item.try %}<a href="{{ item.try }}"><b>{{ P.try | default: "Try it out now" }}</b></a>{% endif %}{% if item.try and item.code %} · {% endif %}{% if item.code %}<a href="{{ item.code }}">{{ P.code | default: "source code" }}</a>{% endif %}</p>{% endif %}
 		{{ item.details | markdownify }}
 	</div>

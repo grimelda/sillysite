@@ -12,8 +12,13 @@
 .pop .bubble.long{text-transform:none;letter-spacing:0;font-size:14.5px}
 .pop .bubble.short{font-size:14.5px}
 /* the artist of a song line: a small dark tag stuck over the bottom edge of the bubble, clear of the tail */
+/* on the left half of the screen the bubble is mirrored: its tail points the other way (the words stay readable) */
+.pop .bubble.flip{border-radius:48% 52% 50% 50%/58% 60% 40% 42%}
+.pop .bubble.flip::before,.pop .bubble.flip::after{left:auto;right:22%;transform:scaleX(-1)}
+.pop .bubble.flip::before{margin-left:0;margin-right:-4px}
+.pop .bubble.flip .by{left:38%}
 .pop .bubble.has-by{padding:19px 28px 23px}
-.pop .bubble .by{position:absolute;z-index:3;left:62%;bottom:-11px;translate:-50% 0;white-space:nowrap;background:#1a1030;color:#ffe81a;font-family:var(--head);font-weight:400;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;rotate:-3deg;box-shadow:2px 2px 0 rgba(26,16,48,.35);-webkit-text-stroke:0}
+.pop .bubble .by{position:absolute;z-index:3;left:62%;bottom:-6px;translate:-50% 0;white-space:nowrap;background:#1a1030;color:#ffe81a;font-family:var(--head);font-weight:400;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;rotate:-3deg;box-shadow:2px 2px 0 rgba(26,16,48,.35);-webkit-text-stroke:0}
 
 /* shine: a sheen sweeps across a block once, when it first scrolls into view (effects.js adds .lit).
    Only transform and opacity animate, so the browser never has to repaint the block. */

@@ -8,7 +8,7 @@
 	var bubbles = [];
 	(data.short || []).forEach(function (t) { bubbles.push([t, "short"]); });
 	(data.long || []).forEach(function (t) { bubbles.push([t, "long"]); });
-	(data.bubbles || []).forEach(function (t) { bubbles.push([t, t.split(" — ")[0].length <= 24 ? "short" : "long"]); });
+	(data.bubbles || []).forEach(function (t) { bubbles.push([t, t.length <= 24 ? "short" : "long"]); });
 	var bursts = data.bursts || [];
 	var R = Silly.R, U = Silly.U;
 	var wrap = document.querySelector(".wrap");
@@ -36,7 +36,9 @@
 			} else {
 				// "Line — Artist": the artist goes on its own small line under the quote
 				var kind = text[1]; text = text[0];
-				var parts = text.split(" — ");
+				// the source comes after a dash with spaces around it (any kind: - – — ―); hyphenated-words stay whole
+				var m = text.match(/^(.*\S)\s+[-\u2010-\u2015]{1,2}\s+(\S[^\u2010-\u2015]*)$/);
+				var parts = m ? [m[1], m[2]] : [text];
 				el.innerHTML = '<div class="bubble"><q></q></div>';
 				el.querySelector("q").textContent = parts[0];
 				el.firstChild.classList.add(kind); // short shouts in capitals, longer lines as written
@@ -92,6 +94,7 @@
 			if (bestCost > w * h * .06) { best = null; } // would hide too much: rather show nothing
 			if (!best) { el.remove(); setTimeout(pop, U(1200, 2400)); return; }
 			el.style.left = (best[0] - wr.left) + "px";
+			if (!isBurst && best[0] + w / 2 < vw / 2) { el.firstChild.classList.add("flip"); } // left half: mirror the bubble, tail to the right
 			el.style.top = (best[1] - wr.top) + "px";
 
 			setTimeout(function () {

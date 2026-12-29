@@ -1,0 +1,12 @@
+{% comment %}
+	A photo with its own crop. Parameters: item (with image, and optional ratio, crop, width), alt, page (true on a project's own page).
+	ratio: shape of the frame: 16/9, 4/3, 1/1, 3/4, 9/16 ... or "full" for the whole photo uncut.
+	crop:  which part stays in view when the frame cuts: center, top, bottom, left, right, or two numbers like "30% 70%" (left-right, top-bottom).
+	width: how wide: small, medium, large or full (or a percentage like 70%).
+	On a project's own page, page_ratio, page_width (and page_crop) are used when they are set.
+{% endcomment %}
+{% assign it = include.item %}
+{% if include.page %}{% assign ratio = it.page_ratio | default: "full" %}{% assign size = it.page_width | default: it.width | default: "full" %}{% assign crop = it.page_crop | default: it.crop | default: "center" %}
+{% else %}{% assign ratio = it.ratio | default: "16/9" %}{% assign size = it.width | default: "full" %}{% assign crop = it.crop | default: "center" %}{% endif %}
+{% case size %}{% when "small" %}{% assign w = "45%" %}{% when "medium" %}{% assign w = "65%" %}{% when "large" %}{% assign w = "85%" %}{% when "full" %}{% assign w = "100%" %}{% else %}{% assign w = size %}{% endcase %}
+<img class="photo" src="{{ it.image | relative_url }}" alt="{{ include.alt | escape }}" loading="lazy" style="width:{{ w }};{% if ratio == 'full' %}height:auto;aspect-ratio:auto;object-fit:contain{% else %}aspect-ratio:{{ ratio }};height:auto;object-fit:cover{% endif %};object-position:{{ crop }}">
