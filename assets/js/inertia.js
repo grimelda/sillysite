@@ -66,6 +66,7 @@
 		var moving = dy !== 0;
 		visible.forEach(function (el) {
 			if (!el.isConnected) { visible.delete(el); return; }
+			if (el._host) { el.style.translate = el._host.style.translate; return; } // a callout moves with its block
 			var s = el._in, w = s.w;
 			s.d += dy * STRENGTH * s.depth;               // the scroll pushes it: it lags behind the page
 			s.v += (-w * w * s.d - 2 * DAMPING * w * s.v) * dt; // the spring pulls it back, damped
