@@ -140,10 +140,9 @@ support:
   kofi:
     title: Ko-fi
     color: cyan
-    open: Donate right here
+    open: Donate
     embed: "https://ko-fi.com/sillysystems/?hidefeed=true&widget=true&embed=true&preview=true"
-    link: "https://ko-fi.com/sillysystems"
-    text: "If you want to support us financially, you can do that through Ko-fi. It goes to repairs, transport, power and building TOTEM."
+    text: "If you want to support us financially, you can do that [through Ko-fi](https://ko-fi.com/sillysystems). It goes to repairs, transport, power and building TOTEM."
   lebanon_card: Lebanon
   lebanon_text: "Friends of ours are organising food, blankets and warm meals to families forced from their homes in Lebanon."
   lebanon_link: "Please support their fundraiser [on Donorbox](https://donorbox.org/help-displaced-families-in-lebanon)"
