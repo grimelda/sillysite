@@ -211,7 +211,8 @@ support:
     link: "https://ko-fi.com/sillysystems"
     text: "If you want to support us financially, you can do that through Ko-fi. It goes to repairs, transport, power and building TOTEM."
   lebanon_card: Lebanon              # the card that leads to the Lebanon page
-  lebanon_text: "Friends of ours are organising food, blankets and warm meals to families forced from their homes in Lebanon. Please support their fundraiser [on donorbox](https://donorbox.org/help-displaced-families-in-lebanon)"
+  lebanon_text: "Friends of ours are organising food, blankets and warm meals to families forced from their homes in Lebanon.
+  lebanon_link : "Please support their fundraiser [on donorbox](https://donorbox.org/help-displaced-families-in-lebanon)"
   merch_card: Merch
   merch_text: "There's no merch for sale yet. We're dreaming up stickers, totes and shirts, and we'd love to hear your ideas."
   merch_link: "Share your merch ideas"
