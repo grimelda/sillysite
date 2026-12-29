@@ -5,6 +5,7 @@ layout: default
 {% assign C = site.pages | where: "name", "content.md" | first %}{% assign P = C[page.key] %}
 <main class="page">
 	{% include hero.html title=P.title bubble=P.bubble color=P.color side=P.side %}
+	{% if P.intro %}<p class="panel intro">{{ P.intro }}</p>{% endif %}
 	<div class="grid">
 		{% for item in P.items %}{% unless item.hidden %}
 		<div class="panel {{ item.color | default: 'cyan' }}">
