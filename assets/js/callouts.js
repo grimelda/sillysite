@@ -4,7 +4,11 @@
 	"use strict";
 	var data = {};
 	try { data = JSON.parse(document.getElementById("callout-texts").textContent); } catch (e) {}
-	var bubbles = data.bubbles || [];
+	// two kinds of speech bubble: short shouts (capitals) and longer lines (as written)
+	var bubbles = [];
+	(data.short || []).forEach(function (t) { bubbles.push([t, "short"]); });
+	(data.long || []).forEach(function (t) { bubbles.push([t, "long"]); });
+	(data.bubbles || []).forEach(function (t) { bubbles.push([t, t.split(" — ")[0].length <= 24 ? "short" : "long"]); });
 	var bursts = data.bursts || [];
 	var R = Silly.R, U = Silly.U;
 	var wrap = document.querySelector(".wrap");
@@ -31,10 +35,11 @@
 				el.querySelector("b").textContent = text;
 			} else {
 				// "Line — Artist": the artist goes on its own small line under the quote
+				var kind = text[1]; text = text[0];
 				var parts = text.split(" — ");
 				el.innerHTML = '<div class="bubble"><q></q></div>';
 				el.querySelector("q").textContent = parts[0];
-				el.firstChild.classList.add(parts[0].length <= 24 ? "short" : "long"); // short shouts in capitals, longer lines as written
+				el.firstChild.classList.add(kind); // short shouts in capitals, longer lines as written
 				if (parts[1]) {
 					var by = document.createElement("span");
 					by.className = "by";

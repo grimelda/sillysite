@@ -233,17 +233,37 @@ form:
   error: "That didn't go through. Please try again later, or write to us by email."
 
 # --------------------------------------------------------------------------------------------
-#  POP-UPS ("dubs"). bubbles = speech bubbles, bursts = starbursts (one or two words).
-#  For a song, put the artist after " — " (space, long dash, space): it shows small underneath.
+#  POP-UPS ("dubs").
+#  short  = short shouts, shown in CAPITALS.
+#  long   = longer lines, shown as you write them (capitals and punctuation kept).
+#  bursts = starbursts (one or two words).
+#  For a song, put the artist after " — " (space, long dash, space): it shows on a small tag underneath.
 # --------------------------------------------------------------------------------------------
 callouts:
-  bubbles:
+  short:
+    - "Get up, stand up! — Bob Marley & The Wailers"
+    - "Give up the funk! — Parliament"
+    - "Move on up! — Curtis Mayfield"
+    - "People get ready. — The Impressions"
+    - "What's going on? — Marvin Gaye"
+    - "A change is gonna come. — Sam Cooke"
+    - "Dance to the music! — Sly & the Family Stone"
+    - "Water no get enemy. — Fela Kuti"
+    - "No UFO's! — Model 500"
+    - "D.I.WHY?"
+    - "Reclaim the dancefloor!"
+    - "Is this weird? Good."
+    - "Think first... or not?"
+    - "n'importequoi"
+    - "(:"
+    - ":)"
+    - ";)"
+  long:
     - "Societies in decline have no use for visionaries. ― Anais Nin"
     - "Civil government, so far as it is instituted for the security of property, is in reality instituted for the defense of the rich against the poor, or of those who have some property against those who have none at all. ― Adam Smith"
-    - "The 'free market' is one free from monopolies. - Adam Smith" 
+    - "The 'free market' is one free from monopolies. - Adam Smith"
     - "Before we can forgive one another, we have to understand one another. ― Emma Goldman"
     - "People have only as much liberty as they have the intelligence to want and the courage to take. ― Emma Goldman"
-    - "Get up, stand up! — Bob Marley & The Wailers"
     - "Stand up for your rights, don't give up the fight! — Bob Marley & The Wailers"
     - "Better to die fighting for freedom then be a prisoner all the days of your life. - Bob Marley"
     - "Fantasy! Lunacy! All revolutions are, until they happen, then they are historical inevitabilities. ― David Mitchell, Cloud Atlas"
@@ -253,38 +273,22 @@ callouts:
     - "The revolution will not be televised. — Gil Scott-Heron"
     - "Free your mind... and your ass will follow! — Funkadelic"
     - "One nation under a groove! — Funkadelic"
-    - "Give up the funk! — Parliament"
-    - "Move on up! — Curtis Mayfield"
-    - "People get ready. — The Impressions"
-    - "What's going on? — Marvin Gaye"
-    - "A change is gonna come. — Sam Cooke"
     - "Get up, get into it, get involved! — James Brown"
     - "If I can't dance to it, it's not my revolution. - Emma Goldman"
-    - "Dance to the music! — Sly & the Family Stone"
-    - "Water no get enemy. — Fela Kuti"
     - "Ain't got no, I got life! — Nina Simone"
-    - "No UFO's! — Model 500"
     - "What is an anarchist? One who, choosing, accepts the responsibility of choice. ― Ursula K. Le Guin"
     - "To make a thief, make an owner; to create crime, create laws. ― Ursula K. Le Guin, The Dispossessed"
     - "Dance around it, not in front of it!"
     - "Doing it (y)ourself = doing it ourselves."
-    - "D.I.WHY?"
     - "Give the dancefloor back to the dancers!"
     - "Old systems crumble. Silly ones remain."
     - "They can't contain silliness."
     - "Trust the people around you."
     - "Dignity! Sovereignty! Bass!"
     - "Where do you find the Groove? In the pocket."
-    - "Reclaim the dancefloor!"
     - "Ugly is in the eye of the beholder"
-    - "Is this weird? Good."
     - "How do you turn this thing on?"
-    - "Think first... or not?"
     - "Everything you see is improvised."
     - "Anyone is welcome. Of course."
     - "We make stuff... together!"
-    - "n'importequoi"
-    - "(:"
-    - ":)"
-    - ";)"
-  bursts: ["D.I.WHY?", "DIY=DIO", Sub, Wub, DUB, wubbadub, Bass, Funk, Groove, Dance, "Silly :)", Free!, Riot!, Pow!, Zing!, Skkrtt!]
+  bursts: ["D.I.WHY?", "DIY=DIO", "Sub", "Wub", "DUB", "wubbadub", "Bass", "Funk", "Groove", "Dance", "Silly :)", "Free!", "Riot!", "Pow!", "Zing!", "Skkrtt!"]
