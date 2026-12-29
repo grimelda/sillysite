@@ -99,12 +99,68 @@
 			el.style.top = (best[1] - wr.top) + "px";
 			el._host = host; // inertia.js moves the callout together with its block, so it never drifts onto words
 
-			setTimeout(function () {
-				el.classList.add("out");
-				setTimeout(function () { el.remove(); }, 280);
-			}, U(3500, 6500));
+			// how long it stays: longer quotes stay longer, so there is time to read them
+			el._stay = isBurst ? U(3500, 5500) : Math.min(15000, U(3500, 5000) + text.length * 55);
+			later(el);
+			draggable(el);
 		}
 		setTimeout(pop, U(2200, 4800));
 	}
 	setTimeout(pop, 1500);
+
+	/* the timer that makes a callout disappear; dragging it starts the timer again */
+	function later(el) {
+		clearTimeout(el._t);
+		el._t = setTimeout(function () {
+			if (el._dragging) { return later(el); }
+			el.classList.add("out");
+			setTimeout(function () { el.remove(); }, 280);
+		}, el._stay);
+	}
+
+	/* Visitors can pick a callout up and throw it around. A press gives a little squeeze; when let go it
+	   glides on for a moment and slows down. Once moved, it no longer follows its block (inertia.js). */
+	function draggable(el) {
+		var sx, sy, ox, oy, vx = 0, vy = 0, lx, ly, lt, glide;
+		el.addEventListener("pointerdown", function (e) {
+			if (e.button && e.button !== 0) { return; }
+			cancelAnimationFrame(glide);
+			el._dragging = el._free = true;
+			el._host = null;
+			el.style.translate = "";
+			el.classList.add("held");
+			el.setPointerCapture(e.pointerId);
+			sx = e.clientX; sy = e.clientY;
+			ox = parseFloat(el.style.left) || 0; oy = parseFloat(el.style.top) || 0;
+			lx = sx; ly = sy; lt = e.timeStamp; vx = vy = 0;
+			e.preventDefault();
+		});
+		el.addEventListener("pointermove", function (e) {
+			if (!el._dragging) { return; }
+			el.style.left = (ox + e.clientX - sx) + "px";
+			el.style.top = (oy + e.clientY - sy) + "px";
+			var dt = Math.max(1, e.timeStamp - lt);
+			vx = vx * .5 + (e.clientX - lx) / dt * 16 * .5;   // speed in px per frame, smoothed
+			vy = vy * .5 + (e.clientY - ly) / dt * 16 * .5;
+			lx = e.clientX; ly = e.clientY; lt = e.timeStamp;
+		});
+		function drop() {
+			if (!el._dragging) { return; }
+			el._dragging = false;
+			el.classList.remove("held");
+			later(el);
+			var x = parseFloat(el.style.left), y = parseFloat(el.style.top);
+			var wl = wrap.getBoundingClientRect().left, vw = document.documentElement.clientWidth;
+			var minX = -wl - el.offsetWidth / 2, maxX = vw - wl - el.offsetWidth / 2; // may go half off screen, no further
+			(function step() {                           // glide on, slowing down softly
+				vx *= .87; vy *= .87;
+				if (Math.abs(vx) < .2 && Math.abs(vy) < .2) { return; }
+				x = Math.max(minX, Math.min(maxX, x + vx)); y += vy;
+				el.style.left = x + "px"; el.style.top = y + "px";
+				glide = requestAnimationFrame(step);
+			})();
+		}
+		el.addEventListener("pointerup", drop);
+		el.addEventListener("pointercancel", drop);
+	}
 })();
