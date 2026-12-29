@@ -9,6 +9,7 @@ layout: default
 		{% if K %}
 		<div class="panel {{ K.color | default: 'cyan' }} kofi-card">
 			<h2>{{ K.title }}</h2>
+			{% if K.text %}<p>{{ K.text }}</p>{% endif %}
 			{% if K.embed %}
 			<details class="kofi-embed">
 				<summary class="btn">{{ K.open | default: "Donate right here" }}</summary>
@@ -21,14 +22,13 @@ layout: default
 		{% if LB %}
 		<div class="panel {{ LB.color | default: 'green' }}">
 			<h2>{{ P.lebanon_card | default: LB.title }}</h2>
-			{% if LB.goal and LB.goal > 0 %}{% assign pct = LB.raised | default: 0 | times: 100 | divided_by: LB.goal %}{% if pct > 100 %}{% assign pct = 100 %}{% endif %}
-			<div class="meter" role="img" aria-label="{{ pct }}% of the goal"><i style="width:{{ pct }}%"></i></div>
-			<p>{{ LB.currency }} {{ LB.raised }} / {{ LB.currency }} {{ LB.goal }}</p>{% endif %}
+			{% if P.lebanon_text %}<p>{{ P.lebanon_text }}</p>{% endif %}
 			<a class="btn" href="{{ '/support/lebanon/' | relative_url }}">{{ LB.title }}</a>
 		</div>
 		{% endif %}
 		<a class="panel pink stop" href="{{ '/support/merch/' | relative_url }}">
 			<h2>{{ P.merch_card | default: "Merch" }}</h2>
+			{% if P.merch_text %}<p>{{ P.merch_text }}</p>{% endif %}
 			<p><span class="btn">{{ P.merch_link }}</span></p>
 		</a>
 	</div>

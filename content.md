@@ -106,45 +106,65 @@ agenda:
       time: "from 18:00"
       place: Our workshop
       recap: "https://www.instagram.com/p/DewPjhqCE_9/"
+      text: |
+        The night we revealed our prototype: TOTEM, a work in progress. An omnidirectional sound system you dance around instead of standing in front of.
+
+        We humans love to dance around fires and music, and to watch each other. TOTEM brings that to the dance floor. The sound check in our workshop was open to everybody.
     - title: "ADEV: Amsterdam Danst Ergens Voor"
       day: "2026-10-24"
       time: "from 13:00"
       place: Through the streets of Amsterdam
-      text: "On TOTEM: Otro Hombre, Phlo-em, DJ Tombatron"
       recap: "https://www.instagram.com/p/DewPjhqCE_9/"
+      text: |
+        We paraded TOTEM through town at ADEV, Amsterdam Danst Ergens Voor ("Amsterdam dances for something"): the yearly dancing protest march during ADE, against the commercialisation of the city and for reclaiming Amsterdam's alternative and creative spaces. See [@adev.nu](https://www.instagram.com/adev.nu/).
+
+        On TOTEM: Otro Hombre, Phlo-em and DJ Tombatron.
     - title: Downtempo chill-out at Skybox
       day: "Sat 24 Oct 22:00 to Sun 25 Oct 10:00"
       date: 2026-10-24
       end: 2026-10-25
       place: Skybox
-      text: "Diskman Mink, Phlo-em, Otro Hombre, Tombatron"
       recap: "https://www.instagram.com/p/DewPjhqCE_9/"
+      text: |
+        After the parade we brought TOTEM to Skybox and hosted a downtempo chill-out space all night long.
+
+        With Diskman Mink, Phlo-em, Otro Hombre and Tombatron.
     - title: Free Dance Jam
       day: "2026-11-29"
       place: What Is Happening Here gallery
-      text: "Zo, Nympho, Bo Dré, Phlo-em, ELEKTROLUX"
       recap: "https://www.instagram.com/p/DfxBhuPCAC0/"
+      text: |
+        A free dance jam at the What Is Happening Here gallery, with DJs Zo, Nympho, Bo Dré, Phlo-em and ELEKTROLUX.
     - title: Free Dance Jam
       day: "March 2027, date tba"
       date: 2027-03-01
       place: What Is Happening Here gallery
       link: "https://www.instagram.com/p/DfxBhuPCAC0/"
+      text: |
+        The next dance jam at WIHH gallery. Date and line-up will follow soon.
     - title: Holding Space
       day: "March 2027, date tba"
       date: 2027-03-01
       place: Amsterdam Noord
       link: /contact/
+      text: |
+        Holding space is a quiet and conscious gathering about connection and crafting new worlds.
     - title: "Video shoot: IKIGAI + Movement Laboratory"
       day: "2027-03-13"
       place: Location tba
-      text: "13 dancers, no score, music unknown. It only happens once."
       link: "https://www.instagram.com/p/DT2SkmEjGga/"
+      text: |
+        We return to [Movement Laboratory](https://www.instagram.com/movement.laboratory/), the group we performed IKIGAI with, for a video shoot about dancers reclaiming the dancefloor.
+
+        About IKIGAI: a live composition in which 13 dancers create a piece in real time. No pre-written scores or agreements, and the dancers don't know the music in advance. Everything you see is improvised, and it only happens once.
     - title: Landjuweel 2027
       day: "Aug 12 - 15 2027"
       date: 2027-08-12
       end: 2027-08-15
-      place: "Ruigoord, in the Kaboutergarden"
+      place: Ruigoord
       link: /contact/
+      text: |
+        Silly Sound Systems will be part of an important gathering in the huge world of the tiny kaboutertjes. Find us in the Kaboutergarden next to kabouterhuys at Landjuweel 2027.
 
 support:
   title: Support
@@ -157,8 +177,11 @@ support:
     open: Donate right here
     embed: "https://ko-fi.com/sillysystems/?hidefeed=true&widget=true&embed=true&preview=true"
     link: "https://ko-fi.com/sillysystems"
+    text: "If you want to support us financially, you can do that through Ko-fi. It goes to repairs, transport, power and building TOTEM."
   lebanon_card: Lebanon              # the card that leads to the Lebanon page
+  lebanon_text: "Friends of ours are getting food, blankets and warm meals to families forced from their homes in Lebanon. We point the way to their fundraiser."
   merch_card: Merch
+  merch_text: "There's no merch for sale yet. We're dreaming up stickers, totes and shirts, and we'd love to hear your ideas."
   merch_link: "Share your merch ideas"
 
 # The Lebanon page. No pop-ups here: it is about a crisis.
@@ -169,13 +192,10 @@ lebanon:
   side: r
   callouts: false
   text: |
-    More than a million people in Lebanon have been forced to leave their homes.
+    This is not our fundraiser. We're pointing the way to it, because we know the people behind it and trust that the help goes directly to those who need it.
 
-    Our friend Tania, with Mira, Yasmine and Cherri, gets food parcels, warm meals, blankets, mattresses and hygiene products directly to displaced families.
-  goal: 40000
-  raised: 30940                       # copy this by hand from Donorbox now and then
-  currency: €
-  give: Give on Donorbox
+    Our friend Tania, with Mira, Yasmine and Cherri (Aid for Lebanon by the Shoukair family), runs "Help forcefully displaced families in Lebanon" on Donorbox. More than a million people in Lebanon have been forced to leave their homes. The group buys food parcels, warm meals, blankets, mattresses and hygiene products and hands them out to displaced families.
+  give: Go to their fundraiser on Donorbox
   link: "https://donorbox.org/help-displaced-families-in-lebanon"
 
 merch:
@@ -185,6 +205,7 @@ merch:
   side: l
   back: "Support | /support/"         # the "back to" link at the bottom
   form_title: "Share your merch ideas : )"
+  form_text: "We're dreaming up stickers, totes and shirts, and nothing is for sale yet. What would you like to wear or stick? Tell us, and maybe we make it together."
   label_message: Your idea
   send: Send your idea
   prefix: "[Merch idea] "             # each idea starts with this in Google Forms

@@ -3,16 +3,10 @@ layout: default
 ---
 {% comment %} The Lebanon page. Words: content.md, "lebanon". {% endcomment %}
 {% assign C = site.pages | where: "name", "content.md" | first %}{% assign P = C[page.key] %}
-{% assign pct = 0 %}
-{% if P.goal and P.goal > 0 %}{% assign pct = P.raised | default: 0 | times: 100 | divided_by: P.goal %}{% if pct > 100 %}{% assign pct = 100 %}{% endif %}{% endif %}
 <main class="page">
 	{% include hero.html title=P.title bubble=P.bubble color=P.color side=P.side %}
 	<div class="panel">
 		{{ P.text | markdownify }}
-		{% if P.goal and P.goal > 0 %}
-		<div class="meter" role="img" aria-label="{{ pct }}% of the goal"><i style="width:{{ pct }}%"></i></div>
-		<p><b>{{ P.currency }} {{ P.raised | default: 0 }} raised of {{ P.currency }} {{ P.goal }}</b></p>
-		{% endif %}
 		{% if P.link %}<a class="btn" href="{{ P.link }}">{{ P.give | default: "Give" }}</a>{% endif %}
 	</div>
 </main>
