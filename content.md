@@ -256,6 +256,8 @@ contact:
 
     Based in Amsterdam.
 
+    You can also follow Date's software projects at [grimelda.github.io](https://grimelda.github.io)
+
 # --------------------------------------------------------------------------------------------
 #  MANIFESTO (sillysystems.org/manifesto/). Every visit it is cut and pasted a little differently.
 #  Put **two stars** around words that should jump out: they get a random collage look each time.
