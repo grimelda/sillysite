@@ -1,4 +1,0 @@
----
-title: Stickers
-published: false
----

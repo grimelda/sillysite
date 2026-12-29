@@ -1,19 +1,18 @@
 ---
 layout: default
 ---
+{% comment %} D.I.WHY: what we build. Words and photos: content.md, "diwhy". {% endcomment %}
+{% assign C = site.pages | where: "name", "content.md" | first %}{% assign P = C[page.key] %}
 <main class="page">
-	{% include hero.html title=page.title bubble=page.bubble color=page.color side=page.side %}
-	{% include extra.html body=content %}
-	{% include block.html id="products-intro" %}
+	{% include hero.html title=P.title bubble=P.bubble color=P.color side=P.side %}
 	<div class="grid">
-		{% assign items = site.products | sort: "order", "last" %}
-		{% for item in items %}
+		{% for item in P.items %}{% unless item.hidden %}
 		<div class="panel {{ item.color | default: 'cyan' }}">
-			{% if item.image %}{% assign img = item.image %}{% unless img contains '/' %}{% assign img = '/content/images/' | append: img %}{% endunless %}<img class="photo" src="{{ img | relative_url }}" alt="{{ item.title | escape }}">{% else %}<div class="ph">[ photo ]</div>{% endif %}
+			{% if item.image %}<img class="photo" src="{{ item.image | relative_url }}" alt="{{ item.title | escape }}" loading="lazy">{% endif %}
 			<h3>{{ item.title }}</h3>
-			{{ item.content | markdownify }}
-			{% if item.button %}{% include button.html spec=item.button %}{% endif %}
+			{% if item.text %}<p>{{ item.text }}</p>{% endif %}
+			{% if item.try or item.code %}<p>{% if item.try %}<a href="{{ item.try }}">{{ P.try | default: "Try it out now" }}</a>{% endif %}{% if item.try and item.code %} · {% endif %}{% if item.code %}<a href="{{ item.code }}">{{ P.code | default: "source code" }}</a>{% endif %}</p>{% endif %}
 		</div>
-		{% endfor %}
+		{% endunless %}{% endfor %}
 	</div>
 </main>

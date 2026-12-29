@@ -2,23 +2,22 @@
 layout: default
 ---
 {% comment %}
-	Events are files in content/_events/. "day" is the text that is shown; the hidden "date"
+	Events are listed in content.md, under agenda > events. "day" is the text that is shown; the hidden "date"
 	(and optional "end") decide the order and the block they appear in (see _includes/event-dates.html).
 	This list is sorted at build time, and agenda.js sorts it again with the visitor's date,
 	so events move from "Coming up" to "Already happened" by themselves.
 {% endcomment %}
-{% assign L = site.data.agenda %}
+{% assign C = site.pages | where: "name", "content.md" | first %}{% assign P = C[page.key] %}{% assign L = P %}{% assign all = P.events | where_exp: "e", "e.hidden != true" %}
 {% assign today = site.time | date: "%Y-%m-%d" %}
 {% assign keys = "" | split: "" %}
-{% for e in site.events %}{% include event-dates.html e=e %}{% assign k = ev_start | append: "~" | append: forloop.index0 %}{% assign keys = keys | push: k %}{% endfor %}
+{% for e in all %}{% include event-dates.html e=e %}{% assign k = ev_start | append: "~" | append: forloop.index0 %}{% assign keys = keys | push: k %}{% endfor %}
 {% assign keys = keys | sort %}
 {% assign sorted = "" | split: "" %}
-{% for k in keys %}{% assign i = k | split: "~" | last | plus: 0 %}{% assign sorted = sorted | push: site.events[i] %}{% endfor %}
+{% for k in keys %}{% assign i = k | split: "~" | last | plus: 0 %}{% assign sorted = sorted | push: all[i] %}{% endfor %}
 {% assign n_up = 0 %}{% assign n_past = 0 %}
 {% for e in sorted %}{% include event-dates.html e=e %}{% if ev_last >= today %}{% assign n_up = n_up | plus: 1 %}{% else %}{% assign n_past = n_past | plus: 1 %}{% endif %}{% endfor %}
 <main class="page">
-	{% include hero.html title=page.title bubble=page.bubble color=page.color side=page.side %}
-	{% include extra.html body=content %}
+	{% include hero.html title=P.title bubble=P.bubble color=P.color side=P.side %}
 
 	{% comment %} Every event is its own card: yellow while it is coming up, faded once it is past. {% endcomment %}
 	<section class="events" id="upcoming">

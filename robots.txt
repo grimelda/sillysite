@@ -61,5 +61,5 @@ Disallow: /
 
 # --- everyone else (normal search engines like Google, Bing, DuckDuckGo) ---
 User-agent: *
-Disallow: /admin/
+Disallow: /content-source.txt
 Allow: /

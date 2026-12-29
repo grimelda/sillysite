@@ -1,9 +1,0 @@
----
-layout: default
----
-<main class="page">
-	{% include hero.html title=page.title bubble=page.bubble color=page.color side=page.side %}
-	{% include extra.html body=content %}
-	{% include block.html id="gatherings-intro" %}
-	{% for item in site.gatherings %}{% include panel.html doc=item tag="h3" %}{% endfor %}
-</main>

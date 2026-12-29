@@ -1,12 +1,13 @@
 <!doctype html>
+{% assign C = site.pages | where: "name", "content.md" | first %}{% assign S = C.site %}{% assign P = C[page.key] %}
 <html lang="en">
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-	<title>{% if page.url == "/" %}{{ site.data.site.title }}{% else %}{{ page.title }} · {{ site.data.site.title }}{% endif %}</title>
+	<title>{% if page.url == "/" %}{{ S.title }}{% else %}{{ P.title | default: page.title }} · {{ S.title }}{% endif %}</title>
 	<link rel="icon" type="image/png" href="{{ '/favicon.png' | relative_url }}">
 	<link rel="apple-touch-icon" href="{{ '/assets/img/apple-touch-icon.png' | relative_url }}">
-	<meta name="description" content="{{ site.data.site.description | escape }}">
+	<meta name="description" content="{{ S.description | escape }}">
 	{% comment %}
 		Privacy and "humans first" settings. No cookies, no trackers, no outside fonts or scripts.
 		- referrer: sites we link to are not told which page a visitor came from.
@@ -14,7 +15,7 @@
 		- robots, tdm-reservation: ask AI systems not to use this site (see robots.txt and ai.txt). Search engines stay allowed.
 	{% endcomment %}
 	<meta name="referrer" content="no-referrer">
-	{% assign gc = site.data.site.goatcounter | strip %}{% if gc != "" %}{% capture gc_url %}https://{{ gc }}.goatcounter.com{% endcapture %}{% endif %}
+	{% assign gc = S.goatcounter | strip %}{% if gc != "" %}{% capture gc_url %}https://{{ gc }}.goatcounter.com{% endcapture %}{% endif %}
 	<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: {{ gc_url }}; font-src 'self'; connect-src 'self' https://docs.google.com {{ gc_url }}; frame-src https://ko-fi.com https://docs.google.com; form-action 'self' https://docs.google.com; base-uri 'self'; object-src 'none'">
 	<meta name="robots" content="noai, noimageai">
 	<meta name="tdm-reservation" content="1">
@@ -28,7 +29,7 @@
 <div class="wrap">
 
 	<header>
-		<a class="logo" href="{{ '/' | relative_url }}" aria-label="{{ site.data.site.title | escape }}">
+		<a class="logo" href="{{ '/' | relative_url }}" aria-label="{{ S.title | escape }}">
 			{% include logo.html %}
 		</a>
 		<nav aria-label="Main menu">
@@ -49,19 +50,18 @@
 		<div class="reg" aria-hidden="true">
 			<em>⊕</em><i style="background:#00e5ff"></i><i style="background:#ff2bb5"></i><i style="background:#ffe81a"></i><i style="background:#140a26"></i><em>⊕</em>
 		</div>
-		{{ site.data.site.footer }}
+		{{ S.footer }}{% if S.manifesto %} · <a href="{{ S.manifesto }}">manifesto</a>{% endif %}
 	</footer>
 
 </div>
 
-{% unless page.callouts == false %}<script type="application/json" id="callout-texts">{{ site.data.callouts | jsonify }}</script>{% endunless %}
+{% unless P.callouts == false %}<script type="application/json" id="callout-texts">{{ C.callouts | jsonify }}</script>{% endunless %}
 
 {% assign js_files = "main,clock,effects,callouts,inertia,embeds" | split: "," %}
 {% for name in js_files %}<script src="{{ '/assets/js/' | append: name | append: '.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 {% endfor %}
 {% comment %} Visitor count (GoatCounter, cookieless). Its script is a copy kept on this site, so nothing loads from elsewhere. {% endcomment %}
 {% if gc_url %}<script data-goatcounter="{{ gc_url }}/count" async src="{{ '/assets/js/goatcounter-count.js' | relative_url }}"></script>{% endif %}
-{% if page.layout == "merch" %}<script src="{{ '/assets/js/merch.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>{% endif %}
 {% if page.layout == "agenda" %}<script src="{{ '/assets/js/agenda.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>{% endif %}
 </body>
 </html>

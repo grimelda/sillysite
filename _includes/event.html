@@ -3,7 +3,7 @@
 	the stylesheet shows the right one depending on the block the row sits in.
 {% endcomment %}
 {% assign e = include.e %}
-{% assign L = site.data.agenda %}
+{% assign C = site.pages | where: "name", "content.md" | first %}{% assign L = C.agenda %}
 <div class="panel ev" data-day="{{ ev_start }}" data-last="{{ ev_last }}">
 	{% comment %} Exact date: big day number and month. Free text ("Aug 12-15", "March"): big month and year. {% endcomment %}
 	{% if ev_exact %}<div class="date"><b>{{ ev_start | date: "%-d" }}</b><span>{{ ev_start | date: "%b" }}</span></div>
@@ -11,7 +11,7 @@
 	<div class="tx">
 		<h3>{{ e.title }}</h3>
 		<p><b>{% if ev_exact %}{{ ev_start | date: "%a %-d %b %Y" }}{% else %}{{ e.day }}{% endif %}{% if e.time %} · {{ e.time }}{% endif %}</b>{% if e.place %} · {{ e.place }}{% endif %}</p>
-		{{ e.content | markdownify }}
+		{% if e.text %}<p>{{ e.text }}</p>{% endif %}
 		<div class="rsvp">{% if e.link %}{% capture spec %}{{ L.rsvp }} | {{ e.link }}{% endcapture %}{% include button.html spec=spec class="btn mini" %}{% endif %}</div>
 		<div class="recap"><span class="stamp">{{ L.stamp }}</span>{% if e.recap %}{% capture spec %}{{ L.recap }} | {{ e.recap }}{% endcapture %}{% include button.html spec=spec class="btn mini" %}{% endif %}</div>
 	</div>

@@ -1,36 +1,22 @@
 ---
 layout: default
 ---
-{% comment %}
-	Contact page. The card and its Google Form link: content/_blocks/contact-form.md. "Find us": content/_blocks/contact-find-us.md.
-	With the entry numbers filled in, the card shows our own small form that sends to the Google Form.
-	Without them, the Google Form itself opens inside the card. Without a google_form, an "Email us" link (embeds.js builds the address).
-{% endcomment %}
-{% assign S = site.data.site %}
-{% assign F = site.blocks | where: "slug", "contact-form" | first %}
+{% comment %} Contact: our form (sends to the Google Form) and "Find us". Words: content.md, "contact" and "form". {% endcomment %}
+{% assign C = site.pages | where: "name", "content.md" | first %}{% assign P = C[page.key] %}{% assign F = C.form %}{% assign S = C.site %}
 <main class="page">
-	{% include hero.html title=page.title bubble=page.bubble color=page.color side=page.side %}
-	{% include extra.html body=content %}
-
+	{% include hero.html title=P.title bubble=P.bubble color=P.color side=P.side %}
 	<div class="grid">
-		<div class="panel {{ F.color | default: 'green' }} contact-card">
-			<h2>{{ F.title | default: "Write to us" }}</h2>
-			{{ F.content | markdownify }}
-			{% if F.google_form %}
-			{% assign gf = F.google_form | split: "?" | first %}
-			{% if F.entry_name and F.entry_email and F.entry_message %}
+		<div class="panel green contact-card">
+			<h2>{{ P.form_title | default: "Write to us" }}</h2>
+			{% if F.google_form and F.entry_name and F.entry_email and F.entry_message %}
 			{% include gform.html F=F %}
-			{% else %}
-			<details class="form-embed">
-				<summary class="btn">{{ F.open | default: "Write us a message" }}</summary>
-				<iframe data-src="{{ gf }}?embedded=true" title="Contact form" height="620" loading="lazy"></iframe>
-			</details>
-			<p class="small"><a href="{{ gf }}" target="_blank" rel="noopener">{{ F.newtab | default: "or open the form in a new tab" }}</a></p>
-			{% endif %}
 			{% else %}
 			<a class="btn mail" href="{{ '/contact/' | relative_url }}" data-u="{{ S.email_user }}" data-d="{{ S.email_domain }}">Email us</a>
 			{% endif %}
 		</div>
-		{% include block.html id="contact-find-us" tag="h3" %}
+		<div class="panel yellow">
+			<h3>{{ P.find_us_title | default: "Find us" }}</h3>
+			{{ P.find_us | markdownify }}
+		</div>
 	</div>
 </main>

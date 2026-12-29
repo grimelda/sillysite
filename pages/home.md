@@ -1,8 +1,6 @@
 ---
+# All words for this page are in content.md (under "home").
 layout: home
 permalink: /
-title: "Silly Sound Systems"
-bubble: "Dance around it, not in front of it!"
-color: yellow
-side: r
+key: home
 ---

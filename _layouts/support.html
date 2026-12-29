@@ -1,55 +1,35 @@
 ---
 layout: default
 ---
-{% comment %}
-	Support page: why, then Ko-fi (content/_blocks/support-kofi.md) and the fundraisers (content/_causes/), then the merch teaser.
-{% endcomment %}
-{% assign kofi = site.blocks | where: "slug", "support-kofi" | first %}
+{% comment %} Support: Ko-fi, the Lebanon fundraiser and merch. Words: content.md, "support" (and "lebanon" for the meter). {% endcomment %}
+{% assign C = site.pages | where: "name", "content.md" | first %}{% assign P = C[page.key] %}{% assign K = P.kofi %}{% assign LB = C.lebanon %}
 <main class="page">
-	{% include hero.html title=page.title bubble=page.bubble color=page.color side=page.side %}
-	{% include extra.html body=content %}
-	{% include block.html id="support-intro" %}
-
+	{% include hero.html title=P.title bubble=P.bubble color=P.color side=P.side %}
 	<div class="grid">
-		{% if kofi %}
-		<div class="panel {{ kofi.color | default: 'cyan' }} kofi-card">
-			<h2>{{ kofi.title }}</h2>
-			{{ kofi.content | markdownify }}
-			{% if kofi.button %}{% include button.html spec=kofi.button %}{% endif %}
-			{% if kofi.kofi %}
+		{% if K %}
+		<div class="panel {{ K.color | default: 'cyan' }} kofi-card">
+			<h2>{{ K.title }}</h2>
+			{% if K.embed %}
 			<details class="kofi-embed">
-				<summary class="btn mini">Donate right here</summary>
-				<iframe data-src="{{ kofi.kofi | escape }}" title="Donate to Silly Sound Systems on Ko-fi" height="640" loading="lazy"></iframe>
+				<summary class="btn">{{ K.open | default: "Donate right here" }}</summary>
+				<iframe data-src="{{ K.embed | escape }}" title="Donate to Silly Sound Systems on Ko-fi" height="640" loading="lazy"></iframe>
 			</details>
 			{% endif %}
+			{% if K.link %}<p class="small"><a href="{{ K.link }}" style="white-space:nowrap">{{ K.link | remove: "https://" }}</a></p>{% endif %}
 		</div>
 		{% endif %}
-		{% assign causes = site.causes | sort: "order", "last" %}
-		{% for item in causes %}
-			{% comment %} A card links to its page when a page in /pages has the setting  cause: <file name> {% endcomment %}
-			{% assign cause_page = site.pages | where: "cause", item.slug | first %}
-			<div class="panel {{ item.color | default: 'green' }}">
-				<h2>{{ item.title }}</h2>
-				{% if item.bubble %}<p><b>{{ item.bubble }}</b></p>{% endif %}
-				{% if item.goal and item.goal > 0 %}{% assign pct = item.raised | default: 0 | times: 100 | divided_by: item.goal %}{% if pct > 100 %}{% assign pct = 100 %}{% endif %}
-				<div class="meter" role="img" aria-label="{{ pct }}% of the goal"><i style="width:{{ pct }}%"></i></div>
-				<p>{{ item.currency | default: "€" }} {{ item.raised }} raised of {{ item.currency | default: "€" }} {{ item.goal }}</p>{% endif %}
-				{% if cause_page %}<a class="btn" href="{{ cause_page.url | relative_url }}">{{ item.read | default: "Read more" }}</a>{% endif %}
-				{% if item.button %}{% include button.html spec=item.button class="btn mini" %}{% endif %}
-			</div>
-		{% endfor %}
+		{% if LB %}
+		<div class="panel {{ LB.color | default: 'green' }}">
+			<h2>{{ P.lebanon_card | default: LB.title }}</h2>
+			{% if LB.goal and LB.goal > 0 %}{% assign pct = LB.raised | default: 0 | times: 100 | divided_by: LB.goal %}{% if pct > 100 %}{% assign pct = 100 %}{% endif %}
+			<div class="meter" role="img" aria-label="{{ pct }}% of the goal"><i style="width:{{ pct }}%"></i></div>
+			<p>{{ LB.currency }} {{ LB.raised }} / {{ LB.currency }} {{ LB.goal }}</p>{% endif %}
+			<a class="btn" href="{{ '/support/lebanon/' | relative_url }}">{{ LB.title }}</a>
+		</div>
+		{% endif %}
+		<a class="panel pink stop" href="{{ '/support/merch/' | relative_url }}">
+			<h2>{{ P.merch_card | default: "Merch" }}</h2>
+			<p><span class="btn">{{ P.merch_link }}</span></p>
+		</a>
 	</div>
-
-	{% assign merch_block = site.blocks | where: "slug", "support-merch" | first %}
-	{% if merch_block %}
-	<div class="panel pink">
-		<h2>{{ merch_block.title }}</h2>
-		{{ merch_block.content | markdownify }}
-		{% assign designs = site.designs | sort: "order", "last" %}
-		{% if designs.size > 0 %}<div class="designs">
-			{% for design in designs %}<span class="art tile" data-look="{{ design.look }}" style="--art-text:{{ design.text | jsonify | escape }}"></span>{% endfor %}
-		</div>{% endif %}
-		{% if merch_block.button %}{% include button.html spec=merch_block.button %}{% endif %}
-	</div>
-	{% endif %}
 </main>

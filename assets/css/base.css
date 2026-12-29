@@ -59,3 +59,7 @@ footer{margin:44px 0 20px;text-align:center;font-weight:600}
 .tex{position:absolute;inset:0;pointer-events:none;z-index:4;opacity:.5;border-radius:inherit;
 	background:repeating-linear-gradient(0deg,rgba(0,0,0,.05) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(0,0,0,.05) 0 1px,transparent 1px 3px),var(--noise,none) var(--tx,0) var(--ty,0)/128px 128px}
 .clock .tex{border-radius:50%;z-index:5}
+footer a{color:inherit;text-decoration-thickness:2px;text-underline-offset:3px}
+a.panel{display:block;text-decoration:none}
+.manifesto{text-align:center;padding:28px 20px}
+.manifesto h2{font-size:clamp(26px,6vw,40px)}

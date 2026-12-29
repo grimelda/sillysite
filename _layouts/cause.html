@@ -1,32 +1,18 @@
 ---
 layout: default
 ---
-{% comment %} One page per fundraiser. Its text comes from content/_causes/<cause>.md (the "cause" setting of the page). {% endcomment %}
-{% assign c = site.causes | where: "slug", page.cause | first %}
+{% comment %} The Lebanon page. Words: content.md, "lebanon". {% endcomment %}
+{% assign C = site.pages | where: "name", "content.md" | first %}{% assign P = C[page.key] %}
 {% assign pct = 0 %}
-{% if c.goal and c.goal > 0 %}{% assign pct = c.raised | default: 0 | times: 100 | divided_by: c.goal %}{% if pct > 100 %}{% assign pct = 100 %}{% endif %}{% endif %}
-{% assign cur = c.currency | default: "€" %}
+{% if P.goal and P.goal > 0 %}{% assign pct = P.raised | default: 0 | times: 100 | divided_by: P.goal %}{% if pct > 100 %}{% assign pct = 100 %}{% endif %}{% endif %}
 <main class="page">
-	{% assign bubble = c.bubble | default: page.bubble %}
-	{% include hero.html title=page.title bubble=bubble color=page.color side=page.side %}
-	{% include extra.html body=content %}
-
-	{% if c %}
+	{% include hero.html title=P.title bubble=P.bubble color=P.color side=P.side %}
 	<div class="panel">
-		<h2>{{ c.story_title | default: "Why we support this" }}</h2>
-		{{ c.content | markdownify }}
-	</div>
-	<div class="panel cyan">
-		<h2>{{ c.where_title | default: "Where the money goes" }}</h2>
-		{% if c.where %}<p>{{ c.where }}</p>{% endif %}
-		{% if c.goal and c.goal > 0 %}
-			<div class="meter" role="img" aria-label="{{ pct }}% of the goal"><i style="width:{{ pct }}%"></i></div>
-			<p><b>{{ cur }} {{ c.raised | default: 0 }} raised of {{ cur }} {{ c.goal }}</b></p>
+		{{ P.text | markdownify }}
+		{% if P.goal and P.goal > 0 %}
+		<div class="meter" role="img" aria-label="{{ pct }}% of the goal"><i style="width:{{ pct }}%"></i></div>
+		<p><b>{{ P.currency }} {{ P.raised | default: 0 }} raised of {{ P.currency }} {{ P.goal }}</b></p>
 		{% endif %}
-		{% if c.button %}{% include button.html spec=c.button %}{% endif %}
-		<a class="btn" href="{{ '/support/' | relative_url }}">{{ c.back | default: "All fundraisers" }}</a>
+		{% if P.link %}<a class="btn" href="{{ P.link }}">{{ P.give | default: "Give" }}</a>{% endif %}
 	</div>
-	{% else %}
-	<div class="panel"><h2>No text yet</h2><p>Create the file <code>content/_causes/{{ page.cause }}.md</code> to fill this page.</p></div>
-	{% endif %}
 </main>

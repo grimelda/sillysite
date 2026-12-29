@@ -1,3 +1,0 @@
-{% comment %} Render the file content/_blocks/<id>.md as a block. Parameters: id, tag. {% endcomment %}
-{% assign found = site.blocks | where: "slug", include.id | first %}
-{% if found %}{% include panel.html doc=found tag=include.tag %}{% endif %}

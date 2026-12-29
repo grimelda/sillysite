@@ -1,8 +1,6 @@
 ---
+# All words for this page are in content.md (under "diwhy").
 layout: products
 permalink: /building/
-title: "DIY=DIO"
-bubble: "Doing it (y)ourself = doing it ourselves!"
-color: cyan
-side: l
+key: diwhy
 ---

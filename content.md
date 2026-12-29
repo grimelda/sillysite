@@ -1,0 +1,266 @@
+---
+# ============================================================================================
+#  ALL THE WORDS ON THE WEBSITE LIVE IN THIS ONE FILE.
+#  Edit it on GitHub (the pencil icon), then "Commit changes". The site updates in a minute or two.
+#
+#  A few rules, because this is YAML:
+#  - Indentation (spaces at the start of a line) matters. Keep it as it is. Never use tabs.
+#  - A line starting with # is a note for you. Visitors never see it.
+#  - Put text in "double quotes" when it contains a colon followed by a space, or starts with
+#    a special sign like [ { * & ! | > ' " % @
+#  - A dash (-) starts a new item in a list (a menu item, an event, a pop-up).
+#  - Text after  |  on the next lines can be several lines long (Markdown works there).
+#  - To hide something without deleting it, put  hidden: true  in it.
+#  Photos: upload them to assets/uploads on GitHub (Add file > Upload files) and put the path here.
+# ============================================================================================
+layout: null
+permalink: /content-source.txt
+sitemap: false
+
+site:
+  title: Silly Sound Systems
+  description: "Home of silly systems... and the sound system where we give the dancefloor back to the dancers."
+  logo: [Silly Sound, Systems]        # the logo breaks between these
+  footer: "© Silly Sound Systems · Amsterdam · this website relies on vibe coding (:"
+  manifesto: "https://docs.google.com/document/d/1uEvzl6jt1tbbhoxORnFjpMfGD1ByjbmZRNSrn7AXxK8/view"
+  instagram: "https://www.instagram.com/silly.sound.systems/"
+  # Email in two halves so spam robots can't read it from the page.
+  email_user: dev
+  email_domain: sillysystems.org
+  # Visitor counts with GoatCounter (no cookies). Put your GoatCounter code here, or leave empty to count nothing.
+  goatcounter:
+
+# --------------------------------------------------------------------------------------------
+#  MENU. Also the order of the "Next stop" cards at the bottom of each page.
+#  url must match the page's address. Colours: yellow, cyan, green, orange, purple, pink.
+# --------------------------------------------------------------------------------------------
+menu:
+  - { label: Home,     url: /,               color: yellow }
+  - { label: D.I.WHY,  url: /building/,      color: cyan }
+  - { label: Agenda,   url: /agenda/,        color: orange }
+  - { label: Support,  url: /support/,       color: purple }
+  - { label: Merch,    url: /support/merch/, color: pink, wip: true }
+  - { label: Contact,  url: /contact/,       color: green }
+
+# --------------------------------------------------------------------------------------------
+#  PAGES. title = the big title, bubble = the speech bubble next to it, side = l or r.
+# --------------------------------------------------------------------------------------------
+home:
+  title: Home
+  bubble: "Dance around it, not in front of it!"
+  color: yellow
+  side: r
+  manifesto_card: "Manifesto"         # the card that links to the manifesto
+  manifesto_link: "Read it"
+
+diwhy:
+  title: D.I.WHY
+  bubble: "Doing it (y)ourself = doing it ourselves!"
+  color: cyan
+  side: l
+  try: Try it out now                 # link words
+  code: source code
+  items:
+    - title: TOTEM
+      color: pink
+      image: /assets/uploads/26-11-29_X100VI__DSF0338.JPG
+      text: "Omnidirectional. You dance around it, not in front of it."
+    - title: Klankbeeld
+      color: cyan
+      image: "/assets/uploads/Klankbeeld 2026-12-26 16.56.png"
+      text: "Watch sound fall like water."
+      try: "https://grimelda.github.io/klankbeeld/"
+      code: "https://github.com/grimelda/klankbeeld"
+    - title: openPA2
+      color: green
+      image: "/assets/uploads/Screenshot 2026-12-26 at 16.59.54.png"
+      text: "Open control for the dbx DriveRack PA2."
+      try: "https://grimelda.github.io/openPA2/"
+      code: "https://github.com/grimelda/openPA2"
+    - title: openDSP-4x4
+      color: orange
+      image: "/assets/uploads/Screenshot 2026-12-26 at 17.00.57.png"
+      text: "Open control for the t.racks DSP 4x4."
+      try: "https://grimelda.github.io/opendsp-4x4/"
+      code: "https://github.com/grimelda/opendsp-4x4"
+
+agenda:
+  title: Agenda
+  bubble: "Where the bass goes next."
+  color: orange
+  side: l
+  upcoming: Coming up
+  past: Past events
+  none: "Nothing planned yet."
+  scroll_hint: "Past events below ↓"
+  stamp: Happened!
+  rsvp: Details
+  recap: Photos
+  # day  = what visitors see (write it any way you like: "Aug 12 - 15 2027", "March 2027").
+  #        A plain date like "2027-05-01" is shown nicely by itself.
+  # date = hidden, YYYY-MM-DD, for the order and for "Coming up" vs "Past". Not needed when day is a plain date.
+  # end  = optional last day. link = "Details" while coming up. recap = "Photos" once past.
+  events:
+    - title: "TOTEM launch: open sound check"
+      day: "2026-10-22"
+      time: "from 18:00"
+      place: Our workshop
+      recap: "https://www.instagram.com/p/DewPjhqCE_9/"
+    - title: "ADEV: Amsterdam Danst Ergens Voor"
+      day: "2026-10-24"
+      time: "from 13:00"
+      place: Through the streets of Amsterdam
+      text: "On TOTEM: Otro Hombre, Phlo-em, DJ Tombatron"
+      recap: "https://www.instagram.com/p/DewPjhqCE_9/"
+    - title: Downtempo chill-out at Skybox
+      day: "Sat 24 Oct 22:00 to Sun 25 Oct 10:00"
+      date: 2026-10-24
+      end: 2026-10-25
+      place: Skybox
+      text: "Diskman Mink, Phlo-em, Otro Hombre, Tombatron"
+      recap: "https://www.instagram.com/p/DewPjhqCE_9/"
+    - title: Free Dance Jam
+      day: "2026-11-29"
+      place: What Is Happening Here gallery
+      text: "Zo, Nympho, Bo Dré, Phlo-em, ELEKTROLUX"
+      recap: "https://www.instagram.com/p/DfxBhuPCAC0/"
+    - title: Free Dance Jam
+      day: "March 2027, date tba"
+      date: 2027-03-01
+      place: What Is Happening Here gallery
+      link: "https://www.instagram.com/p/DfxBhuPCAC0/"
+    - title: Holding Space
+      day: "March 2027, date tba"
+      date: 2027-03-01
+      place: Amsterdam Noord
+      link: /contact/
+    - title: "Video shoot: IKIGAI + Movement Laboratory"
+      day: "2027-03-13"
+      place: Location tba
+      text: "13 dancers, no score, music unknown. It only happens once."
+      link: "https://www.instagram.com/p/DT2SkmEjGga/"
+    - title: Landjuweel 2027
+      day: "Aug 12 - 15 2027"
+      date: 2027-08-12
+      end: 2027-08-15
+      place: "Ruigoord, in the Kaboutergarden"
+      link: /contact/
+
+support:
+  title: Support
+  bubble: "Keep the bass rolling for the ones who need it."
+  color: purple
+  side: r
+  kofi:
+    title: Ko-fi
+    color: cyan
+    open: Donate right here
+    embed: "https://ko-fi.com/sillysystems/?hidefeed=true&widget=true&embed=true&preview=true"
+    link: "https://ko-fi.com/sillysystems"
+  lebanon_card: Lebanon              # the card that leads to the Lebanon page
+  merch_card: Merch
+  merch_link: "Share your merch ideas"
+
+# The Lebanon page. No pop-ups here: it is about a crisis.
+lebanon:
+  title: Lebanon
+  bubble: "Food, blankets and a warm meal for families forced from their homes."
+  color: green
+  side: r
+  callouts: false
+  text: |
+    More than a million people in Lebanon have been forced to leave their homes.
+
+    Our friend Tania, with Mira, Yasmine and Cherri, gets food parcels, warm meals, blankets, mattresses and hygiene products directly to displaced families.
+  goal: 40000
+  raised: 30940                       # copy this by hand from Donorbox now and then
+  currency: €
+  give: Give on Donorbox
+  link: "https://donorbox.org/help-displaced-families-in-lebanon"
+
+merch:
+  title: Merch
+  bubble: "Nothing for sale yet. Ideas welcome!"
+  color: pink
+  side: l
+  back: "Support | /support/"         # the "back to" link at the bottom
+  form_title: "Share your merch ideas : )"
+  label_message: Your idea
+  send: Send your idea
+  prefix: "[Merch idea] "             # each idea starts with this in Google Forms
+
+contact:
+  title: Contact
+  bubble: "Got an idea? Let's do it, together!"
+  color: green
+  side: l
+  form_title: Write to us
+  find_us_title: Find us
+  find_us: |
+    email: dev &lt;at&gt; sillysystems &lt;dot&gt; org
+
+    phone: check us on [Instagram](https://www.instagram.com/silly.sound.systems/)
+
+    Based in Amsterdam.
+
+# --------------------------------------------------------------------------------------------
+#  THE FORM (contact and merch ideas). It sends to our Google Form; answers are under Responses there.
+#  The entry numbers come from Google Forms: ⋮ > Get pre-filled link > fill in > Get link > the numbers after "entry.".
+# --------------------------------------------------------------------------------------------
+form:
+  google_form: "https://docs.google.com/forms/d/e/1FAIpQLScCwGPVEvR-zluYUhyApuGTQAd2N8u8uMgu3zKiSkI-bWfPgg/viewform"
+  entry_name: 2044785710
+  entry_email: 294914965
+  entry_message: 114145072
+  label_name: Your name
+  label_email: Your email
+  label_message: Your message
+  send: Send
+  thanks: "Sent! We will be in touch."
+  error: "That didn't go through. Please try again later, or write to us by email."
+
+# --------------------------------------------------------------------------------------------
+#  POP-UPS ("dubs"). bubbles = speech bubbles, bursts = starbursts (one or two words).
+#  For a song, put the artist after " — " (space, long dash, space): it shows small underneath.
+# --------------------------------------------------------------------------------------------
+callouts:
+  bubbles:
+    - "Free your mind... and your ass will follow! — Funkadelic"
+    - "One nation under a groove! — Funkadelic"
+    - "Give up the funk! — Parliament"
+    - "The revolution will not be televised. — Gil Scott-Heron"
+    - "Move on up! — Curtis Mayfield"
+    - "People get ready. — The Impressions"
+    - "What's going on? — Marvin Gaye"
+    - "A change is gonna come. — Sam Cooke"
+    - "Get up, stand up! — Bob Marley & The Wailers"
+    - "Get up, get into it, get involved! — James Brown"
+    - "Everyday people! — Sly & the Family Stone"
+    - "Dance to the music! — Sly & the Family Stone"
+    - "Water no get enemy. — Fela Kuti"
+    - "I'll take you there. — The Staple Singers"
+    - "Ain't got no, I got life! — Nina Simone"
+    - "Promised land! — Joe Smooth"
+    - "Can you feel it? — Mr. Fingers"
+    - "Strings of life! — Rhythim Is Rhythim"
+    - "Good life! — Inner City"
+    - "No UFO's! — Model 500"
+    - "Dance around it, not in front of it!"
+    - "Doing it (y)ourself = doing it ourselves."
+    - "Give the dancefloor back to the dancers!"
+    - "Old systems crumble. Silly ones remain."
+    - "They can't contain silliness."
+    - "Trust the people around you."
+    - "Dignity! Sovereignty! Bass!"
+    - "Don't take the oppressors seriously. Take the groove seriously."
+    - "Reclaim the dancefloor!"
+    - "Is this weird? Good."
+    - "How do you turn this thing on?"
+    - "Think first... or not?"
+    - "Everything you see is improvised."
+    - "Anyone is welcome. Of course."
+    - "We make stuff... together!"
+    - "n'importequoi"
+    - "(:"
+  bursts: [Boom!, Wub!, Bass!, Funk!, Groove!, Dance!, Reclaim!, Silly!, Free!, Riot!, Pow!, Zing!, Skkrtt!]
+---

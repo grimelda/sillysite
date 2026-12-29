@@ -1,19 +1,21 @@
 ---
 layout: default
 ---
-{% comment %} Home: the philosophy, then a table of contents of the whole site (from _data/tour.yml). {% endcomment %}
+{% comment %} Home: the manifesto, then every page as a card (the menu in content.md). Words: content.md, "home". {% endcomment %}
+{% assign C = site.pages | where: "name", "content.md" | first %}{% assign P = C[page.key] %}
 <main class="page">
-	{% include hero.html title=page.title bubble=page.bubble color=page.color side=page.side %}
-	{% include extra.html body=content %}
-	{% include block.html id="home-philosophy" %}
-
-	{% include block.html id="home-tour" %}
+	{% include hero.html title=P.title bubble=P.bubble color=P.color side=P.side %}
+	{% if C.site.manifesto %}
+	<a class="panel purple stop manifesto" href="{{ C.site.manifesto }}">
+		<h2>{{ P.manifesto_card | default: "Manifesto" }}</h2>
+		<p><span class="btn">{{ P.manifesto_link | default: "Read it" }}</span></p>
+	</a>
+	{% endif %}
 	<div class="grid toc">
-		{% assign tour = site.data.tour | where_exp: "s", "s.hidden != true" %}{% for s in tour %}{% unless forloop.first %}
+		{% assign tour = C.menu | where_exp: "s", "s.hidden != true" %}{% for s in tour %}{% unless forloop.first %}
 		<a class="panel {{ s.color }} stop" href="{{ s.url | relative_url }}">
 			<span class="num">{{ forloop.index0 }}</span>{% if s.wip %} <span class="wip">Under construction</span>{% endif %}<br>
-			<h3>{{ s.title }}</h3>
-			<p>{{ s.text }}</p>
+			<h3>{{ s.label }}</h3>
 		</a>
 		{% endunless %}{% endfor %}
 	</div>
