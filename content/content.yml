@@ -128,7 +128,7 @@ projects:
 
 agenda:
   title: Agenda
-  bubble: "Where the bass goes next."
+  bubble: "Where the bass goes next.."
   color: orange
   side: l
   upcoming: Coming up
@@ -142,7 +142,7 @@ agenda:
 
 support:
   title: Support
-  bubble: "Keep the bass rolling for the ones who need it."
+  bubble: "In bass we trust"
   color: purple
   side: r
   intro: "We intend to bring our sound to gatherings that embody new worlds and challenge existing injustice. But cones blow, cables break and our Totem wants to grow, so a little help goes a long way.. Read more in our [manifesto](/manifesto/)."
@@ -173,7 +173,7 @@ merch:
 
 contact:
   title: Contact
-  bubble: "Got an idea? Let's do it, together!"
+  bubble: "Got an idea?"
   color: green
   side: l
   form_title: Write to us
@@ -195,7 +195,7 @@ contact:
 #  Other words are picked by chance too. A blank line starts a new paragraph.
 # --------------------------------------------------------------------------------------------
 manifesto:
-  title: Manifesto
+  title: Silly manifesto
   bubble: "Read it out loud!"
   color: pink
   side: r
