@@ -89,10 +89,10 @@
 .gform button{font-size:18px}
 .form-note{font-family:var(--joke);font-weight:700}
 .intro{max-width:520px;margin-left:auto;margin-right:auto;padding:16px 22px;font-size:17px}
-/* Home: the page cards sit at least two side by side, also on a phone */
-.grid.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,42vw),1fr));gap:26px 18px;align-items:start}
-.grid.toc .panel{min-width:0;width:auto;margin:var(--mt,0) 0 0;padding:16px 12px}
+/* Home: the page cards sit at least two side by side, also on a phone. Each row is centred,
+   so a row that isn't full (like the last one) sits in the middle. */
+.grid.toc{display:flex;flex-wrap:wrap;justify-content:center;gap:26px 18px;align-items:flex-start}
+.grid.toc .panel{min-width:0;flex:0 0 calc(50% - 9px);width:auto;margin:var(--mt,0) 0 0;padding:16px 12px}
 .toc .stop p{font-size:14px;line-height:1.35;margin:6px 0 0}
 .toc .stop h3{font-size:clamp(15px,4.2vw,24px);padding:4px 12px}
-@media (max-width:899px){.grid.toc .stop:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 9px)}}
-@media (min-width:900px){.grid.toc{grid-template-columns:repeat(3,1fr);gap:40px 34px}}
+@media (min-width:900px){.grid.toc{gap:40px 34px}.grid.toc .panel{flex-basis:calc(33.33% - 23px)}}
