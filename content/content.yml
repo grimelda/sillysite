@@ -39,18 +39,18 @@ site:
 #  text = the tiny description on the Home cards.
 menu:
   - { label: Home,     url: /,               color: yellow }
-  - { label: Projects, url: /projects/,      color: cyan,   text: "What we build.. and give away. Come tinker :)" }
-  - { label: Agenda,   url: /agenda/,        color: orange, text: "Where the bass goes next. And where it's been." }
-  - { label: Support,  url: /support/,       color: purple, text: "Keep the silliness rolling, for us and for those who need it more." }
-  - { label: Merch,    url: /support/merch/, color: pink, wip: true, text: "Nothing to buy yet.. dream it up with us?" }
-  - { label: Contact,  url: /contact/,       color: green,  text: "Got an idea? Let's do it, together!" }
+  - { label: Projects, url: /projects/,      color: cyan,   text: "See our current projects:)" }
+  - { label: Agenda,   url: /agenda/,        color: orange, text: "Upcoming and recent gatherings." }
+  - { label: Support,  url: /support/,       color: purple, text: "Help us keep the silliness alive & find out who we support." }
+  - { label: Merch,    url: /support/merch/, color: pink, wip: true, text: "Soon we'll have merch, to help support us.. got ideas?" }
+  - { label: Contact,  url: /contact/,       color: green,  text: "Get in touch to collaborate." }
 
 # --------------------------------------------------------------------------------------------
 #  PAGES. title = the big title, bubble = the speech bubble next to it, side = l or r.
 # --------------------------------------------------------------------------------------------
 home:
   title: Home
-  bubble: "Dance around it, not in front of it!"
+  bubble: "Dance around the sound!"
   color: yellow
   side: r
 
