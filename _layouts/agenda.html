@@ -23,7 +23,8 @@ layout: default
 	<section class="events" id="upcoming">
 		<h2 class="strip yellow">{{ L.upcoming }}</h2>
 		<p class="panel none"{% if n_up > 0 %} hidden{% endif %}>{{ L.none }}</p>
-		{% for e in sorted %}{% include event-dates.html e=e %}{% if ev_last >= today %}{% include event.html e=e %}{% endif %}{% endfor %}
+		{% assign latest_first = sorted | reverse %}
+		{% for e in latest_first %}{% include event-dates.html e=e %}{% if ev_last >= today %}{% include event.html e=e %}{% endif %}{% endfor %}
 	</section>
 
 	{% if n_past > 0 and L.scroll_hint %}<p class="panel scroll-hint">{{ L.scroll_hint }}</p>{% endif %}
@@ -36,7 +37,6 @@ layout: default
 <div class="page past-wrap">
 	<section class="events" id="past"{% if n_past == 0 %} hidden{% endif %}>
 		<h2 class="strip">{{ L.past }}</h2>
-		{% assign newest_first = sorted | reverse %}
-		{% for e in newest_first %}{% include event-dates.html e=e %}{% if ev_last < today %}{% include event.html e=e %}{% endif %}{% endfor %}
+		{% for e in sorted %}{% include event-dates.html e=e %}{% if ev_last < today %}{% include event.html e=e %}{% endif %}{% endfor %}
 	</section>
 </div>
