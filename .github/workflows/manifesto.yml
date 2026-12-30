@@ -1,0 +1,27 @@
+# Copies the manifesto from its Google Doc to the site (content/manifesto.yml), every half hour.
+# To update right away: Actions tab > "Manifesto from Google Doc" > Run workflow.
+name: Manifesto from Google Doc
+on:
+  schedule:
+    - cron: "7,37 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency: manifesto
+jobs:
+  copy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 .github/scripts/manifesto.py
+      - name: Save if the text changed
+        run: |
+          if [ -n "$(git status --porcelain content/manifesto.yml)" ]; then
+            git config user.name "manifesto-bot"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add content/manifesto.yml
+            git commit -m "Manifesto: copied from the Google Doc"
+            git push
+            curl -s -X POST -H "Authorization: Bearer ${{ github.token }}" https://api.github.com/repos/${{ github.repository }}/pages/builds || true
+          fi

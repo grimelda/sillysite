@@ -200,6 +200,9 @@ manifesto:
   color: pink
   side: r
   callouts: false
+  # The manifesto text now comes from this Google Doc: edit it there (Heading 2 = a section, bold = words that pop).
+  # A robot copies it to content/manifesto.yml every half hour. The sections below are only a fallback.
+  google_doc: "1uEvzl6jt1tbbhoxORnFjpMfGD1ByjbmZRNSrn7AXxK8"
   sections:
     - title: Silliness is stronger than the systems
       text: |

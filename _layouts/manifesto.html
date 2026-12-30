@@ -2,13 +2,13 @@
 layout: default
 ---
 {% comment %}
-	The manifesto as a collage. Words: content/content.yml, "manifesto". **Starred** words get a random cut-and-paste
+	The manifesto as a collage. Words: the Google Doc in content/content.yml > manifesto > google_doc, copied to content/manifesto.yml by .github/workflows/manifesto.yml (falls back to the sections in content.yml). **Starred** words get a random cut-and-paste
 	look on every visit (assets/js/manifesto.js, assets/css/manifesto.css) and pop into place as you scroll.
 {% endcomment %}
 {% assign C = site.data.content %}{% assign P = C[page.key] %}
 <main class="page manifesto-page">
 	{% include hero.html title=P.title bubble=P.bubble color=P.color side=P.side %}
-	{% for s in P.sections %}{% unless s.hidden %}
+	{% assign S = site.data.manifesto.sections | default: P.sections %}{% for s in S %}{% unless s.hidden %}
 	<section class="panel clip">
 		<h2>{{ s.title }}</h2>
 		{{ s.text | markdownify }}
