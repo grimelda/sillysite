@@ -146,3 +146,45 @@
 		el.classList.add(i % 2 ? "sun-b" : "sun");
 	});
 })();
+
+/* The speech bubble on each page's title banner can be picked up and thrown around too, like the dubs.
+   It stays where it lands (until the page is loaded again). */
+(function () {
+	"use strict";
+	document.querySelectorAll(".hero>.bubble").forEach(function (el) {
+		var dx = 0, dy = 0, sx, sy, ox, oy, vx = 0, vy = 0, lx, ly, lt, glide, down = false;
+		function place() { el.style.translate = dx.toFixed(1) + "px " + dy.toFixed(1) + "px"; }
+		el.addEventListener("pointerdown", function (e) {
+			if (e.button && e.button !== 0) { return; }
+			cancelAnimationFrame(glide);
+			down = true;
+			el.classList.add("held");
+			el.setPointerCapture(e.pointerId);
+			sx = lx = e.clientX; sy = ly = e.clientY; ox = dx; oy = dy; lt = e.timeStamp; vx = vy = 0;
+			e.preventDefault();
+		});
+		el.addEventListener("pointermove", function (e) {
+			if (!down) { return; }
+			dx = ox + e.clientX - sx; dy = oy + e.clientY - sy; place();
+			var dt = Math.max(1, e.timeStamp - lt);
+			vx = vx * .5 + (e.clientX - lx) / dt * 8; vy = vy * .5 + (e.clientY - ly) / dt * 8;
+			lx = e.clientX; ly = e.clientY; lt = e.timeStamp;
+		});
+		function drop(e) {
+			if (!down) { return; }
+			down = false;
+			el.classList.remove("held");
+			if (e.timeStamp - lt > 80) { vx = vy = 0; }
+			(function step() {
+				vx *= .87; vy *= .87;
+				if (Math.abs(vx) < .2 && Math.abs(vy) < .2) { return; }
+				var r = el.getBoundingClientRect(), vw = document.documentElement.clientWidth;
+				if ((r.left + r.width / 2 < 0 && vx < 0) || (r.left + r.width / 2 > vw && vx > 0)) { vx = 0; } // half off screen at most
+				dx += vx; dy += vy; place();
+				glide = requestAnimationFrame(step);
+			})();
+		}
+		el.addEventListener("pointerup", drop);
+		el.addEventListener("pointercancel", drop);
+	});
+})();

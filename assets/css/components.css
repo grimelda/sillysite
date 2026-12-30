@@ -123,3 +123,6 @@ textarea{min-height:140px}
 	-webkit-mask-image:linear-gradient(90deg,transparent 0 2px,#000 2px calc(100% - 2px),transparent 0);mask-image:linear-gradient(90deg,transparent 0 2px,#000 2px calc(100% - 2px),transparent 0)}
 /* the "Next stop" card always sits in the middle */
 .tour>.panel{margin-left:auto!important;margin-right:auto!important}
+/* the title banner's bubble can be dragged (callouts.js) */
+.hero>.bubble{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;transition:scale .15s,filter .15s}
+.hero>.bubble.held{cursor:grabbing;z-index:60;scale:1.06;filter:drop-shadow(6px 8px 0 rgba(26,16,48,.55))}
