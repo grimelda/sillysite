@@ -67,3 +67,8 @@ footer .reg .spin{animation:spin .8s cubic-bezier(.3,1.4,.5,1)}
 .face .n.over{scale:1.2}
 .face .n.landed{animation:landed .5s cubic-bezier(.3,1.7,.5,1)}
 @keyframes landed{0%{scale:.6}100%{scale:1}}
+/* /clock/: the clock on its own, filling the screen */
+.bare .wrap{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;justify-content:center}
+.bare .clockwrap{margin:4vh 0 0}
+.bare .clock{--s:min(90vw,78vh,900px)}
+.bare footer{border:0;margin-top:3vh}

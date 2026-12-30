@@ -96,14 +96,14 @@
 	"use strict";
 	var wrap = document.querySelector(".clockwrap"), clock = wrap && wrap.querySelector(".clock");
 	if (!clock) { return; }
-	var dx = 0, dy = 0, sx, sy, ox, oy, vx = 0, vy = 0, lx, ly, lt, glide, down = false, armed = false, hold;
+	var dx = 0, dy = 0, sx, sy, ox, oy, vx = 0, vy = 0, lx, ly, lt, t0, glide, down = false, armed = false, hold;
 	function place() { wrap.style.translate = dx.toFixed(1) + "px " + dy.toFixed(1) + "px"; }
 	function start() { armed = true; clock.classList.add("held"); }
 	clock.addEventListener("pointerdown", function (e) {
 		if (e.target.closest(".hand,.n") || (e.button && e.button !== 0)) { return; }
 		cancelAnimationFrame(glide);
 		clearTimeout(home);
-		down = true; armed = false;
+		down = true; armed = false; tap = false; t0 = e.timeStamp;
 		sx = lx = e.clientX; sy = ly = e.clientY; ox = dx; oy = dy; lt = e.timeStamp; vx = vy = 0;
 		if (e.pointerType === "mouse") { e.preventDefault(); start(); } else { hold = setTimeout(start, 280); }
 		clock.setPointerCapture(e.pointerId);
@@ -124,6 +124,12 @@
 		clearTimeout(hold);
 		if (!down) { return; }
 		down = false;
+		/* a plain click or tap (no drag): may be half of a double tap, see "click" below */
+		if (e.type === "pointerup" && Math.abs(e.clientX - sx) + Math.abs(e.clientY - sy) < 6 && e.timeStamp - t0 < 400 && !document.body.classList.contains("bare")) {
+			armed = false; clock.classList.remove("held");
+			tap = true;   // opened by the click that follows (browsers allow new tabs from a click)
+			return;
+		}
 		if (!armed) { return; }
 		armed = false;
 		clock.classList.remove("held");
@@ -149,6 +155,14 @@
 			glide = requestAnimationFrame(step);
 		})();
 	}
+	/* a double click or double tap (no drag) opens the clock on its own page, in a new tab */
+	var tap = false, lastTap = 0;
+	clock.addEventListener("click", function (e) {
+		if (!tap) { return; }
+		tap = false;
+		if (e.timeStamp - lastTap < 450) { lastTap = 0; window.open(clock.getAttribute("data-href"), "_blank", "noopener"); }
+		else { lastTap = e.timeStamp; }
+	});
 	clock.addEventListener("pointerup", drop);
 	clock.addEventListener("pointercancel", drop);
 	clock.addEventListener("contextmenu", function (e) { if (armed || down) { e.preventDefault(); } });

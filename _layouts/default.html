@@ -27,37 +27,37 @@
 	{% endfor %}
 	{% if page.layout == "manifesto" %}<link rel="stylesheet" href="{{ '/assets/css/manifesto.css' | relative_url }}?v={{ site.time | date: '%s' }}">{% endif %}
 </head>
-<body>
+<body{% if page.bare %} class="bare"{% endif %}>
 <div class="wrap">
 
-	<header>
+	{% unless page.bare %}<header>
 		<a class="logo" href="{{ '/' | relative_url }}" aria-label="{{ S.title | escape }}">
 			{% include logo.html %}
 		</a>
 		<nav aria-label="Main menu">
 			{% include nav.html %}
 		</nav>
-	</header>
+	</header>{% endunless %}
 
 	{{ content }}
 
 	{% comment %} The agenda page places these itself, between coming up and past events. {% endcomment %}
-	{% unless page.layout == "agenda" %}
+	{% unless page.layout == "agenda" or page.bare %}
 	{% include next-stop.html %}
 
 	{% include clock.html %}
-	{% endunless %}
+	{% endunless %}{% if page.bare %}{% include clock.html %}{% endif %}
 
 	<footer>
 		<div class="reg" aria-hidden="true">
 			<em>⊕</em><i style="background:#00e5ff"></i><i style="background:#ff2bb5"></i><i style="background:#ffe81a"></i><i style="background:#140a26"></i><em>⊕</em>
 		</div>
-		{{ S.footer }}{% if S.manifesto %} · <a href="{{ S.manifesto }}">manifesto</a>{% endif %}
+		{% unless page.bare %}{{ S.footer }}{% if S.manifesto %} · <a href="{{ S.manifesto }}">manifesto</a>{% endif %}{% endunless %}
 	</footer>
 
 </div>
 
-{% unless P.callouts == false %}<script type="application/json" id="callout-texts">{{ C.callouts | jsonify }}</script>{% endunless %}
+{% unless P.callouts == false or page.bare %}<script type="application/json" id="callout-texts">{{ C.callouts | jsonify }}</script>{% endunless %}
 
 {% assign js_files = "main,clock,effects,callouts,inertia,embeds" | split: "," %}
 {% for name in js_files %}<script src="{{ '/assets/js/' | append: name | append: '.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
