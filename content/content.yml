@@ -59,7 +59,7 @@ projects:
   bubble: "Doing it (y)ourself = doing it ourselves!"
   color: cyan
   side: l
-  intro: "The projects of our sound system: the speaker we built, and the open tools we made to tune, measure and control sound. All of it is shared, so you can build on it too. Why? [Keep asking why](/manifesto/)."
+  intro: "The projects of our sound system: the speaker we built, and the open tools we made to tune, measure and control sound. All of it is shared, so you can build on it too. Read more about why in our [manifesto](/manifesto/)."
   try: Try it out now                 # link words
   code: source code
   more: More about it
@@ -145,7 +145,7 @@ support:
   bubble: "Keep the bass rolling for the ones who need it."
   color: purple
   side: r
-  intro: "We bring our sound to gatherings that challenge injustice, mostly for free. Cones blow, cables break and TOTEM wants to grow, so a little help goes a long way. And when others need it more, we point the way to them. We [stand with](/manifesto/), not in front of."
+  intro: "We intend to bring our sound to gatherings that embody new worlds and challenge existing injustice. But cones blow, cables break and our Totem wants to grow, so a little help goes a long way.. Read more in our [manifesto](/manifesto/)."
   kofi:
     title: Ko-fi
     color: cyan
@@ -181,11 +181,13 @@ contact:
   find_us: |
     email: dev &lt;at&gt; sillysystems &lt;dot&gt; org
 
-    phone: check us on [Instagram](https://www.instagram.com/silly.sound.systems/)
+    phone: check us on insta, [@silly.sound.systems](https://www.instagram.com/silly.sound.systems/)
 
-    Based in Amsterdam. Or somewhere in our [manifesto](/manifesto/), dancing around it.
+    Based in Amsterdam. 
 
-    You can also follow Date's software projects at [grimelda.github.io](https://grimelda.github.io)
+    Follow Date's software projects at [grimelda.github.io](https://grimelda.github.io)
+
+    Or read our silly [manifesto](/manifesto/).
 
 # --------------------------------------------------------------------------------------------
 #  MANIFESTO (sillysystems.org/manifesto/). Every visit it is cut and pasted a little differently.
@@ -217,7 +219,7 @@ manifesto:
         We build our sound how we want it, and we **share our tools openly** so anyone can rebuild, change and improve them. TOTEM, Klankbeeld, openPA2 and our openDSP fork are **open source**. If you have an idea, **let's do it**.
 
         If we keep asking **why**, maybe we can eventually **cut through all the bullshit**. Why did speakers look the same? Why build it this way? **Why build it at all?** Think first... **or not?**
-    - title: Dance around it, not in front of it
+    - title: Dance around the sound
       text: |
         Our minds weave stories, trying to make sense of the world. But **sense makes no cents**. Thoughts are fleeting and fallible. **Our bodies cannot lie.** So we speak in body language: **we dance to speak our truths**.
 
@@ -257,23 +259,15 @@ callouts:
     - "A change is gonna come. — Sam Cooke"
     - "Dance to the music! — Sly & the Family Stone"
     - "Water no get enemy. — Fela Kuti"
-    - "Dance around"
-    - "Doing it (y)ourself = doing it ourselves."
-    - "The dancefloor is the dancers' floor!"
+    - "The dancefloor = dancers' floor!"
     - "Old systems crumble. Silly ones persist."
     - "Silliness can't be contained"
-    - "Dignity! Sovereignty! Bass!"
     - "Where do you find the Groove? In the pocket."
     - "Ugly is in the eye of the beholder"
     - "How do you turn this thing on?"
-    - "Everything you see is improvised."
-    - "Everyone is welcome to participate. Of course."
-    - "We make stuff... together!"
+    - "Everything is improvisation."
     - "No UFO's! — Model 500"
-    - "Do you have time? What kind!"
-    - "Too much Kronos, too little Kairos"
     - "D.I.WHY?"
-    - "Reclaim the dancefloor!"
     - "Is this weird? Good."
     - "Think first... or not?"
     - "n'importequoi"
@@ -281,7 +275,6 @@ callouts:
     - ":)"
     - ";)"
   long:
-    - "Poverty is the parent of revolution and crime - Aristotoles"
     - "Societies in decline have no use for visionaries. ― Anais Nin"
     - "Civil government is in reality instituted for the defense of those who have some property against those who have none at all. ― Adam Smith"
     - "The 'free market' is one free from monopolies. - Adam Smith"
