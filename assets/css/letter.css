@@ -12,7 +12,7 @@
 .letter h1{font-family:inherit;font-size:1.25em;font-weight:700;letter-spacing:.04em;text-transform:uppercase;margin:0 0 2.2em;text-align:left}
 .letter h2{font-family:inherit;font-size:1em;font-weight:700;margin:2.2em 0 .6em;text-transform:none;letter-spacing:0}
 .letter p{margin:0 0 1.1em}
-.letter strong{font-weight:inherit} /* a typewriter has no bold: the pop-out words read as plain text here */
+.letter strong,.letter b,.letter em,.letter i,.letter u{font-weight:inherit;font-style:normal;text-decoration:none} /* a typewriter has no bold: the pop-out words read as plain text here */
 .letter .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .letter a{color:inherit}
 @media (prefers-color-scheme:dark){.letter{background:#efe9dc;box-shadow:0 12px 30px -12px rgba(0,0,0,.6)}}
