@@ -11,7 +11,7 @@ layout: default
 	{% assign S = site.data.manifesto.sections | default: P.sections %}{% for s in S %}{% unless s.hidden %}
 	<section class="panel clip">
 		<h2>{{ s.title }}</h2>
-		{{ s.text | markdownify }}
+		{{ s.text | markdownify | replace: "**", "" }}
 	</section>
 	{% endunless %}{% endfor %}
 </main>
