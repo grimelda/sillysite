@@ -59,7 +59,7 @@ projects:
   bubble: "Doing it (y)ourself = doing it ourselves!"
   color: cyan
   side: l
-  intro: "The projects of our sound system: the speaker we built, and the open tools we made to tune, measure and control sound. All of it is shared, so you can build on it too. Read more about why in our [manifesto](/manifesto/)."
+  intro: "Our first omnidirectional prototype and the open tools we made to tune, measure and tune our sound. All of it is shared, so you can build on it too. Read more about why in our [manifesto](/manifesto/)."
   try: Try it out now                 # link words
   code: source code
   more: More about it
