@@ -1,10 +1,9 @@
 # Copies the manifesto from its Google Doc to the site (content/manifesto.yml), every half hour.
 # To update right away: Actions tab > "Manifesto from Google Doc" > Run workflow.
 name: Manifesto from Google Doc
-# PAUSED while the manifesto is offline: remove the # in front of the two schedule lines to start again.
 on:
-  # schedule:
-  #   - cron: "7,37 * * * *"
+  schedule:
+    - cron: "7,37 * * * *"
   workflow_dispatch:
 permissions:
   contents: write

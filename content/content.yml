@@ -24,8 +24,7 @@ site:
   description: "Home of silly systems... and the sound system where we give the dancefloor back to the dancers."
   logo: [Silly Sound, Systems]        # the logo breaks between these
   footer: "(; Silly Sound Systems, Amsterdam"
-  # MANIFESTO OFF for now: remove the # below (and see "manifesto" further down) to show it again.
-  # manifesto: /manifesto/            # the manifesto page (its text is further down, under "manifesto")
+  manifesto: /manifesto/              # the manifesto page (its text is further down, under "manifesto")
   instagram: "https://www.instagram.com/silly.sound.systems/"
   # Email in two halves so spam robots can't read it from the page.
   email_user: dev
@@ -60,9 +59,7 @@ projects:
   bubble: "Do It (Y)ourself"
   color: cyan
   side: l
-  # MANIFESTO OFF: with the manifesto back, use this line again instead of the one below it.
-  # intro: "Our first omnidirectional prototype and the open tools we made to tune, measure and tune our sound. All of it is shared, so you can build on it too. Read more about why in our [manifesto](/manifesto/)."
-  intro: "Our first omnidirectional prototype and the open tools we made to tune, measure and tune our sound. All of it is shared, so you can build on it too."
+  intro: "Our first omnidirectional prototype and the open tools we made to tune, measure and tune our sound. All of it is shared, so you can build on it too. Read more about why in our [manifesto](/manifesto/)."
   try: Try it out now                 # link words
   code: source code
   more: More about it
@@ -144,9 +141,7 @@ support:
   bubble: "In bass we trust"
   color: purple
   side: r
-  # MANIFESTO OFF: with the manifesto back, use this line again instead of the one below it.
-  # intro: "We intend to bring our sound to gatherings that embody new worlds and challenge existing injustice. But cones blow, cables break and our Totem wants to grow, so a little help goes a long way.. Read more in our [manifesto](/manifesto/)."
-  intro: "We intend to bring our sound to gatherings that embody new worlds and challenge existing injustice. But cones blow, cables break and our Totem wants to grow, so a little help goes a long way.."
+  intro: "We intend to bring our sound to gatherings that embody new worlds and challenge existing injustice. But cones blow, cables break and our Totem wants to grow, so a little help goes a long way.. Read more in our [manifesto](/manifesto/)."
   kofi:
     title: Ko-fi
     color: cyan
@@ -179,8 +174,6 @@ contact:
   side: l
   form_title: Write to us
   find_us_title: Find us
-  # MANIFESTO OFF: with the manifesto back, add this line again at the end of find_us:
-  #   Or read our silly [manifesto](/manifesto/).
   find_us: |
     email: dev &lt;at&gt; sillysystems &lt;dot&gt; org
 
@@ -190,10 +183,12 @@ contact:
 
     Follow Date's software projects at [grimelda.github.io](https://grimelda.github.io)
 
+    Or read our silly [manifesto](/manifesto/).
+
 # --------------------------------------------------------------------------------------------
-#  MANIFESTO (sillysystems.org/manifesto/). Every visit it is cut and pasted a little differently.
-#  Put **two stars** around words that should jump out: they get a random collage look each time.
-#  Other words are picked by chance too. A blank line starts a new paragraph.
+#  MANIFESTO (sillysystems.org/manifesto/). The words come from the Google Doc (google_doc below).
+#  style: letter = a calm typewritten letter.  style: collage = the playful version, where words in
+#  bold (or between **two stars**) get a random cut-and-paste look on every visit.
 # --------------------------------------------------------------------------------------------
 manifesto:
   # style: how the manifesto looks.  collage = the playful cut-and-paste version,
