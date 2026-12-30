@@ -29,10 +29,32 @@ def fetch(i):
 def clean(s):
     s = re.sub(r"\\([\\`*_{}\[\]()#+\-.!>~|=])", r"\1", s)  # Google escapes punctuation
     s = s.replace("\u00a0", " ")
-    s = re.sub(r"\*\*\s*\*\*", "", s)  # empty bold
-    s = re.sub(r"\*\*(\s+)", r"\1**", s)  # "** word**" -> " **word**"
-    s = re.sub(r"(\S)(\s+)\*\*(?=\s|$|[.,!?:;])", r"\1**\2", s)
-    return s.strip()
+    return fix_bold(s).strip()
+
+
+def fix_bold(s):
+    """Bold as people make it in a doc: spaces bolded along with a word, two bold bits side by side,
+    bold that is only a space or a comma. Spaces move outside the stars, and a space is added where
+    the bold would otherwise stick to the next or previous word."""
+    s = s.replace("****", "")  # two bold bits touching: join them
+    parts = s.split("**")
+    if len(parts) % 2 == 0:  # a lone ** with no partner: treat it as text
+        parts[-2:] = [parts[-2] + parts[-1]]
+    out = ""
+    for k, part in enumerate(parts):
+        if k % 2 == 0 or not re.search(r"\w", part):
+            out += part  # plain text, or bold with nothing worth bolding
+            continue
+        core = part.strip()
+        lead = part[: len(part) - len(part.lstrip())]
+        trail = part[len(part.rstrip()):]
+        if not lead and out and re.search(r"[.,!?:;)]$", out):
+            lead = " "
+        out += lead + "**" + core + "**" + trail
+        nxt = parts[k + 1] if k + 1 < len(parts) else ""
+        if not trail and re.search(r"[.,!?:;)]$", core) and re.match(r"\w", nxt):
+            out += " "
+    return re.sub(r"  +", " ", out)
 
 
 def parse(md):
