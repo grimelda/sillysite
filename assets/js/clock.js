@@ -102,6 +102,7 @@
 	clock.addEventListener("pointerdown", function (e) {
 		if (e.target.closest(".hand") || (e.button && e.button !== 0)) { return; }
 		cancelAnimationFrame(glide);
+		clearTimeout(home);
 		down = true; armed = false;
 		sx = lx = e.clientX; sy = ly = e.clientY; ox = dx; oy = dy; lt = e.timeStamp; vx = vy = 0;
 		if (e.pointerType === "mouse") { e.preventDefault(); start(); } else { hold = setTimeout(start, 280); }
@@ -129,10 +130,22 @@
 		if (e.timeStamp - lt > 80) { vx = vy = 0; }
 		(function step() {
 			vx *= .87; vy *= .87;
-			if (Math.abs(vx) < .2 && Math.abs(vy) < .2) { return; }
+			if (Math.abs(vx) < .2 && Math.abs(vy) < .2) { home = setTimeout(goHome, 2500); return; }
 			var r = clock.getBoundingClientRect(), vw = document.documentElement.clientWidth;
 			if ((r.left + r.width / 2 < 0 && vx < 0) || (r.left + r.width / 2 > vw && vx > 0)) { vx = 0; }
 			dx += vx; dy += vy; place();
+			glide = requestAnimationFrame(step);
+		})();
+	}
+	/* after a moment the clock floats back to where it belongs, on a soft spring with a small overshoot */
+	var home;
+	function goHome() {
+		var hx = 0, hy = 0;
+		(function step() {
+			hx += -.012 * dx - .14 * hx; hy += -.012 * dy - .14 * hy;
+			dx += hx; dy += hy;
+			if (Math.abs(dx) < .3 && Math.abs(dy) < .3 && Math.abs(hx) < .05 && Math.abs(hy) < .05) { dx = dy = 0; place(); return; }
+			place();
 			glide = requestAnimationFrame(step);
 		})();
 	}
