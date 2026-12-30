@@ -98,7 +98,15 @@
 	if (!clock) { return; }
 	var dx = 0, dy = 0, sx, sy, ox, oy, vx = 0, vy = 0, lx, ly, lt, t0, glide, down = false, armed = false, hold;
 	function place() { wrap.style.translate = dx.toFixed(1) + "px " + dy.toFixed(1) + "px"; }
-	function start() { armed = true; clock.classList.add("held"); }
+	/* While the clock is held, the page itself must stay put. Firefox for Android otherwise keeps
+	   scrolling (and pulls the page past its end) under the finger. */
+	var root = document.documentElement;
+	function freeze(on) {
+		root.style.overflow = on ? "hidden" : "";
+		root.style.overscrollBehavior = on ? "none" : "";
+		document.body.style.overscrollBehavior = on ? "none" : "";
+	}
+	function start() { armed = true; clock.classList.add("held"); freeze(true); }
 	clock.addEventListener("pointerdown", function (e) {
 		if (e.target.closest(".hand,.n") || (e.button && e.button !== 0)) { return; }
 		cancelAnimationFrame(glide);
@@ -119,19 +127,28 @@
 		vx = vx * .5 + (e.clientX - lx) / dt * 8; vy = vy * .5 + (e.clientY - ly) / dt * 8;
 		lx = e.clientX; ly = e.clientY; lt = e.timeStamp;
 	});
-	clock.addEventListener("touchmove", function (e) { if (armed) { e.preventDefault(); } }, { passive: false });
+	/* touch: a finger that stays still (a hold, not a swipe) keeps the page from scrolling, so the
+	   pick-up can happen. Firefox decides about scrolling on the first move of the finger. */
+	clock.addEventListener("touchstart", function () {}, { passive: false });
+	clock.addEventListener("touchmove", function (e) {
+		if (armed) { e.preventDefault(); return; }
+		if (!down || !e.touches[0]) { return; }
+		var t = e.touches[0];
+		if (e.timeStamp - t0 > 120 && Math.abs(t.clientX - sx) + Math.abs(t.clientY - sy) < 10) { e.preventDefault(); }
+	}, { passive: false });
 	function drop(e) {
 		clearTimeout(hold);
 		if (!down) { return; }
 		down = false;
 		/* a plain click or tap (no drag): may be half of a double tap, see "click" below */
 		if (e.type === "pointerup" && Math.abs(e.clientX - sx) + Math.abs(e.clientY - sy) < 6 && e.timeStamp - t0 < 400 && !document.body.classList.contains("bare")) {
-			armed = false; clock.classList.remove("held");
+			armed = false; freeze(false); clock.classList.remove("held");
 			tap = true;   // opened by the click that follows (browsers allow new tabs from a click)
 			return;
 		}
 		if (!armed) { return; }
 		armed = false;
+		freeze(false);
 		clock.classList.remove("held");
 		if (e.timeStamp - lt > 80) { vx = vy = 0; }
 		(function step() {
