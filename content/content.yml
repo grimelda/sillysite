@@ -56,7 +56,7 @@ home:
 
 projects:
   title: Projects
-  bubble: "Doing it (y)ourself = doing it ourselves!"
+  bubble: "Do It (Y)ourself"
   color: cyan
   side: l
   intro: "Our first omnidirectional prototype and the open tools we made to tune, measure and tune our sound. All of it is shared, so you can build on it too. Read more about why in our [manifesto](/manifesto/)."
@@ -82,11 +82,8 @@ projects:
       text: "Our first sound system: omnidirectional, so you dance around it, not in front of it."
       bubble: "Dance around sound"
       details: |
-        Our first sound system, and still a work in progress. TOTEM is omnidirectional: it sends sound all around, so you dance around it instead of standing in front of it.
-
-        The idea is: we, humans, love to dance around fires and music, gather around each other. TOTEM is a way to bring that to the dance floor.
-
-        We showed the first prototype in October 2026 with an open sound check in our workshop, carried it through Amsterdam at ADEV, and hosted a night-long downtempo chill-out space with it at Skybox.
+        We showed our first monidirectional prototype "Totem" in October 2026 with an open sound check in our workshop, carried it through Amsterdam at ADEV, and hosted a night-long downtempo chill-out space with it at Skybox.
+        Humans love to dance around fires and music and gather facing each other. Our Totem is one way to bring that to the dance floor.
     - title: Klankbeeld
       slug: klankbeeld
       color: cyan
@@ -96,11 +93,11 @@ projects:
       try: "https://grimelda.github.io/klankbeeld/"
       code: "https://github.com/grimelda/klankbeeld"
       details: |
-        Watch sound fall like water. Klankbeeld (Dutch for "sound image") is a spectrogram, tuner and recorder that runs in the browser of a laptop or phone. Everything stays on your device.
+        Watch sound fall like water. Klankbeeld (Dutch for "sound image") is a sound recorder, tuner, and spectrogram, that runs natively in the browser..
 
-        It names the notes it hears, can tune several strings at once, and picks out steady hums and the peaks and dips of a room, which you can then dial into a parametric EQ.
+        It names the notes it hears, can tune several strings at once, and picks out steady hums and the peaks and dips of a room, which you can use to dial parametric equalisation.
 
-        Straight to the tuner: [sillysystems.org/tuner](/tuner/)
+        Try it out here: [sillysystems.org/tuner](/tuner/)
     - title: openPA2
       slug: openpa2
       color: green
@@ -110,9 +107,8 @@ projects:
       try: "https://grimelda.github.io/openPA2/"
       code: "https://github.com/grimelda/openPA2"
       details: |
-        An open control app for the dbx DriveRack PA2 loudspeaker processor. It runs in the browser and as an Android app, and reaches the whole signal chain: graphic EQ (you can draw a curve in one stroke), AutoEQ, feedback suppression, sub synth, compressor, delays, crossover with speaker protection, output EQs and limiters, etc.
-
-        No hardware at hand? Try the [demo without hardware](https://grimelda.github.io/openPA2/?demo).
+        An modern, open control app for the dbx DriveRack PA2 loudspeaker processor. It does everything the official app does, but better (which was only updated in 2018 latest).
+        Try it out the [demo](https://grimelda.github.io/openPA2/?demo).
     - title: openDSP-4x4
       slug: opendsp-4x4
       color: orange
@@ -266,15 +262,15 @@ callouts:
     - "Water no get enemy. — Fela Kuti"
     - "No UFO's! — Model 500"
     - "The dancefloor = dancers' floor!"
-    - "Old systems crumble. Silly ones persist."
-    - "Silliness can't be contained"
+    # - "Old systems crumble. Silly ones persist."
+    # - "Silliness can't be contained"
     - "Where do you find the Groove? In the pocket."
     - "Ugly is in the eye of the beholder"
     - "How do you turn this thing on?"
-    - "Everything is improvisation"
-    - "Think first... or not?"
-    - "Is this weird? Good."
-    - "n'importequoi"
+    # - "Everything is improvisation"
+    # - "Think first... or not?"
+    - "Is this weird?"
+    # - "n'importequoi"
     - "D.I.WHY?"
     - "(:"
     - ":)"
@@ -282,23 +278,23 @@ callouts:
   long:
     - "Societies in decline have no use for visionaries ― Anais Nin"
     - "Stand up for your rights, don't give up the fight! — Bob Marley & The Wailers"
-    - "Fantasy! Lunacy! All revolutions are, until they happen, then they are historical inevitabilities. ― Cloud Atlas"
-    - "It is better to die on your feet than to live on your knees. ― Emiliano Zapata"
+    # - "Fantasy! Lunacy! All revolutions are, until they happen, then they are historical inevitabilities. ― Cloud Atlas"
+    # - "It is better to die on your feet than to live on your knees. ― Emiliano Zapata"
     - "Music must awaken people to do their duty as citizens and act — Fela Kuti"
     - "The human spirit is stronger than any government or institution - Fela Kuti"
     - "Classical music gives musicians a kick. But African music gives everyone a kick. - Fela Kuti"
-    - "It is the sides of the mountain that contain life, not the top. - Robert M. Pirsig"
+    # - "It is the sides of the mountain that contain life, not the top. - Robert M. Pirsig"
     - "People have only as much liberty as they have the intelligence to want and the courage to take. ― Emma Goldman"
     - "Those who make peaceful revolution impossible will make violent revolution inevitable. — JFK"
     - "As a culture worker who belongs to an oppressed people my job is to make revolution irresistible. ― Toni Cade Bambara"
-    - "Freedom in capitalist society remains similar to the ancient Greek republics: Freedom for slave owners. - Vladimir Lenin"
-    - "The revolution will not be televised. — Gil Scott-Heron"
+    # - "Freedom in capitalist society remains similar to the ancient Greek republics: Freedom for slave owners. - Vladimir Lenin"
+    # - "The revolution will not be televised. — Gil Scott-Heron"
     - "Free your mind... and your ass will follow! — Funkadelic"
     - "One nation under a groove! — Funkadelic"
     - "Get up, get into it, get involved! — James Brown"
     - "If I can't dance to it, it's not my revolution. - Emma Goldman"
     - "Ain't got no, I got life! — Nina Simone"
-    - "When analytic thought, the knife, is applied to experience, something is always killed in the process. - Robert M. Pirsig"
+    # - "When analytic thought, the knife, is applied to experience, something is always killed in the process. - Robert M. Pirsig"
     - "What is an anarchist? One who, choosing, accepts the responsibility of choice. ― Ursula K. Le Guin"
     - "To make a thief, make an owner; to create crime, create laws. ― Ursula K. Le Guin"
   bursts: ["D.I.WHY?", "DIY=DIO", "Sub", "Wub", "DUB", "wubbadub", "Bass", "Funk", "Groove", "Dance", "Silly :)", "Free!", "Riot!", "Pow!", "Zing!", "Skkrtt!"]
