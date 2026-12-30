@@ -88,3 +88,88 @@
 	setInterval(tick, 1000);
 	setTimeout(jump, U(12000, 20000));
 })();
+
+/* The whole clock can be picked up by its face and thrown around, like the bubbles. With a mouse it moves
+   straight away; with a finger, hold it for a moment first, so swiping over it still scrolls the page.
+   The hands keep their own grab (above). */
+(function () {
+	"use strict";
+	var wrap = document.querySelector(".clockwrap"), clock = wrap && wrap.querySelector(".clock");
+	if (!clock) { return; }
+	var dx = 0, dy = 0, sx, sy, ox, oy, vx = 0, vy = 0, lx, ly, lt, glide, down = false, armed = false, hold;
+	function place() { wrap.style.translate = dx.toFixed(1) + "px " + dy.toFixed(1) + "px"; }
+	function start() { armed = true; clock.classList.add("held"); }
+	clock.addEventListener("pointerdown", function (e) {
+		if (e.target.closest(".hand") || (e.button && e.button !== 0)) { return; }
+		cancelAnimationFrame(glide);
+		down = true; armed = false;
+		sx = lx = e.clientX; sy = ly = e.clientY; ox = dx; oy = dy; lt = e.timeStamp; vx = vy = 0;
+		if (e.pointerType === "mouse") { e.preventDefault(); start(); } else { hold = setTimeout(start, 280); }
+		clock.setPointerCapture(e.pointerId);
+	});
+	clock.addEventListener("pointermove", function (e) {
+		if (!down) { return; }
+		if (!armed) {
+			if (Math.abs(e.clientX - sx) + Math.abs(e.clientY - sy) > 10) { clearTimeout(hold); down = false; } // a swipe: let it scroll
+			return;
+		}
+		dx = ox + e.clientX - sx; dy = oy + e.clientY - sy; place();
+		var dt = Math.max(1, e.timeStamp - lt);
+		vx = vx * .5 + (e.clientX - lx) / dt * 8; vy = vy * .5 + (e.clientY - ly) / dt * 8;
+		lx = e.clientX; ly = e.clientY; lt = e.timeStamp;
+	});
+	clock.addEventListener("touchmove", function (e) { if (armed) { e.preventDefault(); } }, { passive: false });
+	function drop(e) {
+		clearTimeout(hold);
+		if (!down) { return; }
+		down = false;
+		if (!armed) { return; }
+		armed = false;
+		clock.classList.remove("held");
+		if (e.timeStamp - lt > 80) { vx = vy = 0; }
+		(function step() {
+			vx *= .87; vy *= .87;
+			if (Math.abs(vx) < .2 && Math.abs(vy) < .2) { return; }
+			var r = clock.getBoundingClientRect(), vw = document.documentElement.clientWidth;
+			if ((r.left + r.width / 2 < 0 && vx < 0) || (r.left + r.width / 2 > vw && vx > 0)) { vx = 0; }
+			dx += vx; dy += vy; place();
+			glide = requestAnimationFrame(step);
+		})();
+	}
+	clock.addEventListener("pointerup", drop);
+	clock.addEventListener("pointercancel", drop);
+	clock.addEventListener("contextmenu", function (e) { if (armed || down) { e.preventDefault(); } });
+})();
+
+/* The print marks under the clock. A colour swatch knocks that ink of the clock out of register for a
+   moment (it springs back); the black one gives the clock a little shake; a crosshair spins and
+   misprints all three inks at once. */
+(function () {
+	"use strict";
+	var clock = document.querySelector(".clock"), reg = document.querySelector("footer .reg");
+	if (!clock || !reg) { return; }
+	var U = Silly.U, inks = ["c", "m", "y"], timers = {};
+	function knock(ink, far) {
+		var a = U(0, Math.PI * 2), d = U(.02, far ? .05 : .045);
+		clock.style.setProperty("--" + ink + "x", (Math.cos(a) * d).toFixed(4));
+		clock.style.setProperty("--" + ink + "y", (Math.sin(a) * d).toFixed(4));
+		clearTimeout(timers[ink]);
+		timers[ink] = setTimeout(function () {
+			clock.style.setProperty("--" + ink + "x", "0");
+			clock.style.setProperty("--" + ink + "y", "0");
+		}, 1300);
+	}
+	function bump(el, cls) { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
+	[].forEach.call(reg.querySelectorAll("i"), function (sw, k) {
+		sw.addEventListener("click", function () {
+			bump(sw, "hop");
+			if (k < 3) { knock(inks[k]); } else { bump(clock, "shake"); }
+		});
+	});
+	[].forEach.call(reg.querySelectorAll("em"), function (x) {
+		x.addEventListener("click", function () {
+			bump(x, "spin");
+			inks.forEach(function (ink) { knock(ink, true); });
+		});
+	});
+})();

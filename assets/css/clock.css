@@ -40,3 +40,23 @@
 .pin{z-index:8}
 .hand.free{transition:scale .15s}
 .hand.held{cursor:grabbing;transition:scale .15s;scale:1.06 .9;box-shadow:7px 9px 0 var(--shadow);z-index:7}
+
+/* the clock can be dragged by its face (clock.js) */
+.clock{cursor:grab;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.clock.held{cursor:grabbing;scale:1.03;transition:scale .15s}
+.clock{transition:scale .2s}
+/* inks knocked out of register by the print marks under the clock, springing back */
+.rg.c,.ticks.c,.n .c{translate:calc(var(--s)*var(--cx,0)) calc(var(--s)*var(--cy,0))}
+.rg.m,.ticks.m,.n .m{translate:calc(var(--s)*var(--mx,0)) calc(var(--s)*var(--my,0))}
+.rg.y,.ticks.y,.n .y{translate:calc(var(--s)*var(--yx,0)) calc(var(--s)*var(--yy,0))}
+.rg,.ticks,.n i{transition:translate .9s cubic-bezier(.3,1.8,.5,1)}
+.clock.shake{animation:shake .6s cubic-bezier(.3,1.6,.5,1)}
+@keyframes shake{20%{rotate:-4deg}45%{rotate:3deg}70%{rotate:-1.5deg}100%{rotate:0deg}}
+footer .reg i,footer .reg em{cursor:pointer;transition:translate .2s}
+footer .reg i:hover,footer .reg em:hover{translate:0 -2px}
+footer .reg .hop{animation:hop .5s cubic-bezier(.3,1.7,.5,1)}
+@keyframes hop{40%{translate:0 -12px;rotate:-12deg}100%{translate:0 0;rotate:0deg}}
+footer .reg em{display:inline-block}
+footer .reg .spin{animation:spin .8s cubic-bezier(.3,1.4,.5,1)}
+@keyframes spin{100%{rotate:360deg}}
+@media (prefers-reduced-motion:reduce){.clock.shake,footer .reg .hop,footer .reg .spin{animation:none}}
