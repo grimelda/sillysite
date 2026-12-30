@@ -15,6 +15,4 @@
 .letter strong{font-weight:inherit} /* a typewriter has no bold: the pop-out words read as plain text here */
 .letter .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .letter a{color:inherit}
-.letter .sign{margin-top:3em}
-.letter .sign::before{content:"— "}
 @media (prefers-color-scheme:dark){.letter{background:#efe9dc;box-shadow:0 12px 30px -12px rgba(0,0,0,.6)}}

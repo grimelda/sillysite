@@ -16,7 +16,6 @@ layout: default
 		<h2>{{ s.title }}</h2>
 		{{ s.text | markdownify }}
 		{% endunless %}{% endfor %}
-		{% if P.letter_sign %}<p class="sign">{{ P.letter_sign }}</p>{% endif %}
 	</article>
 </main>
 {% else %}
