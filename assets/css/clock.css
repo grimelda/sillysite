@@ -72,3 +72,7 @@ footer .reg .spin{animation:spin .8s cubic-bezier(.3,1.4,.5,1)}
 .bare .clockwrap{margin:4vh 0 0}
 .bare .clock{--s:min(90vw,78vh,900px)}
 .bare footer{border:0;margin-top:3vh}
+/* the seconds hand ("sound") a little slimmer, like on a classic clock; its grab area stays as big */
+.hand.sc{top:calc(50% - var(--s)*.03);height:calc(var(--s)*.06);font-size:calc(var(--s)*.036);border-width:3px}
+.hand.sc::before{content:"";position:absolute;left:0;right:0;top:-12px;bottom:-12px}
+.bare footer{font-size:12px;opacity:.7}
