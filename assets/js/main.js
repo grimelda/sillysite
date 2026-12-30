@@ -75,7 +75,7 @@
 		s.setProperty("--rot", U(-2.4, 2.4).toFixed(2) + "deg");
 		s.setProperty("--w", width.toFixed(0) + "%");
 		var room = (100 - width) / 2;
-		s.setProperty("--ml", (room + U(-.75, .75) * room).toFixed(0) + "%");
+		s.setProperty("--ml", (room + U(-.75, .75) * (el.classList.contains("hero") ? .3 : 1) * room).toFixed(0) + "%");
 		s.setProperty("--fb", (el.querySelector("form") ? 380 : Math.min(400, Math.max(230, 150 + chars * 1.1 + U(-20, 20)))).toFixed(0) + "px");
 		s.setProperty("--mt", U(-6, 30).toFixed(0) + "px");
 	});
@@ -96,6 +96,33 @@
 		tape.style.setProperty("--tr", U(-12, 12).toFixed(1) + "deg");
 		el.appendChild(tape);
 	});
+
+	/* 3a'. Pinned cards may be messy, but never touch: after layout, any two cards that come closer
+	   than a hand's breadth lose their sideways nudge, then most of their tilt, until they are clear. */
+	function unclash() {
+		document.querySelectorAll(".grid").forEach(function (g) {
+			var cards = [].slice.call(g.children).filter(function (c) { return c.classList.contains("panel"); });
+			for (var pass = 0; pass < 4; pass++) {
+				var clash = false;
+				for (var i = 0; i < cards.length; i++) for (var j = i + 1; j < cards.length; j++) {
+					var a = cards[i].getBoundingClientRect(), b = cards[j].getBoundingClientRect(), m = 16;
+					if (a.left < b.right + m && b.left < a.right + m && a.top < b.bottom + m && b.top < a.bottom + m) {
+						clash = true;
+						[cards[i], cards[j]].forEach(function (c) {
+							var st = c.style;
+							if (pass === 0) st.setProperty("--nx", "0px");
+							else st.setProperty("--rot", (parseFloat(st.getPropertyValue("--rot")) * .4).toFixed(2) + "deg");
+							if (pass === 2) st.setProperty("--sz", ".9");
+						});
+					}
+				}
+				if (!clash) break;
+			}
+		});
+	}
+	unclash();
+	document.querySelectorAll(".panel.intro").forEach(function (el) { el.style.setProperty("--nx", U(-14, 14).toFixed(0) + "px"); });
+	window.addEventListener("load", unclash);
 
 	/* 3b. Each block and the clock carry their own print texture, shifted a bit so no two look the same */
 	document.querySelectorAll(".panel,.clock").forEach(function (el) {
