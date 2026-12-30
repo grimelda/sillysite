@@ -41,8 +41,8 @@ menu:
   - { label: Home,     url: /,               color: yellow }
   - { label: Projects, url: /projects/,      color: cyan,   text: "See our current projects:)" }
   - { label: Agenda,   url: /agenda/,        color: orange, text: "Upcoming and recent gatherings." }
-  - { label: Support,  url: /support/,       color: purple, text: "Help us keep the silliness alive & find out who we support." }
-  - { label: Merch,    url: /support/merch/, color: pink, wip: true, text: "Soon we'll have merch, to help support us.. got ideas?" }
+  - { label: Support,  url: /support/,       color: purple, text: "Help us keep the silliness going & find out who we support." }
+  - { label: Merch,    url: /support/merch/, color: pink, wip: true, text: "Soon we'll have merch to help support us.. got ideas?" }
   - { label: Contact,  url: /contact/,       color: green,  text: "Get in touch to collaborate." }
 
 # --------------------------------------------------------------------------------------------
