@@ -34,3 +34,9 @@
 .hand.sc{width:calc(var(--s)*.47);--hl:var(--cyan)}
 .pin{position:absolute;left:50%;top:50%;width:calc(var(--s)*.07);height:calc(var(--s)*.07);margin:calc(var(--s)*-.035) 0 0 calc(var(--s)*-.035);border-radius:50%;background:var(--pink);border:4px solid var(--deep)}
 @media (prefers-reduced-motion:reduce){.hand{transition:none}}
+
+/* hands can be grabbed and turned (clock.js) */
+.hand{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;z-index:6;transition:transform .7s cubic-bezier(.3,1.7,.5,1),scale .15s}
+.pin{z-index:8}
+.hand.free{transition:scale .15s}
+.hand.held{cursor:grabbing;transition:scale .15s;scale:1.06 .9;box-shadow:7px 9px 0 var(--shadow);z-index:7}

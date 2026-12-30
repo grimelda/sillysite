@@ -8,7 +8,7 @@ layout: default
 	<div class="grid toc">
 		{% assign tour = C.menu | where_exp: "s", "s.hidden != true" %}{% for s in tour %}{% unless forloop.first %}
 		<a class="panel {{ s.color }} stop" href="{{ s.url | relative_url }}">
-			<span class="num">{{ forloop.index0 }}</span>{% if s.wip %} <span class="wip">Under construction</span>{% endif %}<br>
+			{% if s.wip %}<span class="wip">Under construction</span><br>{% endif %}
 			<h3>{{ s.label }}</h3>
 			{% if s.text %}<p>{{ s.text }}</p>{% endif %}
 		</a>
