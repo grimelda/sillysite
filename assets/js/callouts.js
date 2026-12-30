@@ -14,6 +14,27 @@
 	var wrap = document.querySelector(".wrap");
 	if (!wrap) { return; }
 
+	/* Each list is dealt like a shuffled deck: every text comes once before any comes again, and a new
+	   round never starts with the one just shown. The deck is kept for the visit (sessionStorage), so it
+	   carries on from page to page instead of starting over. */
+	function deal(name, list) {
+		var key = "silly-deck-" + name + "-" + list.length, deck = [], last = -1;
+		try { var st = JSON.parse(sessionStorage.getItem(key) || "{}"); deck = st.d || []; last = st.l == null ? -1 : st.l; } catch (e) {}
+		var shown = [].map.call(document.querySelectorAll(".pop"), function (o) { return o._text; });
+		for (var tries = 0; tries < 3; tries++) {
+			if (!deck.length) {
+				for (var k = 0; k < list.length; k++) { deck.push(k); }
+				for (var a = deck.length - 1; a > 0; a--) { var b = Math.floor(R() * (a + 1)), t = deck[a]; deck[a] = deck[b]; deck[b] = t; }
+				if (deck.length > 1 && deck[deck.length - 1] === last) { deck.unshift(deck.pop()); } // dealt from the end
+			}
+			var i = deck.pop();
+			if (shown.indexOf(i + name) < 0 || !deck.length) { break; }
+			deck.unshift(i); // on screen right now: put it at the bottom of the deck
+		}
+		try { sessionStorage.setItem(key, JSON.stringify({ d: deck, l: i })); } catch (e) {}
+		return i;
+	}
+
 	function pop() {
 		// a .quiet block (the Lebanon card) never gets a callout on or near it
 		var panels = [].filter.call(document.querySelectorAll(".panel:not(.quiet)"), function (p) {
@@ -25,7 +46,9 @@
 
 		if (!document.hidden && panels.length && list.length && document.querySelectorAll(".pop").length < 3) {
 			var el = document.createElement("div");
-			var text = list[Math.floor(R() * list.length)];
+			var idx = deal(isBurst ? "burst" : "bubble", list);
+			var text = list[idx];
+			el._text = idx + (isBurst ? "burst" : "bubble");
 			el.className = "pop";
 			el.setAttribute("aria-hidden", "true");
 			el.style.setProperty("--pr", U(-9, 9).toFixed(1) + "deg");
