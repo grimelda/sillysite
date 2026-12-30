@@ -46,7 +46,7 @@
 .sun-b{background-image:repeating-conic-gradient(from 0deg at 0% 100%,rgba(255,255,255,.26) 0 5deg,transparent 5deg 10deg)}
 
 /* rows of blocks with different widths */
-.grid{display:flex;flex-wrap:wrap;gap:44px 40px;align-items:flex-start;justify-content:center}
+.grid{display:flex;flex-wrap:wrap;gap:30px 40px;align-items:center;justify-content:center}
 .grid .panel{margin:var(--mt,0) 0 0;flex:0 1 var(--fb,260px);min-width:min(220px,100%)}
 
 /* ---- hero: title box on a sunburst, speech bubble floating beside it ---- */
@@ -115,3 +115,11 @@ textarea{min-height:140px}
 /* a card with a sized photo is as wide as its photo (photo.html sets --pw) */
 .grid .panel.sized{flex:0 0 auto;width:calc(var(--pw) + 52px);max-width:100%}
 .page>.panel.sized{width:calc(var(--pw) + 52px)!important;max-width:100%;margin-left:auto!important;margin-right:auto!important}
+
+/* pinned-up cards (main.js): nudged sideways, with a strip of tape on top */
+.grid>.panel{left:var(--nx,0)}
+.panel>.tape{position:absolute;z-index:4;top:-13px;left:var(--tl,50%);width:74px;height:24px;margin-left:-37px;rotate:var(--tr,0deg);
+	background:rgba(255,250,232,.62);box-shadow:0 1px 2px rgba(26,16,48,.25);pointer-events:none;
+	-webkit-mask-image:linear-gradient(90deg,transparent 0 2px,#000 2px calc(100% - 2px),transparent 0);mask-image:linear-gradient(90deg,transparent 0 2px,#000 2px calc(100% - 2px),transparent 0)}
+/* the "Next stop" card always sits in the middle */
+.tour>.panel{margin-left:auto!important;margin-right:auto!important}

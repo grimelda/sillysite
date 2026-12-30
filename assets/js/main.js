@@ -80,6 +80,23 @@
 		s.setProperty("--mt", U(-6, 30).toFixed(0) + "px");
 	});
 
+	/* 3a. Cards in a group are pinned up by hand, like on a board: each sits a bit higher or lower,
+	   a bit to the side, more tilted, in its own size, with a strip of tape on top. */
+	document.querySelectorAll(".grid>.panel").forEach(function (el) {
+		var s = el.style, narrow = window.innerWidth < 600;
+		s.setProperty("--mt", U(narrow ? -4 : -14, narrow ? 26 : 70).toFixed(0) + "px");
+		s.setProperty("--nx", U(narrow ? -6 : -26, narrow ? 6 : 26).toFixed(0) + "px");
+		s.setProperty("--rot", U(-3.6, 3.6).toFixed(2) + "deg");
+		if (!el.classList.contains("sized")) { s.setProperty("--fb", (parseFloat(s.getPropertyValue("--fb")) * U(.85, 1.25)).toFixed(0) + "px"); }
+		s.setProperty("--sz", U(.86, 1).toFixed(3));                    // Home cards: a little smaller or bigger
+		var tape = document.createElement("i");
+		tape.className = "tape";
+		tape.setAttribute("aria-hidden", "true");
+		tape.style.setProperty("--tl", U(28, 62).toFixed(0) + "%");
+		tape.style.setProperty("--tr", U(-12, 12).toFixed(1) + "deg");
+		el.appendChild(tape);
+	});
+
 	/* 3b. Each block and the clock carry their own print texture, shifted a bit so no two look the same */
 	document.querySelectorAll(".panel,.clock").forEach(function (el) {
 		var t = document.createElement("i");
