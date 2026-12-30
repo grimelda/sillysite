@@ -196,6 +196,10 @@ contact:
 #  Other words are picked by chance too. A blank line starts a new paragraph.
 # --------------------------------------------------------------------------------------------
 manifesto:
+  # style: how the manifesto looks.  collage = the playful cut-and-paste version,
+  #        letter  = calm, like a typewritten letter on one sheet of paper.
+  style: letter
+  letter_sign: "Silly Sound Systems, Amsterdam"   # signed at the bottom of the letter
   title: Silly manifesto
   bubble: "Read it out loud!"
   color: pink

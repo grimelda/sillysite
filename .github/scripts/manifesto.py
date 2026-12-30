@@ -1,7 +1,7 @@
 """Copies the manifesto from its Google Doc into content/manifesto.yml (run by .github/workflows/manifesto.yml).
 
-In the doc: each "Heading 2" starts a section (a number in front, like "1.", is left off), the paragraphs
-under it are the text, and **bold** words are the ones that pop out on the site. The big title is skipped.
+In the doc: each heading (Heading 2, 3 or smaller) starts a section (a number in front, like "1.", is left off), the paragraphs
+under it are the text, and **bold** words are the ones that pop out on the site. A Heading 1 is skipped.
 If the doc can't be read, or looks empty or broken, nothing changes and the site keeps the current text."""
 import json, re, sys, urllib.request
 
@@ -61,13 +61,14 @@ def parse(md):
     sections, cur = [], None
     for raw in md.splitlines():
         line = raw.rstrip()
-        if line.startswith("## "):
-            title = clean(line[3:]).replace("**", "").strip()
+        h = re.match(r"^(#{2,6})\s+(.*)$", line)
+        if h:
+            title = clean(h.group(2)).replace("**", "").strip()
             title = re.sub(r"^\d+[.)]\s*", "", title)
             cur = {"title": title, "paras": []}
             sections.append(cur)
-        elif line.startswith("#"):
-            continue  # the doc's own title and other heading levels
+        elif line.startswith("# "):
+            continue  # a big "Title" heading is skipped
         elif cur is not None and line.strip():
             cur["paras"].append(clean(line))
     return [s for s in sections if s["title"] and s["paras"]]

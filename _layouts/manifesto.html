@@ -6,12 +6,27 @@ layout: default
 	look on every visit (assets/js/manifesto.js, assets/css/manifesto.css) and pop into place as you scroll.
 {% endcomment %}
 {% assign C = site.data.content %}{% assign P = C[page.key] %}
+{% assign S = site.data.manifesto.sections | default: P.sections %}
+{% if P.style == "letter" %}
+{% comment %} The letter: one quiet sheet, typewritten. Bold words stay bold, nothing moves. {% endcomment %}
+<main class="letter-page">
+	<article class="letter">
+		<h1 class="vh">{{ P.title }}</h1>
+		{% for s in S %}{% unless s.hidden %}
+		<h2>{{ s.title }}</h2>
+		{{ s.text | markdownify }}
+		{% endunless %}{% endfor %}
+		{% if P.letter_sign %}<p class="sign">{{ P.letter_sign }}</p>{% endif %}
+	</article>
+</main>
+{% else %}
 <main class="page manifesto-page">
 	{% include hero.html title=P.title bubble=P.bubble color=P.color side=P.side %}
-	{% assign S = site.data.manifesto.sections | default: P.sections %}{% for s in S %}{% unless s.hidden %}
+	{% for s in S %}{% unless s.hidden %}
 	<section class="panel clip">
 		<h2>{{ s.title }}</h2>
 		{{ s.text | markdownify | replace: "**", "" }}
 	</section>
 	{% endunless %}{% endfor %}
 </main>
+{% endif %}

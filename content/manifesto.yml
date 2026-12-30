@@ -1,28 +1,27 @@
 # Made by a robot from the manifesto Google Doc (see google_doc in content.yml). Edit the doc, not this file:
 # changes here are overwritten on the next copy. Bold in the doc = words that pop out.
 sections:
-  - title: "the silliness of systems"
+  - title: "A silly manifesto..."
     text: |
-      The systems that surround us, that form us, that control and contain us... are **powerless** in the face of **silliness**. They crumble as soon as we let go of our belief in them and instead trust those around us. If we trust in silliness- at least we will **have fun** along the way.
-  - title: "Everyone aboard!"
-    text: |
-      Come join us aboard our **arc of silliness**. You are welcome if you... **want to?**
+      ...about systems that surround us, that mold, control, and contain us. They crumble as soon as we stop believing in them! Instead we can trust our crew, our friends, our (chosen) families. With enough **silliness**- at least we will **have fun** along the way.
 
-      Dance jams, parades, chill-out spaces, theatre, poetry, video: we contribute to gatherings where people can move freely, connect and **craft new worlds**.
-  - title: "Standing together"
-    text: |
-      We support events that **challenge injustice**, and stand with people in crisis. We believe in **direct action** and **mutual aid**, and support (financially and in kind) our comrades when we can. If you find alignment with this- **please reach out**.
+      We support events that **challenge injustice**, and stand with people in crisis. We believe in **direct action** and **mutual aid**, and supporting (financially and in kind) our comrades when we can. If you find alignment with this- **please reach out**.
+
+      Everyone aboard! Dance jams, parades, chill-out spaces, theatre, poetry, video: we contribute to gatherings where equal humans can move freely, connect and **craft new worlds**.
   - title: "D.I.WHY?"
     text: |
-      Alone we are powerless, **together we can fly :)** We build our sound how we want it, and we share our tools openly **so anyone can improve**, change and rebuild them. TOTEM, Klankbeeld, openPA2 and our openDSP fork are open source. If you have an idea, let's do it.
+      A lot of the sound out there only serves existing superstars, idols, record labels, manufacturers. It is not there to support creativity (any more). Sometimes starting from scratch and doing something new shows how far we have drifted off the mark...
 
-      If we keep asking why, maybe we can eventually cut through some of the bullshit. Why do all speakers look the same? Why is it built like it is? Why build anythig at all? Think first... or not?
+      We have built a sound how we want it, inviting those who it inspires, and we’re sharing our tools openly **so anyone can improve**, change and rebuild them.
 
-      So many things about **AI suck**, but we choose to use it **consciously** as a tool that can challenge existing power structures. Can we deconstruct the master's house using the master's tools? No. Audre Lorde said. Maybe instead, we can use their tools **to build the wooden horses** that can **break the siege of Troy**, Odysseus said.
-  - title: "Dance around sound"
+      TOTEM is our first sound system (with several more on the way). And we have made our software that we use open source and free to reuse and remix (Klankbeeld, openPA2, openDSP). If you have an idea, let's do it.
+  - title: "Dance around the sound"
     text: |
-      Our minds weave stories, trying to make sense of the world. But **sense makes no cents**. Thoughts are fleeting and fallible. **But our bodies cannot lie.** So we speak in body language: in dancing we speak our truths.
+      Our thinking minds weave stories, trying to make sense of the world. But **sense makes no cents**. **But our bodies cannot lie.** So we speak in body language: in dancing we speak our truths. And big BASS is what makes people move!
 
-      When we gather, we live in **Kairos time**. Us humans love to dance around fires and music, and to gather around and face each other. TOTEM, our first sound system, is omnidirectional: it sends sound all around, so you dance around it instead of standing in front of it.
+      When we gather, we live in **Kairos time**. Sound should honour that. Humans love to dance around fires and music, and to gather around and face each other. TOTEM, our first sound system, is omnidirectional: it sends sound all around, so you dance around it instead of standing in front of it.
 
-      We believe **our totem** breaks the **broken dance floor**. No stage, no front row, no passive recipients of a spectacle. Give the dancefloor back to the dancers, and let the music bring us together. If we stop using numbers to count **kronos’ time**, one dance might last forever.
+      We believe **our totem** breaks open our **broken dance floor**s. No stage, no front row, no space for passive recipients of a distant spectacle. Give the dancefloor back to the dancers, and let the music bring us together.
+  - title: "AI"
+    text: |
+      We choose generative text models (Claude) to build tools that can challenge existing power structures. Audre Lorde said: you can’t take down the master's house using the master's tools. But Odysseus showed us that they could build a wooden horse using the master's tools, which eventually broke the siege of Troy.

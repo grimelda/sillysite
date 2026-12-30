@@ -1,0 +1,20 @@
+/* The manifesto as a typewritten letter (content.yml > manifesto > style: letter). One sheet, no movement. */
+@font-face{font-family:"Courier Prime";src:url("../fonts/courier-prime-latin-400-normal.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Courier Prime";src:url("../fonts/courier-prime-latin-700-normal.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"Courier Prime";src:url("../fonts/courier-prime-latin-400-italic.woff2") format("woff2");font-weight:400;font-style:italic;font-display:swap}
+
+.letter-page{padding:40px 0 20px}
+.letter{
+	max-width:680px;margin:0 auto;padding:clamp(32px,7vw,72px) clamp(22px,7vw,80px) clamp(40px,7vw,72px);
+	background:#fbf8f1;color:#1d1b18;box-shadow:0 1px 2px rgba(0,0,0,.12),0 12px 30px -12px rgba(0,0,0,.25);
+	font-family:"Courier Prime","Courier New",Courier,monospace;font-size:clamp(15.5px,2.2vw,17px);line-height:1.75;text-align:left;
+}
+.letter h1{font-family:inherit;font-size:1.25em;font-weight:700;letter-spacing:.04em;text-transform:uppercase;margin:0 0 2.2em;text-align:left}
+.letter h2{font-family:inherit;font-size:1em;font-weight:700;margin:2.2em 0 .6em;text-transform:none;letter-spacing:0}
+.letter p{margin:0 0 1.1em}
+.letter strong{font-weight:inherit} /* a typewriter has no bold: the pop-out words read as plain text here */
+.letter .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.letter a{color:inherit}
+.letter .sign{margin-top:3em}
+.letter .sign::before{content:"— "}
+@media (prefers-color-scheme:dark){.letter{background:#efe9dc;box-shadow:0 12px 30px -12px rgba(0,0,0,.6)}}

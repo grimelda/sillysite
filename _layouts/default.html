@@ -25,7 +25,7 @@
 	{% assign css_files = "tokens,base,components,pages,clock,effects" | split: "," %}
 	{% for name in css_files %}<link rel="stylesheet" href="{{ '/assets/css/' | append: name | append: '.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 	{% endfor %}
-	{% if page.layout == "manifesto" %}<link rel="stylesheet" href="{{ '/assets/css/manifesto.css' | relative_url }}?v={{ site.time | date: '%s' }}">{% endif %}
+	{% if page.layout == "manifesto" %}{% if C.manifesto.style == "letter" %}<link rel="stylesheet" href="{{ '/assets/css/letter.css' | relative_url }}?v={{ site.time | date: '%s' }}">{% else %}<link rel="stylesheet" href="{{ '/assets/css/manifesto.css' | relative_url }}?v={{ site.time | date: '%s' }}">{% endif %}{% endif %}
 </head>
 <body{% if page.bare %} class="bare"{% endif %}>
 <div class="wrap">
@@ -63,7 +63,7 @@
 {% for name in js_files %}<script src="{{ '/assets/js/' | append: name | append: '.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 {% endfor %}
 {% if um != "" %}<script defer src="https://cloud.umami.is/script.js" data-website-id="{{ um | escape }}"></script>{% endif %}
-{% if page.layout == "manifesto" %}<script src="{{ '/assets/js/manifesto.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>{% endif %}
+{% if page.layout == "manifesto" and C.manifesto.style != "letter" %}<script src="{{ '/assets/js/manifesto.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>{% endif %}
 {% if page.layout == "agenda" %}<script src="{{ '/assets/js/agenda.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>{% endif %}
 </body>
 </html>
