@@ -60,3 +60,10 @@ footer .reg em{display:inline-block}
 footer .reg .spin{animation:spin .8s cubic-bezier(.3,1.4,.5,1)}
 @keyframes spin{100%{rotate:360deg}}
 @media (prefers-reduced-motion:reduce){.clock.shake,footer .reg .hop,footer .reg .spin{animation:none}}
+
+/* the numbers can be picked up and swapped (clock.js) */
+.face .n{cursor:grab;touch-action:none;z-index:2;transition:translate .35s cubic-bezier(.3,1.6,.5,1),scale .15s}
+.face .n.held{cursor:grabbing;transition:scale .15s;scale:1.25;z-index:9}
+.face .n.over{scale:1.2}
+.face .n.landed{animation:landed .5s cubic-bezier(.3,1.7,.5,1)}
+@keyframes landed{0%{scale:.6}100%{scale:1}}

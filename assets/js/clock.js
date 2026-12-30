@@ -100,7 +100,7 @@
 	function place() { wrap.style.translate = dx.toFixed(1) + "px " + dy.toFixed(1) + "px"; }
 	function start() { armed = true; clock.classList.add("held"); }
 	clock.addEventListener("pointerdown", function (e) {
-		if (e.target.closest(".hand") || (e.button && e.button !== 0)) { return; }
+		if (e.target.closest(".hand,.n") || (e.button && e.button !== 0)) { return; }
 		cancelAnimationFrame(glide);
 		clearTimeout(home);
 		down = true; armed = false;
@@ -184,5 +184,58 @@
 			bump(x, "spin");
 			inks.forEach(function (ink) { knock(ink, true); });
 		});
+	});
+})();
+
+/* The numbers on the face can be swapped: pick one up and drop it on another and they trade places.
+   Time is silly, so every visit starts with one pair already swapped. */
+(function () {
+	"use strict";
+	var nums = [].slice.call(document.querySelectorAll(".face .n"));
+	if (nums.length < 12) { return; }
+	var R = Silly.R;
+	function swap(a, b) {
+		var t = a.innerHTML; a.innerHTML = b.innerHTML; b.innerHTML = t;
+		[a, b].forEach(function (el) { el.classList.remove("landed"); void el.offsetWidth; el.classList.add("landed"); });
+	}
+	var i = R() * 12 | 0, j = (i + 1 + (R() * 11 | 0)) % 12;
+	swap(nums[i], nums[j]);
+	nums.forEach(function (n) { n.classList.remove("landed"); });
+
+	nums.forEach(function (el) {
+		var sx, sy, down = false;
+		el.addEventListener("pointerdown", function (e) {
+			if (e.button && e.button !== 0) { return; }
+			down = true; sx = e.clientX; sy = e.clientY;
+			el.classList.add("held");
+			el.setPointerCapture(e.pointerId);
+			e.preventDefault(); e.stopPropagation();
+		});
+		el.addEventListener("pointermove", function (e) {
+			if (!down) { return; }
+			el.style.translate = (e.clientX - sx) + "px " + (e.clientY - sy) + "px";
+			var t = target(e);
+			nums.forEach(function (n) { n.classList.toggle("over", n === t); });
+		});
+		function target(e) {
+			var best = null, bd = Infinity;
+			nums.forEach(function (n) {
+				if (n === el) { return; }
+				var r = n.getBoundingClientRect(), d = Math.hypot(e.clientX - (r.left + r.width / 2), e.clientY - (r.top + r.height / 2));
+				if (d < bd) { bd = d; best = n; }
+			});
+			return bd < el.offsetHeight * 1.3 ? best : null;
+		}
+		function drop(e) {
+			if (!down) { return; }
+			down = false;
+			var t = target(e);
+			nums.forEach(function (n) { n.classList.remove("over"); });
+			el.classList.remove("held");
+			el.style.translate = "";
+			if (t) { swap(el, t); }
+		}
+		el.addEventListener("pointerup", drop);
+		el.addEventListener("pointercancel", drop);
 	});
 })();
